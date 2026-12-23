@@ -35,7 +35,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.57 <span class="tag">LATEST</span></div>
+        <div class="ver">0.3.58 <span class="tag">LATEST</span></div>
+        <div class="meta">THE BUILD MEASURES ITSELF. A panel at the top of the screen prints, live, the frame counter, the last frame time in milliseconds, the average over the last 60 frames, the draw calls and the triangles the renderer reports for the frame it just drew, how many touches and how many touch-ends the screen has delivered, which dialogue line is showing, and whether the GL context is up or lost. It also catches an uncaught throw or a rejected promise and prints it with its source, its line and the top of its stack, and the frame loop is wrapped so a throw prints instead of freezing the picture. The GPU's renderer string and its maximum texture size are read once at boot and shown. This exists because the game runs for about a second and then stops: four different faults look identical on a screen, and these are the numbers that tell them apart. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
+        <div class="sha">sha256 8f1d0d97e3aa2471765587f343375794ec245d0a940acbc6714031f82c57de57</div>
+        <div class="sha">built from 789feed + the error-capture patch &middot; body 15c1288a</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1EcZvZaOwj-gk-ObX6mDRiiyQtqO92mo3&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+<div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.57</div>
         <div class="meta">TOUCH, UNCONDITIONALLY, AND NO KEYBOARD LANGUAGE. The conversation now advances on a touch anywhere on the dialogue, handled at capture phase from the moment the module loads - not gated on a CSS class and not attached to an element that has to have a box, which were the two ways the previous two builds failed on a handset. The words on screen no longer mention a space bar: "TAP TO CONTINUE", no corner label, and the next button is a complete circle inside the plate with room reserved so a line never runs under it. The build also records what the screen actually sent, so if a tap still does not advance a line, the log says why instead of leaving us guessing. Carries everything from 0.3.56 - the rebuilt hands, the wrist blend, the control-band plate, the objectives fading during dialogue, the stated layer order. Gate PASS. Not yet run on a phone.</div>
         <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
         <div class="sha">sha256 f2aaf0115a359fb24c45f67952471ce0b130f0075dc6b56288119cb89ad12994</div>
