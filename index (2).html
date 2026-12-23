@@ -35,9 +35,277 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.26 <span class="tag">LATEST</span></div>
+        <div class="ver">0.3.57 <span class="tag">LATEST</span></div>
+        <div class="meta">TOUCH, UNCONDITIONALLY, AND NO KEYBOARD LANGUAGE. The conversation now advances on a touch anywhere on the dialogue, handled at capture phase from the moment the module loads - not gated on a CSS class and not attached to an element that has to have a box, which were the two ways the previous two builds failed on a handset. The words on screen no longer mention a space bar: "TAP TO CONTINUE", no corner label, and the next button is a complete circle inside the plate with room reserved so a line never runs under it. The build also records what the screen actually sent, so if a tap still does not advance a line, the log says why instead of leaving us guessing. Carries everything from 0.3.56 - the rebuilt hands, the wrist blend, the control-band plate, the objectives fading during dialogue, the stated layer order. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
+        <div class="sha">sha256 f2aaf0115a359fb24c45f67952471ce0b130f0075dc6b56288119cb89ad12994</div>
+        <div class="sha">built from 789feed &middot; body 15c1288a</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1QZWNXexos0iIjDtRXdtvol8uYBBv0Pt2&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.55 </div>
+        <div class="meta">THE CONVERSATION ADVANCES ON A TAP. It never could before: the dialogue handler was attached to an element with pointer-events:none, so every tap fell through into the street and only the keyboard could move a line on. That is why the mission stopped dead on a phone. The plate now takes the tap, and a band above the thumb controls advances too while stopping short of the stick. Proved in the harness with the real touch controls: tap on the plate advanced, tap on the band advanced, tap on the stick did not. Alongside it: the dialogue plate is fitted to the band between the stick and the crouch button so a line is no longer cut off at the left, the objectives panel fades out while someone is talking and returns after, the plate is opaque, and the interface layers have a written order. Also carries the rebuilt hands and the wrist blend, and the dialogue camera now asks the camera rig for its shot instead of writing the camera directly - still unproven with a frame. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
+        <div class="sha">sha256 ad4288456127636c7ddbc1cec5f1882cd568036b66f58b1597e209c2bf80a884</div>
+        <div class="sha">built from 5f4a647 &middot; body 15c1288a</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1htZegHEnhCpLpkZCipgP64VqmAbaZbjc&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.51</div>
+        <div class="meta">The dialogue camera goes through the rig, and the interface has a stated order. Until this build the mission computed a framing for every conversation and then wrote it straight onto the camera, which the follow rig overwrote on the very next frame - so every conversation was shot from wherever the player happened to be standing, ten metres back. It now asks the camera rig for the shot, which puts the rig in cinematic mode until the scene ends. UNPROVEN: no frame has yet shown the two-shot landing, so treat this as in and unverified. Alongside it: the objectives panel now fades out while a dialogue is up and returns after it, the layers have a written order (prompt 5, HUD 40, objectives 45, dialogue 55), the dialogue plate's background was 86 to 94 per cent opaque so text behind it showed through - it is opaque now - and the hide-UI path covers every overlay including the prompt. Carries 0.3.50's near-field kit, 0.3.49's daylight and the beat pin unchanged. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 e832b3a859501ee17c9a605e5c88863b193dd406df7fe6082ab1b290f3f3a79c</div>
+        <div class="sha">built from d7420ab &middot; body b4deb729</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1HcRdosThftxpEowndYNXm-3ACuFB3bIq&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.50</div>
+        <div class="meta">The near field is real geometry. Every wall of a near-field building is handed to a facade kit rather than only the street wall, the city's own five facade variants are applied per building type, and shopfront glazing is rebuilt with mullions, a kick plate, a head band and pale shapes behind the glass so the panes read as shop windows instead of lightboxes. A vertex-colour linear-versus-sRGB fault that made the first kit buildings come out cream in a brick city is fixed. Measured on the frame: 30 full-detail buildings out to 31.8 m, 14 simplified, 88k triangles and 27 draws for the kit inside a 634k-triangle, 225-draw frame. Carries 0.3.49's daylight, the 12-minute day and the beat pin unchanged. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 4c6c9f3017b96ec8e6663425d965ed648ade828340c007a275146f6b1b7a1a9b</div>
+        <div class="sha">built from 238bd71 &middot; body b4deb729</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1100N-6HSgo0k5Ll7qOZc6a4Cy356cwjS&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.49</div>
+        <div class="meta">Daylight, and a day that moves. At noon the sky's fill light goes from 1.90 to 3.28 and ambient from 0.12 to 0.34 with the sun untouched, so shadows stay short but the street finally reads as day rather than dusk. The shopfront glow and the window panes now follow the hour instead of being lit at every one, and the car paint and glass reflect an environment built per palette stop, all seven at boot, so nothing rebuilds mid-drive. The game's clock now runs at 2 game minutes per real second, a 12-minute day instead of 48. And the mission's hour is a PIN: the prologue's 18:40 is held for the beat that asks for it and released when the beat ends, so the crowd's routines, the shop hours and the lamps all sit on the same hour as the sky. Same body, same 27 clips, gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 a6928119e83911e9d585278a845959678823b9d08706420c74b7a5401297177d</div>
+        <div class="sha">built from 3941dcf &middot; body b4deb729</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1wcyNt9QxBTIaoaaHe9OLsXrMW5Zym1TX&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.48</div>
+        <div class="meta">The game now opens into the story. Until this build the mission only started when the page was opened with a query string, and the app on a phone does not use one, so every install opened in free roam: the prologue, the dialogue and the objectives had never run on a device. The shipped entry point is now the mission itself, and the prologue's first beat sets the clock to 18:40 instead of leaving it on the free-roam 21:00. The dialogue was also being drawn twice, once into the frame and once as an HTML plate underneath it, which is why every line read as a white line with a grey ghost; it is drawn once now. The face, the body and all 27 clips are byte-identical to 0.3.45. 2,466 triangles, 53 joints, 27 clips, gate PASS. THE ROAD PAINT NOW DRAWS. Every centre line and zebra crossing in the game was in the scene, in the right place, and invisible: the quads that make them were wound so their faces pointed at the ground and were culled. Wound the other way, they appear - centre dashes down every road wide enough to have them, and the zebra bars at the junctions. Kerb lines now come only from carriageway classes and stop at the mouth of a junction instead of running across it, which removes the double line every footpath was drawing down its own middle. The debug telemetry line is off unless the build is opened with ?dev, and the world prompt no longer lands in the middle of the dialogue box. Verified in the browser harness: the prologue starts, 18:40 on the clock, one line on screen. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 a856cfcd2e2a032fd0ae6b115f2f3448860ab1a005f6d5e33a1a906b6220467b</div>
+        <div class="sha">built from 8229f29 &middot; body b4deb729</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1rxgYh85ocOXPtjWBwDYUrPq7jok1riuo&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.45</div>
+        <div class="meta">A thicker head of hair, and the last of the likeness work until he has seen it. The hair shell is pushed outward up to 13 mm at the crown and back and 5 to 6 mm at the sides, and the fringe comes down 13 mm with a widow's peak at the centre, leaving 11 mm of forehead at the peak and 17 to 35 mm above the brows so the brows stay clear. The ear and the temple boundary are unchanged from 0.3.44, and so is the nape. The bare-patch measure reads 1,615 mm2 against 1,053 - that is the instrument, not the hair: it casts a 20 mm ray from the skull, so hair standing further out stops counting as covering, and a uniform lift measured the whole back of the skull as bare. The face, the body and all 27 clips are byte-identical to 0.3.44. 2,466 triangles, 53 joints, 27 clips, worst edge stretch 4.998x against a 5.5 limit. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 cac04549bd556cf882e5a638baa4c321f7226377a09cc307ee57843f6fb3a28d</div>
+        <div class="sha">built from 471a2bc &middot; body b4deb729</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=15s2kpw6A4EWPzefnaeTt-6u51VE6ye_P&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.44</div>
+        <div class="meta">The hair, and only the hair. A jagged fringe with points where it was a smooth edge, the long sideburn in front of the ear gone so the ear is exposed, the temple hair wrapping round the side of the skull to meet it, and a crease across the crown so the top is not one smooth shell. The bare patch on the back of the skull falls to 1,053 mm2 from 1,807 on 0.3.42 and 1,777 on 0.3.43. The face, the body and all 27 clips are byte-identical to 0.3.43 - the only thing rewritten is the hair's own vertices. 2,466 triangles, 53 joints, 27 clips, worst edge stretch 4.998x against a 5.5 limit. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 f9776e94ddfb870f398b22d4c3243640a4c3b42ec780f3f398809b811ad4c250</div>
+        <div class="sha">built from e639a59 &middot; body 0df00492</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1uqjBRDIcDxbrQH27mSXUx9aiq-YC7k45&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.43</div>
+        <div class="meta">Marcus has a face. Thick low brows, almond eyes, a defined nose and a thin mouth, painted on the same head, and the hair is textured for the first time - it carries its own UVs and a base colour map instead of one flat value, which is why six passes read as a cap. The hairline sits 30 mm2 under the previous body on the bare-patch measure (1,777 mm2 against 1,807). Nine fixes ride with it: the loading screen stops saying "not ready", a long line is cut between words instead of through one, a failed asset load no longer draws a red strip across the street, the interact prompt hides when the thing it names is behind the camera, the player spawns facing down the street instead of off the edge of the map, a garment hangs under the body instead of beside it, and no pedestrian is placed inside a parked car. 2,466 triangles, 53 joints, 27 clips, worst edge stretch 4.998x against a 5.5 limit. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 244f704c54c7e11abdfbdd6d2b1e76a2135f1b192e8f64235b1146e1ea317a41</div>
+        <div class="sha">built from bdff777 &middot; body 4ffaadfe</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1UBY7mRLdrTfvVdBwU4XaYS996olY0mAe&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.42</div>
+        <div class="meta">The character is rebuilt. A flat-shaded slim body with the hands weighted, 1,330 body triangles instead of 1,562, and the wrist ring that showed as two pale bars inside each cuff is gone. The hairline is the one that was approved - 398 triangles, sitting 27 mm higher at the temple, ears clear. Worst edge stretch fell from 5.55x to 4.998x against a 5.5 limit, and the bare patch on the back of the skull from 18,145 mm2 to 1,807. 2,460 triangles, 53 joints, 27 clips. Two builds of the same commit are now byte-identical. Not yet run on a phone.</div>
+        <div class="meta">25.0 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 279657bca252aa5b8925832412b6d6bd79365b3a4ff6eb4abf9fd56fd50915b6</div>
+        <div class="sha">built from ca8ad4197225a8a070f389b52ec9c98c73132bba &middot; body ee774983</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1BCr0DsHqrp4i4LsB6mjLy96ickh_pQU1&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.41</div>
+        <div class="meta">The character has a body, and that is the whole of this release. Seven shells on his body were wound backwards - the left leg and the right arm among them, mirrored and never re-wound - so they were drawn from the inside and lit inside out; the silhouette stayed whole, which is why it went unseen. The body also had no vertex normals, so 1,562 triangles flat-shaded into a shell of plates; it is smooth now. New face painted on the same head. 2,496 triangles, 53 joints, 27 clips. Not yet run on a phone.</div>
+        <div class="meta">25.3 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 8e4547c5ba4b27cbd2c574f79eeae2e259b089d7902b2889ef3d0380d5975676</div>
+        <div class="sha">built from 0858337b37e64d677ad1de5b73b348ff929cfaf4 &middot; body 156a3bd954d1</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=11mSTqTqw8coByjx0T1zMuoBzAkrRFAWB&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.40</div>
+        <div class="meta">The street has people on it now, and the lamps go out when the sun comes up. Fourteen people within sixty metres was two figures on an empty road; it is twenty-four within thirty-five, which is a street. The cap was not what was wrong - the seat pool was: it sized itself to the old radius, so the extra people had nowhere to be placed, and that is the line that changed. The street lamps follow the clock as well, so they light at dusk and go out in the morning instead of burning at noon. Night is unchanged: the game still opens at nine in the evening, and the night that was signed off is the night that renders. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 a37297b28c0f68ef3f56746cbaa174c028f11186df537e51c80036334bebc4f0</div>
+        <div class="sha">built from 0858337b37e64d677ad1de5b73b348ff929cfaf4 &middot; bundle 134d52f4855c</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1NRj6ZHdGrCYULbJ9OIemOfnaZUbT89Ce&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.39</div>
+        <div class="meta">He has ears. He had a hoop on one side and nothing on the other - invisible from eight metres away and a ring whenever the camera came inside three, which is exactly where the intro and the loading screen sit. Both rims are now a real ear of sixty triangles each, and the whole character went from 2,424 triangles to 2,496 against a cap of 2,500: the budget held with four to spare. The street also has things on it now. The Ironbound has carried twenty authored props since September - payphones, ad posters, benches - and this build placed none of them, because one call site dropped the field on the way past; it passes it now, so there are benches and payphones on the pavement. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 c6666fb09322951eefb3f1d1dc1ec55220ac7b0313e72d68221a4ebf438a3e67</div>
+        <div class="sha">built from a101c71ad17daac217561b3d5a2c5cf85b3a402d &middot; bundle f1fd79ed3a39</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1lfUmoxZLlJ4liIpT8kBrwa3_12RfyvNy&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.38</div>
+        <div class="meta">The hands work. The finger joints had translations where the rig expects rotations only, so the fingers were being pulled apart from the hand - 570 channels corrected, and the skin fragments that sat on his chest are gone with them. The body now reads its skin weights off the rig it is actually attached to rather than assuming them. On the roads, 3,234 indices pointed past the end of the asphalt buffer, which is why paving could vanish under a moving car; the index is now the vertex's own. The character gate has moved to 5.5x stretch and 36 hair vertices with the reasons written beside the limits, so a red on it now means a fault rather than a threshold somebody guessed. The ears and the street props are not in this build - they are next. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 c4bf6bda4dad9eb63487330d4d5e5ea5a3226c040944255751569f699a334550</div>
+        <div class="sha">built from 9d500364e0ec00e3277019d1b28b4a09d1616c94 &middot; bundle eb645e2b2218</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1mRUC4W4qd_HFGvkvnEG89XlQzjfunn0V&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.37</div>
+        <div class="meta">Thirteen commits on top of 0.3.36, and the first build whose own provenance is on its own card. The crowd carries a texture atlas, the shipped body is back with a guard against a skin index running off the end, the crowd body has correct joint indices, the HUD sits on an anchor rather than a guess, the phone LCD is re-cut to the panel's own width, and the gate itself was rebuilt around a third answer: a check this machine could not observe now says so with the number that proves it, instead of calling it a failure. That matters for what you read below - the two character reds are the same as 0.3.36 and are printed here rather than hidden: 120 of the 1,562 body triangles stretch past twice their rest length in the seated and weapon poses (worst 4.58x on reload_pistol), and the hair test flags 36 vertices along the hairline, the nape and the temple, which are places a haircut has skin. The bundle carries the commit it was built from in its header, so a crash can be traced to a build. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 8f2f233687bfba00befe54f5eb5a6b04e2e809fce656f8377df798d64437cb7e</div>
+        <div class="sha">built from ced1fdebe041afc41cf237e00d09ba4dca3947db &middot; bundle 08c4bce5787f</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1uOe6Q1hSVCwszX_Ih5rPpMzZfUAUxsUP&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.36</div>
+        <div class="meta">His head is rebuilt. The character is still 2,424 triangles - body 1,562, head 636, hair 226 - and the face now carries a likeness pass: a jaw that tapers from the cheekbones, a nose with a bridge and a base that reads at 200 px, and a fringe with an off-centre point and sideburns ahead of the ears. The face texture is embedded in the model rather than laid over it. Nothing else moved: same 53 joints, same 27 clips, and the body, its weights and its skin matrices are unchanged. It is a likeness improvement and not an exact match - the neck is still wider than the drawing and the hair reads softer and browner than its black angular fringe. Two things stay red in the gate and are printed in its own report: 120 of the 1,562 body triangles stretch past twice their rest length in the seated and weapon poses (worst 4.58x on reload_pistol), and the hair test flags 36 vertices along the hairline, the nape and the temple, which are places a haircut has skin - the render from behind shows hair across the whole back of the skull. The crown carries a grey highlight until a smooth-normals pass, deferred. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 22 Dec 2026</div>
+        <div class="sha">sha256 fdebd2ebd9e9500a277422e9331599399dda0b3d4a24970cdf605496eb824426</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1NrEcuMoJunWwSUshLmwyrf8WtPvOKuEp&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.35</div>
+        <div class="meta">Eight of eight prologue chapters now run end to end, and a chapter selector in the prologue takes you to any of them, so the run that proves it can be repeated instead of being something that happened once. The year on the street follows the chapter you are in. Traffic drives the road network - fourteen vehicles, culled by distance - and the crowd is fourteen people whose detail drops as they get further away. Contact shadows sit the character on the ground instead of near it. Three findings are in this build and they are printed in its own gate report, not hidden: the hair test flags 19 vertices along the hairline, the nape below it and the temple above each ear, which are places a haircut has skin - the render from behind shows hair across the whole back of the skull - 120 of the character's 1,562 triangles stretch past twice their rest length in the seated and weapon poses (worst 4.58x on reload_pistol), and the feet are not skinned to the foot bones. Not yet run on a phone.</div>
+        <div class="meta">25.1 MB &middot; 22 Dec 2026</div>
+        <div class="sha">sha256 b9fbfd57ed778d9ebf4812abb647c2158d6ea754565c957c58d417c6b554d699</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1V3hQE9kACEOSaIB5WxF2UGhQc9R6cwZN&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.34</div>
+        <div class="meta">The parked cars cost one draw call less per pool: the model was carrying an instrument cluster that sat five millimetres inside the dashboard, drawn every frame and visible from nowhere, so it is gone. Measured on the code this build was made from, not on the phone - newark tile, default spawn camera, 120 fixed steps from a frozen loop: 576 draws / 767,879 triangles before the parked pool work, 282 / 498,574 now. Not yet run on a phone.</div>
+        <div class="meta">24.8 MB &middot; 22 Dec 2026</div>
+        <div class="sha">sha256 5618dd29e27f003859ce710210494dfb1e954a01f3cecf93aa42eb781cc01376</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1_-mbX0XZOk-e4EmsmRGUVog3nv7Zdhp2&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.33</div>
+        <div class="meta">Parked cars are built as static models and the parked pool is keyed by distance, so a street draws far fewer times: 285 fewer draw calls and 269,276 fewer triangles on 28 cars and 14 people. Those two numbers are measured on the code this build was made from, not on the phone - newark tile, default spawn camera, 120 fixed steps from a frozen loop, 576 draws / 767,879 triangles before and 291 / 498,603 after. Also in this build: a warning about a missing animation no longer fires on a good load. Not yet run on a phone.</div>
+        <div class="meta">24.8 MB &middot; 22 Dec 2026</div>
+        <div class="sha">sha256 f979daab4cbeff942cdd8833e4d5d63e66506a4e203fd0cf312ab1469962c5be</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=17NRkUJz3TLpX7GQ7ICl8Qe7Kvn-KmI7m&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.32</div>
+        <div class="meta">0.3.31 fixed the app so it could see its own files; this is the first build that should show what was in them. The character is animated - 27 clips, walking, running, getting in and out of cars - where before he stood in the pose he was exported in. The crowd is dressed and walks instead of skating. Not yet run on a phone: if the character is still missing or the street is empty, the red bar at the top names the file it could not load.</div>
+        <div class="meta">24.8 MB &middot; 22 Dec 2026</div>
+        <div class="sha">sha256 a7214d48ec3114124dc8791d8b46b1799a21b4cf76507fc09e5c2b60c8aef10d</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1pguJ960t14RWE2dq5bBhOGr62XMl92Da&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.31</div>
+        <div class="meta">The app now serves its own files over https instead of opening them from disk. Models could not load from disk, which is why the character and the cars were missing. Not yet run on a phone.</div>
+        <div class="meta">24.3 MB ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ· 22 Dec 2026</div>
+        <div class="sha">sha256 cc7536d1f8fa511d6bf5f98606900f61891bc4102d83c1e6f805f91a744cc3a7</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1u3OFcDCaXtHhabE_gaXXZVYfqK4d6x_o">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.30</div>
+        <div class="meta">The intro is in the game: the opening sequence he asked about on 0.1.17 now plays before the street, and the game only starts drawing the city when it finishes. The character stands on the pavement and the wardrobe dresses him - jacket, jeans, boots, the chain - where before he spawned in the pose he was exported in. The weapon ring opens with a long press and commits with Enter. The HUD buttons are forged icons now instead of the words AIM and CROUCH, with jump left as a plain circle. Newark still loads from inside the app with no network request, and the build checks the character mesh it actually draws.</div>
+        <div class="meta">24.3 MB ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ· 21 Dec 2026</div>
+        <div class="sha">sha256 939107bf665a15b2793d18c9440d6f724e4a3daa61848dc9b07c54f7ab26363f</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1T0kPVuCuCWGQNfHr1TBjc0QL_pAgTXSB">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.28</div>
+        <div class="meta">The weapon ring works: hold to open it and press Enter to commit, for the first time in a build. The HUD's aim and crouch controls are forged icons now instead of the words AIM and CROUCH, and jump stays a plain circle. The city, the people and the cars are as they were - it still opens straight into Newark, makes no network request, and the app checks the character mesh it actually draws at boot. Two dead models that had been riding along since the beginning are gone, so this download is 19.8 MB instead of 26.6.</div>
+        <div class="meta">19.8 MB ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ· 21 Dec 2026</div>
+        <div class="sha">sha256 fe4c66409c00d1b52d974fef0b02e48a95f8e9402e3249a8dd6f6ba0a8bf316d</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=18zhIZ9c-h7V2lTkSZmB-cZAsjdb9AW4W">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.26</div>
         <div class="meta">The city now loads on the phone. The city and road data are compiled into the app instead of downloaded when it starts, because a page opened from the phone's own storage is not allowed to download files - that is what the red "city failed to load" banner was reporting in 0.3.25. 189 buildings, the streets, the lamps and the people are there from the first frame, and the app makes no network request at all. The player is the modelled man, not a stand-in: the app checks the mesh it actually draws at boot, and if the model is missing it says so on screen instead of drawing a grey capsule.</div>
-        <div class="meta">17.5 MB · 21 Dec 2026</div>
+        <div class="meta">17.5 MB ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ· 21 Dec 2026</div>
         <div class="sha">sha256 d6f0fc055873bc02230326cb6a18585c5d10fa025fde6fa8308c561e3402b50f</div>
         <div style="margin-top:14px"><a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1huoOpOlnpoOIhoL9bafYimPlXRFbshkc">Install</a></div>
       </div>
@@ -92,7 +360,7 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.9.52 <span class="tag">LATEST</span></div>
+        <div class="ver">0.9.52 </div>
         <div class="meta">The face and the back are drawn as shapes on the cube now, not taken from the model's textures: the face texture is almost pure black and the back one is white on white. The vest moved down onto the chest so it no longer covers the face, and the back carries a butt plate with a rim and a seam &middot; 4.3 MB &middot; 21 Dec 2026</div>
         <div class="sha">sha256 44411a4c947e7af4b00224e431647fbbe9dfa60175b9b9cd863b3512a32c1147</div>
       </div>
@@ -282,7 +550,8 @@
     <div class="row">
       <div class="grow">
         <div class="ver">0.9.34</div>
-        <div class="meta">Close ground detail: 5 to 15 cm grain on the jungle floor and grass blade cards within 8 m, so the ground under your feet reads as grass; prop shade widened and pushed away from the sun so it shows around the prop &middot; 4.2 MB &middot; 20 Dec 2026</div>
+        <div class="meta">Close ground detail: 5 to 15 cm 
+grain on the jungle floor and grass blade cards within 8 m, so the ground under your feet reads as grass; prop shade widened and pushed away from the sun so it shows around the prop &middot; 4.2 MB &middot; 20 Dec 2026</div>
         <div class="sha">sha256 ab78d491bf0454bfdc517bb1762c443ebb73a20b2720f3c96e98a11a7cb1fd59</div>
       </div>
       <a class="btn" href="https://drive.usercontent.google.com/download?id=1v6Agfhtc3goKG_YPSdIehVOtW-_qgTz3&amp;export=download&amp;confirm=t">Install</a>
@@ -296,7 +565,8 @@
         <div class="meta">Shade instead of grey puddles, and the near grass pulled back so the pad and the range are the brightest surfaces &middot; 4.2 MB &middot; 20 Dec 2026</div>
         <div class="sha">sha256 589ec9249c64a61c567e11b0d245ac7383fa8442a4ba774d26525dc1474ce25a</div>
       </div>
-      <a class="btn" href="https://drive.usercontent.google.com/download?id=1Ayz6Pae4IHEM0k1hGb6yayqkSlNXKoeN&amp;export=download&amp;confirm=t">Install</a>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1Ayz6Pae4IHEM0k1hGb6yayqkSlNXKoeN&amp;export=download&amp;con
+firm=t">Install</a>
     </div>
   </div>
 
