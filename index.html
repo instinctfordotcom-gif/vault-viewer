@@ -35,7 +35,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.58 <span class="tag">LATEST</span></div>
+        <div class="ver">0.3.60 <span class="tag">LATEST</span></div>
+        <div class="meta">TWO HEARTBEATS, SO THE BUILD ANSWERS THE QUESTION ITSELF. The panel prints rHB, the age of the last frame actually drawn, and iHB, the age of the last touch that reached the page, beside the player's position and facing and where he stood when that touch arrived. A touch that arrives and moves nothing is the input path; a touch that moves him while the picture stands still is the renderer. A one-second timer prints NO FRAME FOR n s while the thread is still alive; if the thread is blocked instead, the timer stops and the last line stays on the screen exactly as it was, which is the line to photograph. Carries everything from 0.3.59: the shadow pass measured separately from the main pass with its draw, triangle and caster counts, and the rooftops, street furniture, vehicles and lamp poles taken out of the shadow pass; the kitbuildings fix that made a second tile load throw; the rooftops layer; heap in MB, texture count, time to first frame and the worst stall; and the touch, line, error and GL diagnostics. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
+        <div class="sha">sha256 ee2584b11508c189c5ec7c419a513e40b74c248bf6edbb0fea46a521d570e2cb</div>
+        <div class="sha">built from 4318322 &middot; body 15c1288a</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1iJD-OaHga_Eq2pS1_T4LZxr5xMaJ2dSb&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+<div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.58</div>
         <div class="meta">THE BUILD MEASURES ITSELF. A panel at the top of the screen prints, live, the frame counter, the last frame time in milliseconds, the average over the last 60 frames, the draw calls and the triangles the renderer reports for the frame it just drew, how many touches and how many touch-ends the screen has delivered, which dialogue line is showing, and whether the GL context is up or lost. It also catches an uncaught throw or a rejected promise and prints it with its source, its line and the top of its stack, and the frame loop is wrapped so a throw prints instead of freezing the picture. The GPU's renderer string and its maximum texture size are read once at boot and shown. This exists because the game runs for about a second and then stops: four different faults look identical on a screen, and these are the numbers that tell them apart. Gate PASS. Not yet run on a phone.</div>
         <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
         <div class="sha">sha256 8f1d0d97e3aa2471765587f343375794ec245d0a940acbc6714031f82c57de57</div>
