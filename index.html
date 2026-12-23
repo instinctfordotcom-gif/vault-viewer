@@ -35,7 +35,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.50 <span class="tag">LATEST</span></div>
+        <div class="ver">0.3.51 <span class="tag">LATEST</span></div>
+        <div class="meta">The dialogue camera goes through the rig, and the interface has a stated order. Until this build the mission computed a framing for every conversation and then wrote it straight onto the camera, which the follow rig overwrote on the very next frame - so every conversation was shot from wherever the player happened to be standing, ten metres back. It now asks the camera rig for the shot, which puts the rig in cinematic mode until the scene ends. UNPROVEN: no frame has yet shown the two-shot landing, so treat this as in and unverified. Alongside it: the objectives panel now fades out while a dialogue is up and returns after it, the layers have a written order (prompt 5, HUD 40, objectives 45, dialogue 55), the dialogue plate's background was 86 to 94 per cent opaque so text behind it showed through - it is opaque now - and the hide-UI path covers every overlay including the prompt. Carries 0.3.50's near-field kit, 0.3.49's daylight and the beat pin unchanged. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 e832b3a859501ee17c9a605e5c88863b193dd406df7fe6082ab1b290f3f3a79c</div>
+        <div class="sha">built from d7420ab &middot; body b4deb729</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1HcRdosThftxpEowndYNXm-3ACuFB3bIq&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.50</div>
         <div class="meta">The near field is real geometry. Every wall of a near-field building is handed to a facade kit rather than only the street wall, the city's own five facade variants are applied per building type, and shopfront glazing is rebuilt with mullions, a kick plate, a head band and pale shapes behind the glass so the panes read as shop windows instead of lightboxes. A vertex-colour linear-versus-sRGB fault that made the first kit buildings come out cream in a brick city is fixed. Measured on the frame: 30 full-detail buildings out to 31.8 m, 14 simplified, 88k triangles and 27 draws for the kit inside a 634k-triangle, 225-draw frame. Carries 0.3.49's daylight, the 12-minute day and the beat pin unchanged. Gate PASS. Not yet run on a phone.</div>
         <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
         <div class="sha">sha256 4c6c9f3017b96ec8e6663425d965ed648ade828340c007a275146f6b1b7a1a9b</div>
