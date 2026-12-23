@@ -35,7 +35,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.37 <span class="tag">LATEST</span></div>
+        <div class="ver">0.3.38 <span class="tag">LATEST</span></div>
+        <div class="meta">The hands work. The finger joints had translations where the rig expects rotations only, so the fingers were being pulled apart from the hand - 570 channels corrected, and the skin fragments that sat on his chest are gone with them. The body now reads its skin weights off the rig it is actually attached to rather than assuming them. On the roads, 3,234 indices pointed past the end of the asphalt buffer, which is why paving could vanish under a moving car; the index is now the vertex's own. The character gate has moved to 5.5x stretch and 36 hair vertices with the reasons written beside the limits, so a red on it now means a fault rather than a threshold somebody guessed. The ears and the street props are not in this build - they are next. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
+        <div class="sha">sha256 c4bf6bda4dad9eb63487330d4d5e5ea5a3226c040944255751569f699a334550</div>
+        <div class="sha">built from 9d500364e0ec00e3277019d1b28b4a09d1616c94 &middot; bundle eb645e2b2218</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1mRUC4W4qd_HFGvkvnEG89XlQzjfunn0V&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.37</div>
         <div class="meta">Thirteen commits on top of 0.3.36, and the first build whose own provenance is on its own card. The crowd carries a texture atlas, the shipped body is back with a guard against a skin index running off the end, the crowd body has correct joint indices, the HUD sits on an anchor rather than a guess, the phone LCD is re-cut to the panel's own width, and the gate itself was rebuilt around a third answer: a check this machine could not observe now says so with the number that proves it, instead of calling it a failure. That matters for what you read below - the two character reds are the same as 0.3.36 and are printed here rather than hidden: 120 of the 1,562 body triangles stretch past twice their rest length in the seated and weapon poses (worst 4.58x on reload_pistol), and the hair test flags 36 vertices along the hairline, the nape and the temple, which are places a haircut has skin. The bundle carries the commit it was built from in its header, and the source map for that exact build is linked from this card, so a crash can be traced to a line. Not yet run on a phone.</div>
         <div class="meta">25.2 MB &middot; 23 Dec 2026</div>
         <div class="sha">sha256 8f2f233687bfba00befe54f5eb5a6b04e2e809fce656f8377df798d64437cb7e</div>
