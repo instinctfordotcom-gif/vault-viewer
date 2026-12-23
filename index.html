@@ -35,7 +35,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.55 <span class="tag">LATEST</span></div>
+        <div class="ver">0.3.56 <span class="tag">LATEST</span></div>
+        <div class="meta">THE TAP CAN REACH THE DIALOGUE AGAIN. 0.3.55 gave the dialogue plate the tap handler, but the plate was hidden with display:none by the change that stopped the words being drawn twice - and an element with no box cannot be tapped, so every tap still fell through and the conversation still would not advance on a phone. The plate is now hidden with opacity instead: it draws nothing, keeps its box, and takes the tap. This is the fix for the mission not advancing on the handset. Everything else is unchanged from 0.3.55 - the control-band fit, objectives fading during dialogue, the opaque plate, the stated layer order, the rebuilt hands and the wrist blend. Gate PASS. Not yet run on a phone.</div>
+        <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
+        <div class="sha">sha256 26be362d3698259093d4874f7e281a19167d4e50b6d03741aedf631b684b6178</div>
+        <div class="sha">built from ead2f0d &middot; body 15c1288a</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1Y83XbUCO4x1W-6REcxPhvy5O0f95Go6p&amp;export=download&amp;confirm=t">Install</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.3.55</div>
         <div class="meta">THE CONVERSATION ADVANCES ON A TAP. It never could before: the dialogue handler was attached to an element with pointer-events:none, so every tap fell through into the street and only the keyboard could move a line on. That is why the mission stopped dead on a phone. The plate now takes the tap, and a band above the thumb controls advances too while stopping short of the stick. Proved in the harness with the real touch controls: tap on the plate advanced, tap on the band advanced, tap on the stick did not. Alongside it: the dialogue plate is fitted to the band between the stick and the crouch button so a line is no longer cut off at the left, the objectives panel fades out while someone is talking and returns after, the plate is opaque, and the interface layers have a written order. Also carries the rebuilt hands and the wrist blend, and the dialogue camera now asks the camera rig for its shot instead of writing the camera directly - still unproven with a frame. Gate PASS. Not yet run on a phone.</div>
         <div class="meta">25.2 MB &middot; 24 Dec 2026</div>
         <div class="sha">sha256 ad4288456127636c7ddbc1cec5f1882cd568036b66f58b1597e209c2bf80a884</div>
