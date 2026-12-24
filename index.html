@@ -36,11 +36,11 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.5.0 <span class="tag">LATEST</span></div>
-        <div class="meta">FIXES THE SWITCHING HE REPORTED. The player used to keep two separate ideas of what was playing - one for the phone, one for Spotify - so the screen could sit on the Spotify side while a file from the phone was actually playing, showing "nothing playing" with no cover, no name and no lyrics. There is now one state and one place that draws it, and the source follows the audio: tapping a song on the phone switches the screen to the phone, and a playing local track can no longer be overwritten by an empty Spotify answer. The Spotify side redraws from the last thing Spotify told it the moment you switch to it, instead of blanking until the next poll. The library panel also now sits above the player instead of behind it, which is why the chips were hard to hit. Everything else is 0.4.0: Spotify login, the same now-playing screen for both sources, lyrics timed from LRCLIB either way, and the official Spotify logo on the artist line when Spotify is the source.</div>
+        <div class="ver">0.6.0 <span class="tag">LATEST</span></div>
+        <div class="meta">FIXES THE PHONE LIBRARY THAT NEVER ARRIVED. His screenshots showed the player at 0:06 of 5:16 with the pause button up - a real track playing - while the list said "No music on this phone yet" and the pill said "Nothing playing". So the phone had the music and the screen had none of it: the library was being pushed to the screen as one large block of text and that hand-off was being dropped. The screen now asks the phone for the library over the bridge and keeps asking until it arrives, which cannot be dropped the same way, and the library header shows how many tracks it is holding ("Library - 40"). If a scan finishes before the screen is ready, the screen asks again rather than waiting to be told. Spotify is untouched and working.</div>
         <div class="meta">105 KB &middot; 25 Dec 2026</div>
-        <div class="sha">sha256 8e34ea9c2bf796e57f054ab69e3282b0bf6bcb1d41bce180582307c4c2f1d79d</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1K-7VDcY-XL1joDrgr1dr0hSXXfjkr7ON&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="sha">sha256 411fccddce09ebb0191b47d46c0c18db72d6a50112f4839ebf7dc6836a27630a</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=15p8JzrMh3DISCj-nsjbzfJesVdOG1mAF&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
@@ -48,8 +48,8 @@
   <div class="card">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.4.0 &middot; 0.1.2 &middot; 0.1.0</div>
-        <div class="meta">Earlier builds. Install 0.5.0</div>
+        <div class="ver">0.5.0 &middot; 0.4.0 &middot; 0.1.2 &middot; 0.1.0</div>
+        <div class="meta">Earlier builds. Install 0.6.0</div>
         <div class="sha">sha256 3744bfdde1999eb8e71278c3770c650bfa35f03eca1fd31765e4a1337284f27c</div>
       </div>
       <a class="btn" href="https://drive.usercontent.google.com/download?id=1FgA3pR5J5f712OrTKUwDgKpslpgUOMAk&amp;export=download&amp;confirm=t">Install</a>
