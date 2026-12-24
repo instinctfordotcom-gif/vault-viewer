@@ -36,11 +36,11 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.10.1 <span class="tag">LATEST</span></div>
-        <div class="meta">THE ONE THAT OPENS. 0.10.0 would not start on the phone, so this build is 0.9.0 with the per-album backdrops taken back out, and nothing else changed. Everything you already had works exactly as it did: your own files, Spotify, background playback, big lyrics, the full-screen edge-to-edge layout. If this one opens, the fault was in the backdrop layer and the effects come back one at a time, rebuilt so they cannot take the app down with them.</div>
+        <div class="ver">0.10.2 <span class="tag">LATEST</span></div>
+        <div class="meta">IT OPENS AGAIN. The app was crashing at launch, before the first frame: the code that pushes the system bar heights into the page was being attached to the WebView before the WebView existed, so the app died on a null the instant it started. That code arrived with the full-screen layout in 0.9.0, which means 0.9.0 and 0.10.0 both had it and neither could open. It is now attached after the view is built and in the window, and every call that touches the view happens after it exists. Nothing else changed in this build: the same player, the same full-screen layout, the same Spotify, the same big lyrics, and the per-album backdrops are still out until this one is confirmed opening.</div>
         <div class="meta">109 KB &middot; 25 Dec 2026</div>
-        <div class="sha">sha256 60df53842833ef1084e2fba8ebfa81f1cd11d76eded9767113efc959458d5dac</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1tJG9dedSLWlfcdSVEofthVfGI4VKpnwV&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="sha">sha256 27683531d6732882db97c5b7c280becd8c0e4ffc126e0b4296fec77b43784c93</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1qVudvVnMoyeuvV2zc_FNs_7bHiFPfq3_&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
@@ -48,7 +48,7 @@
   <div class="card">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.10.0 &middot; 0.9.0 &middot; 0.8.0 &middot; 0.7.0 &middot; 0.6.0 &middot; 0.5.0 &middot; 0.4.0 &middot; 0.1.0</div>
+        <div class="ver">0.10.1 &middot; 0.10.0 &middot; 0.9.0 &middot; 0.8.0 &middot; 0.7.0 &middot; 0.6.0 &middot; 0.5.0 &middot; 0.4.0 &middot; 0.1.0</div>
         <div class="meta">Earlier builds. Install 0.9.0</div>
         <div class="sha">sha256 3744bfdde1999eb8e71278c3770c650bfa35f03eca1fd31765e4a1337284f27c</div>
       </div>
