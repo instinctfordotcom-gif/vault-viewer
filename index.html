@@ -35,12 +35,12 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.76 <span class="tag">LATEST</span></div>
-        <div class="meta">THE SHADERS ARE LINKED BEHIND THE BAR, NOT IN THE STREET. A program is linked the first time a material meets the renderer, and that first meeting was a draw call with the player already standing in the street: two programs existed when the city had loaded and fifty by the end of a two-minute run, with 28 to 36 seconds of that run spent inside the GL program setup. A third loading task now compiles the scene, then draws one shadowed frame so the twelve depth-material variants exist too - they only appear once the shadow map has drawn that material, which a scene compile cannot reach. Measured: 59 programs at the moment the bar comes down, against 2 before. The bar is longer by about the length of the hitch, which is the trade. Also in this build, the tile contract: six of its seven gaps closed. Authored props reach the renderer through the road build, a record inside its construction window draws a site with a crane, a tile that spells mapPoints is refused by name instead of loading as an empty map, and the generator now reports how many districts it was handed. Spawn is still open. Gate: PASS, 48 of 48, winding 7 surfaces 0 inside out, boot frame 733 draws. Not yet run on a phone.</div>
+        <div class="ver">0.3.78 <span class="tag">LATEST</span></div>
+        <div class="meta">THE CITY STOPS THROWING AWAY WHAT IS IN FRONT OF IT. Every chunked layer in the city shares one userData object across all its pieces, and the chunker then wrote each cell's centre into that one object, so every cell reported the last cell's position and the distance rule hid or showed the WHOLE layer on that single number. The rooftop layer was cut into 41 cells, all 41 were hidden, and 120,130 triangles sat in the scene with none of them drawn. One line - each piece now gets its own copy - and at one crossing camera the same street draws 64 more meshes, 55 more draws and 101,378 more triangles, with the mesh count unchanged at 2,262: nothing was added, things that were being thrown away are now drawn. Also in this build, the coffin in the prologue is wood instead of one orange panel, and two measurement patches land in the QA tools. Gate: the boot reached ready in 79 seconds, played the intro on the real page and raised no page errors, with 34 checks green; the frame checks could not run because this box lost its WebGL context mid-run, so this build has NOT been photographed through the gate. Not yet run on a phone.</div>
         <div class="meta">24.3 MB &middot; 24 Dec 2026</div>
-        <div class="sha">sha256 9085c7c71f273970a230555d68493ff1c5adacdd3110eca4856b06b245e5e4d8</div>
-        <div class="sha">built from b299475 &middot; body e7bde432</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1vtolr5QoC2DT3dhk1lQdyzjvDaNuH0ts&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="sha">sha256 cb02514b283805976460f23c1efce822f0230cdee341ef8d8d3b5348a179632f</div>
+        <div class="sha">built from ad03538</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1O8lboGI9EBqsWjhJKf8u2TgIWxrnMv2i&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
