@@ -35,12 +35,12 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.78 <span class="tag">LATEST</span></div>
-        <div class="meta">THE CITY STOPS THROWING AWAY WHAT IS IN FRONT OF IT. Every chunked layer in the city shares one userData object across all its pieces, and the chunker then wrote each cell's centre into that one object, so every cell reported the last cell's position and the distance rule hid or showed the WHOLE layer on that single number. The rooftop layer was cut into 41 cells, all 41 were hidden, and 120,130 triangles sat in the scene with none of them drawn. One line - each piece now gets its own copy - and at one crossing camera the same street draws 64 more meshes, 55 more draws and 101,378 more triangles, with the mesh count unchanged at 2,262: nothing was added, things that were being thrown away are now drawn. Also in this build, the coffin in the prologue is wood instead of one orange panel, and two measurement patches land in the QA tools. Gate: the boot reached ready in 79 seconds, played the intro on the real page and raised no page errors, with 34 checks green; the frame checks could not run because this box lost its WebGL context mid-run, so this build has NOT been photographed through the gate. Not yet run on a phone.</div>
+        <div class="ver">0.3.79 <span class="tag">LATEST</span></div>
+        <div class="meta">THE INTERSECTIONS HAVE LIGHTS, THE ROOFS ARE ON THE BUILDINGS, AND NOBODY'S BOOTS ARE IN THE FLOOR. Traffic-light coverage was measured on every tile for the first time and it was false: 69 intersections across the seven tiles had no signal, because the clustering rule chained across 7 m cells and a cluster could sprawl over two junctions and leave a third eleven metres away with nothing on it. Fixed by union-find over nodes within 4.5 m, a sweep for crossings the survey never split, arm dedupe by street name, and furniture placed from the arm's own node. All seven tiles now audit 0 missing. The rooftop layer covers 1,756 of 1,756 roofs in one draw, +135,880 triangles, and its parapet courses are walls rather than floating single-sided caps. The mission-1 camera was applying no composed shot at all - the branch sat below an early return that the dialogue itself triggered - so the opening two-shot is now the two-shot it composed, at 4.31 m. Street furniture and facades move together off the albedo lift, the talk clips no longer put both boots 39 mm under the floor, and jump_loop is an animation instead of a pose. Gate: PASS, 39 checks, boot frame read with the context alive. Not yet run on a phone.</div>
         <div class="meta">24.3 MB &middot; 24 Dec 2026</div>
-        <div class="sha">sha256 cb02514b283805976460f23c1efce822f0230cdee341ef8d8d3b5348a179632f</div>
-        <div class="sha">built from ad03538</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1O8lboGI9EBqsWjhJKf8u2TgIWxrnMv2i&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="sha">sha256 e1314c4ce7ab38405aad9f8cd2290e7abb7199bcb81ef1248dd29a38b0e1d7a0</div>
+        <div class="sha">built from e3ef963</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1uxdSzt78xvVqFIty8bzAgIEyVOs2X3JU&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
