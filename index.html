@@ -36,11 +36,11 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.1.2 <span class="tag">LATEST</span></div>
-        <div class="meta">TWO FIXES ON THE FIRST BUILD, both about the first minute of use. The phone scan could finish before the app's own screen had finished loading, so the library arrived at a page that was not listening and the list stayed blank until a rescan - scan results are now held and delivered the moment the screen is ready. And the play button did nothing until you had picked a track from the list at least once, because the player had nothing loaded to start; play now starts the first track by itself. Everything else is unchanged: the album blurred across the whole screen, the cover as a floating card, the line you are on in big serif with the lines around it faded, the pill at the bottom with progress, times, thumbnail and play-pause, Music/Download/SnapTube scanned, lyrics timecoded from LRCLIB or the file's own tags and cached, and a plain "no lyrics for this one" when neither has them.</div>
-        <div class="meta">101 KB &middot; 25 Dec 2026</div>
-        <div class="sha">sha256 cd6b9cca8d2240ef4ccbe05ad931c7b3adee9d2bddc48358ec70369f183738d8</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1144DjuayAOt7wf2VVMS5C1yvNuQ1te-W&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="ver">0.4.0 <span class="tag">LATEST</span></div>
+        <div class="meta">SPOTIFY IS IN. The same now-playing screen, but the source can be his Spotify account: tap the list at the top right, pick Spotify, Connect, and it signs in on Spotify's own page - the password never touches the app, only a token comes back to it. While Spotify is the source the cover, the blurred backdrop, the progress and the lyric highlight all come from Spotify's live player state, the words are timed from LRCLIB by title, artist and duration, and the buttons are real: play/pause, next, previous, and dragging the progress bar seeks. If nothing is playing on Spotify the screen says so and tells him to open Spotify and play something rather than sitting blank. The official Spotify logo sits on the artist line whenever Spotify is the source. Phone files still work exactly as before - that is the "This phone" side of the same switch - and lyrics are cached per track either way.</div>
+        <div class="meta">105 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 ff2f59c7e43861a220f2e4872c6c86126a76db5ce7c600356ce08d86f58e1d73</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1Xgd8utFmWDiGwkSo7xfSh1aexLO_MIb_&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
@@ -48,15 +48,15 @@
   <div class="card">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.1.0</div>
-        <div class="meta">The very first build of the same screen. Install 0.1.2</div>
+        <div class="ver">0.1.2 &middot; 0.1.0</div>
+        <div class="meta">Earlier builds of the same screen. Install 0.4.0</div>
         <div class="sha">sha256 3744bfdde1999eb8e71278c3770c650bfa35f03eca1fd31765e4a1337284f27c</div>
       </div>
       <a class="btn" href="https://drive.usercontent.google.com/download?id=1FgA3pR5J5f712OrTKUwDgKpslpgUOMAk&amp;export=download&amp;confirm=t">Install</a>
     </div>
   </div>
 
-  <p class="note">Sleeve needs access to your music the first time it opens: allow it, then tap Scan for music. Lyrics need a connection the first time a track is played, then they are cached. Spotify is not in this build yet.</p>
+  <p class="note">Sleeve needs access to your music the first time it opens: allow it, then tap Scan for music. Lyrics need a connection the first time a track is played, then they are cached. Spotify needs a connection; the phone side works offline.</p>
 
   <h2 class="proj">Kin</h2>
   <p class="sub">Third-person crime game. Newark, modelled from the real city, at night.</p>
