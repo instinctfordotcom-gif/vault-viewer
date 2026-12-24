@@ -36,11 +36,11 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.4.0 <span class="tag">LATEST</span></div>
-        <div class="meta">SPOTIFY IS IN. The same now-playing screen, but the source can be his Spotify account: tap the list at the top right, pick Spotify, Connect, and it signs in on Spotify's own page - the password never touches the app, only a token comes back to it. While Spotify is the source the cover, the blurred backdrop, the progress and the lyric highlight all come from Spotify's live player state, the words are timed from LRCLIB by title, artist and duration, and the buttons are real: play/pause, next, previous, and dragging the progress bar seeks. If nothing is playing on Spotify the screen says so and tells him to open Spotify and play something rather than sitting blank. The official Spotify logo sits on the artist line whenever Spotify is the source. Phone files still work exactly as before - that is the "This phone" side of the same switch - and lyrics are cached per track either way.</div>
+        <div class="ver">0.5.0 <span class="tag">LATEST</span></div>
+        <div class="meta">FIXES THE SWITCHING HE REPORTED. The player used to keep two separate ideas of what was playing - one for the phone, one for Spotify - so the screen could sit on the Spotify side while a file from the phone was actually playing, showing "nothing playing" with no cover, no name and no lyrics. There is now one state and one place that draws it, and the source follows the audio: tapping a song on the phone switches the screen to the phone, and a playing local track can no longer be overwritten by an empty Spotify answer. The Spotify side redraws from the last thing Spotify told it the moment you switch to it, instead of blanking until the next poll. The library panel also now sits above the player instead of behind it, which is why the chips were hard to hit. Everything else is 0.4.0: Spotify login, the same now-playing screen for both sources, lyrics timed from LRCLIB either way, and the official Spotify logo on the artist line when Spotify is the source.</div>
         <div class="meta">105 KB &middot; 25 Dec 2026</div>
-        <div class="sha">sha256 ff2f59c7e43861a220f2e4872c6c86126a76db5ce7c600356ce08d86f58e1d73</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1Xgd8utFmWDiGwkSo7xfSh1aexLO_MIb_&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="sha">sha256 8e34ea9c2bf796e57f054ab69e3282b0bf6bcb1d41bce180582307c4c2f1d79d</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1K-7VDcY-XL1joDrgr1dr0hSXXfjkr7ON&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
@@ -48,8 +48,8 @@
   <div class="card">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.1.2 &middot; 0.1.0</div>
-        <div class="meta">Earlier builds of the same screen. Install 0.4.0</div>
+        <div class="ver">0.4.0 &middot; 0.1.2 &middot; 0.1.0</div>
+        <div class="meta">Earlier builds. Install 0.5.0</div>
         <div class="sha">sha256 3744bfdde1999eb8e71278c3770c650bfa35f03eca1fd31765e4a1337284f27c</div>
       </div>
       <a class="btn" href="https://drive.usercontent.google.com/download?id=1FgA3pR5J5f712OrTKUwDgKpslpgUOMAk&amp;export=download&amp;confirm=t">Install</a>
