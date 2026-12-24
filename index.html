@@ -35,12 +35,12 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.3.75 <span class="tag">LATEST</span></div>
-        <div class="meta">THE SPRINT AND THE CROUCH BOTH STAND ON THE GROUND NOW. The sprint is re-solved (pitched) and grafted sprint only: the planted sole travels 0.356 m over the middle 80 per cent of the stance, 5.297 m/s, which is what the clip was re-solved to. crouch_walk was passing through the floor - its sole ran from 114 mm under the ground to 461 mm above it while every other grounded clip sits within a millimetre or two of zero - and it is re-solved onto the ground plane and grafted crouch_walk only: sole now 0.0000 to +0.0900 on both feet, stance 62 and 64 per cent against 4 and 2. The gait table the controller reads is now generated from the body by the build itself, from the planted sole's contact velocity over the middle 80 per cent of the stance rather than the foot node's position: walk 1.604, run 3.680, sprint 5.297. Gate: PASS, 47 of 47, winding 7 surfaces 0 inside out, boot frame 733 draws. Not yet run on a phone.</div>
+        <div class="ver">0.3.76 <span class="tag">LATEST</span></div>
+        <div class="meta">THE SHADERS ARE LINKED BEHIND THE BAR, NOT IN THE STREET. A program is linked the first time a material meets the renderer, and that first meeting was a draw call with the player already standing in the street: two programs existed when the city had loaded and fifty by the end of a two-minute run, with 28 to 36 seconds of that run spent inside the GL program setup. A third loading task now compiles the scene, then draws one shadowed frame so the twelve depth-material variants exist too - they only appear once the shadow map has drawn that material, which a scene compile cannot reach. Measured: 59 programs at the moment the bar comes down, against 2 before. The bar is longer by about the length of the hitch, which is the trade. Also in this build, the tile contract: six of its seven gaps closed. Authored props reach the renderer through the road build, a record inside its construction window draws a site with a crane, a tile that spells mapPoints is refused by name instead of loading as an empty map, and the generator now reports how many districts it was handed. Spawn is still open. Gate: PASS, 48 of 48, winding 7 surfaces 0 inside out, boot frame 733 draws. Not yet run on a phone.</div>
         <div class="meta">24.3 MB &middot; 24 Dec 2026</div>
-        <div class="sha">sha256 74305615fb24fa928823c46295432d43572415f86b5e41ca993576394c0e8186</div>
-        <div class="sha">built from f5a9668 &middot; body e7bde432</div>
-        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1m42aSwBUEH-QpGdJKeaK38j3KV6F2HJ-&amp;export=download&amp;confirm=t">Install</a></div>
+        <div class="sha">sha256 9085c7c71f273970a230555d68493ff1c5adacdd3110eca4856b06b245e5e4d8</div>
+        <div class="sha">built from b299475 &middot; body e7bde432</div>
+        <div style="margin-top:14px"><a class="btn" href="https://drive.usercontent.google.com/download?id=1vtolr5QoC2DT3dhk1lQdyzjvDaNuH0ts&amp;export=download&amp;confirm=t">Install</a></div>
       </div>
     </div>
   </div>
