@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.39.1 <span class="tag">LATEST</span></div>
+        <div class="ver">0.39.2 <span class="tag">LATEST</span></div>
+        <div class="meta">THIS APP CAN BE THE PLAYER ITSELF. It now loads Spotify's own player library and, when the conditions are right, becomes a Spotify device in its own right - so tapping a tile starts music with nothing else open, and playback is handed to this app instead of to the Spotify app. It only attempts it when it can actually work: the page has a secure origin, the phone passed the protected-audio check, and this is the real app. Every way it can fail is named on the Spotify panel - the library not loading, the login not allowed to stream, the account not allowed to stream, the player going offline - so a refusal reads as a reason instead of silence. If the phone cannot play protected audio, nothing here runs and the app keeps controlling the Spotify app exactly as before.</div>
+        <div class="meta">527 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 9a309c2683cd3bead17fc0852ccdebc2b62cde516f3379639961f850ebdd3550</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1yifMe7rnVLL8crcHZpghNKtp9p2tUC03&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+<div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.39.1</div>
         <div class="meta">THE APP NOW HAS A SECURE ORIGIN, AND ASKS YOUR PHONE ONE QUESTION. Spotify's player SDK refuses a page that is not https, and the page was loaded from a file, so the app is now served from its own https origin inside the app itself - same files, same look, nothing fetched. The login also asks for the streaming permission that SDK needs, so the consent screen gets one more line. And the Spotify panel now prints the answer to the question that decides whether this app can be the player itself: whether your phone's WebView can play protected audio through Widevine. If it says yes, the next build can start music with nothing else open. If it says no, the app has to keep commanding the Spotify app and will say so instead of failing quietly. The library chips at 360 were clipping - fixed.</div>
         <div class="meta">523 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 372f28ce59d4a8df9e3617e29f3cbd6a07fd4c2374786148bf42510b739a28c1</div>
