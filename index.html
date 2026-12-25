@@ -36,7 +36,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.11.7 <span class="tag">LATEST</span></div>
+        <div class="ver">0.11.8 <span class="tag">LATEST</span></div>
+        <div class="meta">THE FLASH STOPS GUESSING, AND THE PLAYER IS CHECKED LIVE. The flash was firing on a clock of its own rather than on the song, which is why it read as random. It now works from evidence. The app reports whether audio frames are actually arriving, and whether anything is being detected in them, and the screen says which of the three it is: listening and on the beat, following a tempo grid because the audio is silent, or off because no tempo is known for the track. The tempo grid is computed from the track's own position, so it starts at the song's first beat, re-anchors on every seek and every track change, and cannot drift away from the music. With no tempo known there is no flash at all, because a wrong flash is worse than none. The detector is also fed at the full capture rate now: at half rate the onset window spanned nearly five seconds and a hit could land a tenth of a second late. And the live check he asked for is permanent: every tick compares the track, the playing state and the position on screen with what the player says, says so in plain words when they disagree ("showing 1:12 but the player says 1:31"), and lets the player win.</div>
+        <div class="meta">149 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 8584a072558cd4f465d03263e9f8cbb14174c70d87a48c432f7df165c5078625</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1WWmeBVK_0fAykgs53R1q4tgkyggtzT5g&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.11.7</div>
         <div class="meta">THE LINE THAT KILLED THE STARTUP. One line in the library panel called the search panel closed, and the search panel called the library panel back. The two ran each other in a loop until the page threw a stack overflow, at startup, before the poll was ever started. That is why the screen sat still, the clock never moved and the words never followed the song: the app was not slow, it was dead from the first second. It is fixed. An error can no longer be silent either, because the next one will write itself on the screen instead of leaving a frozen picture. Also here: the shown position now runs on from the last report instead of waiting for the next one, so a line lands when it is sung and a seek moves the words at once; the lyrics can be nudged per song in 100 ms steps and the nudge is kept on the phone; and the version number is honest again, because the manifest had been stuck at 0.10.10 for several builds.</div>
         <div class="meta">145 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 a25f56f7cf8c57d40eb43a37925c06aaa986273f5cba3a30811a8eca71ff90ee</div>
