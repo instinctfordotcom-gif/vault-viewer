@@ -36,7 +36,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.13.0 <span class="tag">LATEST</span></div>
+        <div class="ver">0.14.0 <span class="tag">LATEST</span></div>
+        <div class="meta">RECOGNITION WITHOUT THE NETWORK. Playing offline, the app knew nothing about the song it was playing: a plain backdrop, no lettering, and a lyric page with the words but no timings. The effect no longer depends on a request at all. The album tag travels with the track, so a table on the phone now maps album names - every spelling, remaster suffix and punctuation variant of them - to the backdrop, the era and the lettering, and it is built for every album that has an effect rather than only the ones played so far. When the album tag is missing or is a compilation the song itself decides, from the title. Nothing waits on the network for this, so it is right the first time a track appears. An album with no effect now says so on the player instead of leaving a generic backdrop and a question. What genuinely cannot be known locally is kept instead: the treatment, the timed lyrics and the cover are stored per track on the first sight of it, keyed by artist, title and duration, and a stored record is a hit with no request at all. A lyric record that has only the words is still served offline and is quietly upgraded when a timed version can be found, so a failed refresh never costs what was already there. There is a refresh line in the sheet for when he wants a record asked again. And the words-only note is no longer drawn as a line of the song: it is a small plain strip above the lyrics, in its own panel. The queue and search lists also get brighter numbers, inset dividers, a marker on the track that is playing, a calmer scan button and a count while filtering.</div>
+        <div class="meta">169 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 216d5e400626cb45be60f63eb87779cd7812989b4da989960cd1e38f67684d15</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1o-L4Qz77in8hsy6Tp8Q_oUNfLktKmZKy&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.13.0</div>
         <div class="meta">THE PERFORMANCE IS REMEMBERED. While the app plays a file and can hear it, it now writes down how that track actually went: every hit it detected with a strength, the tempo it fitted, and a vocal envelope - how loud the voice is, six or seven times a second, with the stretches where there is no voice at all kept as zeros, so an instrumental is known rather than guessed. On Spotify, where the app cannot hear anything, both are replayed against the player's reported position: the flash from the recorded hits, and the ring round the cover - its brightness, its spin and when it drops behind the artwork - from the recorded voice. So the performance he saw once from his own file comes back without hearing a thing. The map is keyed by artist, title and duration, and a map more than two seconds off is refused, because a different master would desync both the beats and the voice. Where the audio is available, live detection still wins. Nothing but the numbers is stored, one small file per track in the app's own storage, and a recording that stopped early is not allowed to replace a map that covers the track. The state line says which of the three is running: listening, on the stored beat map, or a tempo grid.</div>
         <div class="meta">165 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 6d63cec04a0f484f42ff575a881e8fda49ff671234aad9d2522ac87193b33306</div>
