@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.41.0 <span class="tag">LATEST</span></div>
+        <div class="ver">0.42.0 <span class="tag">LATEST</span></div>
+        <div class="meta">THE ONE-TIME PERMISSION. Spotify will not let another app drive it until you have said yes once in Spotify's own screen, and the app was connecting in a mode that never asks. Now, when Spotify refuses for that reason, the app asks once with that screen enabled: Spotify opens its own page, you tap agree, and the track you tapped starts. Every later connection stays silent, because the permission lives in Spotify, not in this app. While that screen is up, the line over the player says "Spotify is asking you to allow this app - tap Agree there", and it is now readable on the home page too, where you tapped. The app also sends Spotify the same callback address your login uses, so the request matches what is registered for it.</div>
+        <div class="meta">663 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 595c6e9f80073b78683fd2e79e7918dd9ccf0bd494134aea71f9d329a16c33b2</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1QVDeVbWzr9udmLgpEwZHx5ewqAxH_BRE&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.41.0</div>
         <div class="meta">THE MISSING PIECE. Spotify's kit needs a small JSON library called Gson, and it was not in the app, so the moment the background connection started it failed with a missing-class error - which is exactly the line the last build printed. Gson is now inside the app. Checked before shipping: the built file contains the class that was missing, and the compiler that packs the app now reports no missing classes at all. The kit's other outside reference turned out to be a label on some fields that the phone simply ignores when it is absent, so nothing else had to be added.</div>
         <div class="meta">663 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 d029ccc8d1c7cb48b7dc03be203b4c581fdea247b3edd212352cbd5ca418f6de</div>
