@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.38.7 <span class="tag">LATEST</span></div>
+        <div class="ver">0.38.8 <span class="tag">LATEST</span></div>
+        <div class="meta">THE CAPTURE ASKS ANDROID FOR PERMISSION THE WAY ANDROID NOW WANTS IT. From Android 14, a screen-and-audio capture grant is only issued to an app whose foreground service is already running with the media-projection type. The manifest declared the type, but the service was never started with it at runtime, which is one of the ways this can be refused. The service now goes up with that type before the grant is requested and drops it when capture stops. If the service path does not get there, the old direct request still runs, so nothing is worse than before.</div>
+        <div class="meta">519 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 db6103a3f04d6776ff57b24c3bf66008b35f7d95ffaa7c6d4c11afeaef0d1ff7</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1T-ll5gBNqjaNSz1U2_mTjSiwbX5C-pBB&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+<div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.38.7</div>
         <div class="meta">THE RING CAN COME BACK AFTER THE APP HAS BEEN AWAY. A playback-capture grant is spent the moment it is released - Android never hands the same one out twice - and the app was holding on to the spent one. So once the ring had heard Spotify and the app went to the background, coming back tried to reuse the dead grant, failed inside the recorder, and never asked again: the ring stayed dead for the rest of the session saying "capture failed". The spent grant is now dropped when capture stops, so the next time the ring is armed it asks for a fresh one. A declined or dismissed prompt no longer blocks the ring for good either.</div>
         <div class="meta">527 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 3762de550c5a766ba7d014aa141cfb61b155dd0c46f0dd4c00c701e424a2dd46</div>
