@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.39.0 <span class="tag">LATEST</span></div>
+        <div class="ver">0.39.1 <span class="tag">LATEST</span></div>
+        <div class="meta">THE APP NOW HAS A SECURE ORIGIN, AND ASKS YOUR PHONE ONE QUESTION. Spotify's player SDK refuses a page that is not https, and the page was loaded from a file, so the app is now served from its own https origin inside the app itself - same files, same look, nothing fetched. The login also asks for the streaming permission that SDK needs, so the consent screen gets one more line. And the Spotify panel now prints the answer to the question that decides whether this app can be the player itself: whether your phone's WebView can play protected audio through Widevine. If it says yes, the next build can start music with nothing else open. If it says no, the app has to keep commanding the Spotify app and will say so instead of failing quietly. The library chips at 360 were clipping - fixed.</div>
+        <div class="meta">523 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 372f28ce59d4a8df9e3617e29f3cbd6a07fd4c2374786148bf42510b739a28c1</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1AFyU014yQFYvw4RcnnZdr40D_9tl1lsT&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+<div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.39.0</div>
         <div class="meta">YOUR SPOTIFY, IN OUR INTERFACE. Choosing Spotify and connecting now lands on a home of your own music: filter chips, then your playlists, saved albums, artists you follow, what you played lately and your top tracks, in the same glass cards as the browse grid. Tapping a tile starts it in Spotify and the player bar takes over. A row Spotify refuses says why instead of looking empty, and an account with nothing in it says so in one line. This build also asks for the reading permissions the library needs, so the first connect after installing will show a longer consent list - approve it or the rows cannot load.</div>
         <div class="meta">523 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 1b246ad4ae2293e74b2174e68306bca80b85ceed350460e3cff4e7496f2998d7</div>
