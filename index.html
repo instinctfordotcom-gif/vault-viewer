@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.30.0 <span class="tag">LATEST</span></div>
+        <div class="ver">0.30.1 <span class="tag">LATEST</span></div>
+        <div class="meta">ONE HANDSHAKE INSTEAD OF ONE PER CALL. Every call to Spotify was opening a fresh connection and then tearing it down, so each one paid for a TLS handshake again. The connection now goes back to the pool and the next call reuses it. Measured against Spotify's own host: 65 ms for a fresh connection, 46 ms reused, and a phone's radio makes that gap wider. His app's own timing line will show the difference on his phone.</div>
+        <div class="meta">213 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 fd22ca559d5e8aae05593360c50db4c8f2be0fef5ad18618428f929c4148ae9a</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1VBJ1eIByUat3YlkSJzW_AbEJBnpqFDaH&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.30.0</div>
         <div class="meta">THE BUTTON MOVES ON THE TAP. Pressing play on Spotify used to change nothing on screen until Spotify answered and the app then waited another 400 ms before asking for the state: 715 ms measured, with the app looking like it had ignored the tap. The button now moves the instant it is touched, Spotify is told, the artificial wait is gone, and a state answer that is older than his own finger is ignored for one round trip so the button cannot flicker back. Measured on the same rig with the same simulated 250 ms round trip: 715 ms before, 0 ms after. If Spotify refuses the command the button goes back and the panel says why.</div>
         <div class="meta">213 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 1ac23e26a03d4ccd7ab9096e088d598c6cec7b95dee032a78ca2cb5b13a15269</div>
