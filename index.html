@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.40.2 <span class="tag">LATEST</span></div>
+        <div class="ver">0.40.3 <span class="tag">LATEST</span></div>
+        <div class="meta">THE FIRST-RUN CASE. The background connection was being handed the app's context instead of the screen's, and the one moment that matters is the very first time, when Spotify may want to show its authorization step: an app context cannot open a screen without an extra flag the kit does not set, so that path could have failed exactly once and never again. It now gets the screen, as Spotify's own instructions say. If Spotify still wants a sign-in first, the line says so in those words instead of a class name.</div>
+        <div class="meta">575 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 cf74a9329568c2165bab320bca0dd421cb06c896494720837c775d78d94d9526</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1728mXa-5i6GooKtVIFSYZtOomJ30O-2m&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.40.2</div>
         <div class="meta">SWIPE DOWN AND THE LIBRARY COMES UP. A downward swipe on the now-playing screen brings the panel up from the bottom of the screen, travelling rather than appearing. Choosing Spotify now starts the connection on its own, so the first cover you tap plays instead of starting a connection first, and if it cannot connect the reason is printed in the panel where you are looking and again over the player when you close it.</div>
         <div class="meta">575 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 600c9252389dcac7ef4f3717d2e946c746f5f30e7b5a03653f05c1e3d1f97bf3</div>
