@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.40.3 <span class="tag">LATEST</span></div>
+        <div class="ver">0.41.0 <span class="tag">LATEST</span></div>
+        <div class="meta">THE MISSING PIECE. Spotify's kit needs a small JSON library called Gson, and it was not in the app, so the moment the background connection started it failed with a missing-class error - which is exactly the line the last build printed. Gson is now inside the app. Checked before shipping: the built file contains the class that was missing, and the compiler that packs the app now reports no missing classes at all. The kit's other outside reference turned out to be a label on some fields that the phone simply ignores when it is absent, so nothing else had to be added.</div>
+        <div class="meta">663 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 d029ccc8d1c7cb48b7dc03be203b4c581fdea247b3edd212352cbd5ca418f6de</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1qOdlkoDbU3gDZhY7EtUSjo-lRwx_ikBM&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.40.3</div>
         <div class="meta">THE FIRST-RUN CASE. The background connection was being handed the app's context instead of the screen's, and the one moment that matters is the very first time, when Spotify may want to show its authorization step: an app context cannot open a screen without an extra flag the kit does not set, so that path could have failed exactly once and never again. It now gets the screen, as Spotify's own instructions say. If Spotify still wants a sign-in first, the line says so in those words instead of a class name.</div>
         <div class="meta">575 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 cf74a9329568c2165bab320bca0dd421cb06c896494720837c775d78d94d9526</div>
