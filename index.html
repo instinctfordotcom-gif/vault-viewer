@@ -36,7 +36,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.11.8 <span class="tag">LATEST</span></div>
+        <div class="ver">0.11.9 <span class="tag">LATEST</span></div>
+        <div class="meta">A TEMPO FOR EVERY TRACK, AND THE NOTE OFF THE WORDS. The flash needs a tempo when it cannot hear the audio, and it was not getting one: a title like "Blood on the Dance Floor" arrives on the phone dressed up with album and version decoration, and the lookup searched the whole dressed-up string, which matches nothing. The title is now stripped to the bare song name before searching, and if the strict search still comes back empty it is asked again in plain words. A lookup that lands after the track has started now reaches the flash instead of being cached and ignored for the rest of the song. Answers are kept, so it is one lookup per track. And if every source comes back empty the line says the lookup found nothing, which is a different fault from the audio being silent, and he needs to know which one he is looking at. The state line has also moved out of the lyrics and into its own strip above the control bar, so it can never cover a line of the song.</div>
+        <div class="meta">149 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 1fb4eaa1cedddcea65ceeb8c865d72e7340cc0887cc5a055a73f2d8d3e2eeee2</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1sL_lbgWxqWm7og0irxzQKJ_CCbcKz_hX&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.11.8</div>
         <div class="meta">THE FLASH STOPS GUESSING, AND THE PLAYER IS CHECKED LIVE. The flash was firing on a clock of its own rather than on the song, which is why it read as random. It now works from evidence. The app reports whether audio frames are actually arriving, and whether anything is being detected in them, and the screen says which of the three it is: listening and on the beat, following a tempo grid because the audio is silent, or off because no tempo is known for the track. The tempo grid is computed from the track's own position, so it starts at the song's first beat, re-anchors on every seek and every track change, and cannot drift away from the music. With no tempo known there is no flash at all, because a wrong flash is worse than none. The detector is also fed at the full capture rate now: at half rate the onset window spanned nearly five seconds and a hit could land a tenth of a second late. And the live check he asked for is permanent: every tick compares the track, the playing state and the position on screen with what the player says, says so in plain words when they disagree ("showing 1:12 but the player says 1:31"), and lets the player win.</div>
         <div class="meta">149 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 8584a072558cd4f465d03263e9f8cbb14174c70d87a48c432f7df165c5078625</div>
