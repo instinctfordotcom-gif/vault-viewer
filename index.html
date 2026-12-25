@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.45.1 <span class="tag">LATEST</span></div>
+        <div class="ver">0.45.2 <span class="tag">LATEST</span></div>
+        <div class="meta">THE APP NOW SAYS WHICH BUILD IT IS RUNNING, ON THE FIRST SCREEN. Your last report was the line still stuck on &quot;Starting Spotify in the background...&quot;, which is not what the code in 0.45.1 does - so either the app on your phone is not the app on this page, or the page it loads is not the page inside the app. Both are now impossible to miss: there is a small line just above the player bar that reads <b>Build 0.45.2 &middot; page 0.45.2</b>, the left number from the app itself and the right number from the page it is showing. If those two ever differ it says MISMATCH in red, and the same line is in the library footer. While I was there I made the page unable to serve an old copy of itself: every file the page loads now carries the build number in its address, the app refuses to use a cached copy, and it throws its cache away once each time you install a new version. Everything from 0.45.1 is still in here - the four and a half second deadline that opens Spotify with the track instead of waiting forever, the cover pull, and the library button in the top bar. Send me a screenshot of that line if it still will not play.</div>
+        <div class="meta">667 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 23f9b78f7c5668868d2c3d0cfecb14384d7a40d4281641e3f17c1e2879dc96c0</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1nXPOR70sXFGsd3I01sS_kCuFLSXT8H3H&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+<div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.45.1</div>
         <div class="meta">NO MORE WAITING ON SPOTIFY, AND THE LIBRARY HAS A DOOR YOU CAN SEE. Two faults from your last run. One: when Spotify never answered, the line said it was starting Spotify in the background and stayed there forever. The connect now has a deadline - about four and a half seconds - and when it runs out the app stops waiting, opens Spotify with the track you tapped, and says so: the line goes from &quot;Starting Spotify in the background…&quot; to &quot;Played by opening Spotify&quot; by itself. Every tap now ends in a track playing or a sentence saying what happened. Two: the library. Swiping the cover down drags the library up with your finger instead of jumping, and letting go past about a third of the way finishes the job; let go earlier and it slides back. Letting go no longer also flips the page into big lyrics, which is what made it look like the swipe did nothing. There is also a visible library button in the top bar, next to the source button, so nothing depends on knowing the gesture.</div>
         <div class="meta">667 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 309fddf45a5108b5569b693f78c1fbd95d2d3df91c8dbab90bcea25f68ecace9</div>
