@@ -36,7 +36,19 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.40.0 <span class="tag">LATEST</span></div>
+        <div class="ver">0.40.1 <span class="tag">LATEST</span></div>
+        <div class="meta">A REAL BUG IN 0.40.0, FOUND BY READING IT. The call that starts a track in the background was being made from the wrong thread, which is the kind of thing that works in a browser and fails on a phone. It now runs where it has to, so the background start has a fair chance. Also in here: the empty queue stopped saying "Nothing queued" when nothing is playing at all, and says what to do instead.</div>
+        <div class="meta">575 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 dc01833dcd0019d3a94092c42e1233340b14111c6a5572e91177395480ea653b</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1lZBxeDEaR_8zmuF4gWZi8U7AWqNhDr4n&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.40.0</div>
         <div class="meta">A TILE NOW STARTS THE MUSIC BY ITSELF. The app asks Spotify's own background service to play the track, so tapping a cover plays it without you opening Spotify first. While it connects the line over the player says "Starting Spotify in the background", and if it cannot, the line says why in words ("Spotify is in offline mode", "Spotify is not installed on this phone", "Spotify refused to let this app control it") instead of doing nothing. The panel also gained a line that says whether that route is ready. Two smaller fixes: the sheet no longer prints over the player bar or the notes under it, and the connection test now separates a search refused for the country parameter from one refused outright.</div>
         <div class="meta">575 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 3d4630226e9e480b4cd501316b361c9db73c041f17ab80111612e394b5e2739a</div>
