@@ -36,7 +36,115 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.22.0 <span class="tag">LATEST</span></div>
+        <div class="ver">0.24.0 <span class="tag">LATEST</span></div>
+        <div class="meta">THE LOOK IS YOURS. A new panel under the source button, opened from "The look" in the menu. Three presets that are different in temperature, glass, size and pace rather than one look with a different colour: Midnight, Ember (warm, crisp glass, bigger lyrics, a taller queue, rounder corners) and Frost (cold, heavy glass, smaller lyrics, a shorter queue, tighter corners). Under them, five things you can drag: glass blur, lyrics size, motion pace, queue height and corner radius, each named in words with its value beside it. The accent colour comes from the preset and marks the queue's playing row. Everything is saved on the phone, so it is the same when you open it again, and "Back to the default look" is one tap.</div>
+        <div class="meta">205 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 f5d6521b465d2caa102fd2c08f8c14c5284dd8f7a65671c7133b5f391a86b372</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1Od2KospY9dUuC6PWvB33-4Ov5fScaPGJ&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.23.5</div>
+        <div class="meta">A COVER BELONGS TO A SONG, NOT TO A POSITION. A radio row was showing another song's sleeve in the queue, and it turned out my test rig was handing it the wrong cover - but the same thing could happen for real: a cover is fetched by its position in the list, and a radio inserts rows while that fetch is in flight, so the answer could land on whatever song holds that position by the time it arrives. Every cover now comes back carrying the title and artist it was asked for, and a row ignores an answer that does not match and asks again. So a row either wears its own sleeve or shows the waiting or no-cover state, never someone else's.</div>
+        <div class="meta">201 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 5b9a2053bfdf72af9956ca2aebf4ecea4c26ae699eb1e8baf9833fd5ced0e621</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1p_nSeZlP7ydb6IQMdKoOw6iqpLCl5eDG&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.23.4</div>
+        <div class="meta">NOTHING ON SCREEN BUT HIS MUSIC. The lines under the cover and in the sheet were written by whoever built the app, not for whoever uses it: one of them announced that the screen had caught up with the player, another said the lyrics came back as "http 200". They now say only what is happening, in words you would use - "No video attached for this song, so the cover stays up", "5 timed lines, from lrclib", "Backdrop: on for Thriller". When the screen catches up with the player it does it quietly, because that is the app doing its job, not news. A refusal still speaks plainly.</div>
+        <div class="meta">201 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 d8df6501d6ffff0e3ec33aa4f56add71e3a6f11fadf18da82752dfd956ebdfea</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1PHInFm73rblySppKwnhieZ96ig3radaY&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.23.3</div>
+        <div class="meta">EVERY ROW ITS OWN COVER, AND A TRUTH LINE THAT TELLS THE TRUTH. Two faults, both caught in a still. Covers were held against a queue position, so when a radio inserted its tracks after the playing one every later row shifted onto a cover that belonged to a different song - Billie Jean's sleeve appearing on five rows. The covers are now thrown away whenever the library changes shape and each row asks for its own again, so a row either has its own artwork or says "no cover art"; it can never wear someone else's. Second: the line under the cover said "waiting for playback" while the clock was running, because it was written at the moment the album changed and never revisited. It now follows what is actually happening, so it only says it is waiting when nothing is playing.</div>
+        <div class="meta">201 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 ff104f478351be00c4374585160f9beb80f2e3128b465e39cd750ddd719ff8d8</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1T-9A2mhaTJAaL4u84JjjlHk1Ps18DKfB&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.23.2</div>
+        <div class="meta">RADIOS, AS A QUEUE YOU CAN SEE. Three of them under the Audius search field: song radio from what is playing, artist radio from whoever is playing, and an endless one. None of them is hidden autoplay - the tracks land in the queue you already have, right after the one playing, as rows with their covers, and you can watch them come up. The endless one asks for more when fewer than three are left, and only ever adds to the end, so the list never jumps under you. When the catalogue has nothing next to a track, the panel says so in words instead of repeating the same songs. Built on the source that actually answers: Spotify's recommendations endpoint is marked deprecated on their own reference page now, Last.fm's similar-tracks call needs a key, and Audius answers "what is next to this" without one.</div>
+        <div class="meta">201 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 d34eb9670c2f00ef9141386e45edc49467f61dc46de7a1d90ced87b78032554c</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1rxzpOqCloek2LEonXIeWTtvv5L2vwxJT&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.23.1</div>
+        <div class="meta">THE AUDIUS ROWS READ LIKE THE QUEUE. A row's cover now has the same three states as the queue's: a cover that arrived carries a light frame and a shadow so a near-black sleeve reads as artwork, a cover still arriving is a dashed square with the track's initial, and a row with no cover at all is dashed with a dash and says "no cover art" under the title. Checked on a near-black sleeve, on a cover that fails to load, and on a row with none. Underneath, the groundwork for radios is in: the catalogue answers "what is next to this track", which is what a song radio and an endless one will be built from.</div>
+        <div class="meta">197 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 8a2473be44d44c5e62f52f60e45f1978da64cb7ff3c18ed148f447477516d10e</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=15XfU6ubKAsfghg0jY5NbrnbHbyMYIPDE&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.23.0</div>
+        <div class="meta">AUDIUS, THE OPEN CATALOGUE. A third source next to this phone and Spotify: search it or open it on what is moving right now, and tap a row to play. It needs no account, no key and no sign-in, because Audius's documented public API does not ask for one for reading and streaming. A track you tap joins the library as a streamed track, so the player, the queue, the ring and the backdrop treat it like anything else, and the source button shows the Audius mark while it plays instead of pretending it is a file on your phone. If Audius refuses or cannot be reached, the panel says so in words rather than going blank.</div>
+        <div class="meta">197 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 66963f5b938d4a64c168ed4113cd9542f50cdf86b1c823715b1577d6c338d088</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1EWmZbScsxd2QCjvTElz2z35Je5MwyqaD&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.22.2</div>
+        <div class="meta">A DARK COVER IS STILL A COVER. The queue's covers now carry a light frame and a shadow, so a sleeve that is almost black reads as artwork instead of looking like the empty square a failed load used to leave. The waiting state (that track's initial on a tinted square) and the honest "no cover art" row are now dashed and flat, which is how you can tell all three apart at a glance: a frame means the cover arrived, a dashed square with a letter means it is on its way, a dashed square with a dash means there is no cover for that track.</div>
+        <div class="meta">193 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 da720ca18e3deae13019fc4350ea87c758bf600499ef1fa2ece1685cc4b72b22</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1JU7Xr2TFutCh6-WqlgGAKX7229MVPQ1e&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.22.1</div>
+        <div class="meta">THE QUEUE'S COVERS. The rows under the playing track now fetch their own artwork and fill in as it arrives, instead of leaving an empty square. A cover that has not arrived yet shows that track's initial on a tinted square so the row looks made rather than broken, and a track with no cover at all shows a dash and says "no cover art" under the title. Also fixed: the queue re-renders while it is open, so a cover landing late never leaves a gap.</div>
+        <div class="meta">193 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 758b93686092719c25d9b384a6a7402dd644f6efeac7df6fe73c86f309a055bc</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1_flRarAmGXUvAMjk9AN5_bjd5hTo8ZBE&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.22.0</div>
         <div class="meta">THE BAR OPENS INTO THE QUEUE. Tap the player bar anywhere that is not a button - the artwork, the title, the empty space - and it grows upward: the queue unfolds above the progress line, what is playing marked at the top and the rest in order. The cover, the title, the artist, the progress and the transport stay exactly where they were the whole time; nothing you are listening to moves or disappears. Tap it again, tap the grab handle, or swipe down to put it back. Scrubbing the progress bar does not count as a tap, and with nothing playing it says so instead of opening an empty list. Also here: the Spotify queue feeds the same list, so a Spotify track shows what is coming up there too. Everything from 0.21.0 is still in - a video per song, Spotify's refusals in words with the connection test, one set of motion timings, and the panels with real glass depth.</div>
         <div class="meta">189 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 c0ecc0322d2a6b3ba61a315f7db4f7580f6a5894d65a85af2e4c7c2c5e8faa14</div>
