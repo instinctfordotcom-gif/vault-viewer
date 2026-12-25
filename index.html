@@ -36,7 +36,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.11.6 <span class="tag">LATEST</span></div>
+        <div class="ver">0.11.7 <span class="tag">LATEST</span></div>
+        <div class="meta">THE LINE THAT KILLED THE STARTUP. One line in the library panel called the search panel closed, and the search panel called the library panel back. The two ran each other in a loop until the page threw a stack overflow, at startup, before the poll was ever started. That is why the screen sat still, the clock never moved and the words never followed the song: the app was not slow, it was dead from the first second. It is fixed. An error can no longer be silent either, because the next one will write itself on the screen instead of leaving a frozen picture. Also here: the shown position now runs on from the last report instead of waiting for the next one, so a line lands when it is sung and a seek moves the words at once; the lyrics can be nudged per song in 100 ms steps and the nudge is kept on the phone; and the version number is honest again, because the manifest had been stuck at 0.10.10 for several builds.</div>
+        <div class="meta">145 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 a25f56f7cf8c57d40eb43a37925c06aaa986273f5cba3a30811a8eca71ff90ee</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1baAKD-HNxv-YVmk3xCdBa6qdKdBpO842&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.11.6</div>
         <div class="meta">THE STUCK SCREEN, THE STALE WORDS, AND A FLASH THAT HOLDS. Three faults. A saved lyric answer with no timings could still be read back and shown as a still page of words; any saved answer without timings is now deleted and asked for again, which repairs the songs he plays most on the next play. The player state is now treated as the only truth: the end of a track clears the lyric line and the backdrop and lets the service move on, and if it does not move within a second and a half the page asks for the next track itself; a change made outside the app is followed rather than ignored. And a watchdog says so on screen if the position stops advancing while the player claims to be playing, because a frozen screen must never be silent. The flash now holds while the low band is still sounding and releases when it actually falls, with a 900 ms ceiling so it cannot latch, and it is drawn on the frame the beat arrives rather than on the next one. The effect also restarts on every track of the album now, not just the first.</div>
         <div class="meta">145 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 3b4400f8efdf29557f5abcda9482827c331bf1c75e7b146c9992064c8879f2fa</div>
