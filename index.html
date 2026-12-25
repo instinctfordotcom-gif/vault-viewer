@@ -36,7 +36,19 @@
   <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.10.4 <span class="tag">LATEST</span></div>
+        <div class="ver">0.10.5 <span class="tag">LATEST</span></div>
+        <div class="meta">THE CARD BEHIND THE COVER NO LONGER COMES FROM THE WRONG SOURCE. In Spotify mode the tilted next-up card was showing a track from this phone, because the local library painted it and nothing cleared it when the source changed. Now the card is always the same source as the music: in Spotify mode it is the next track in the Spotify queue, in this phone mode it is the next file in the folder, and when Spotify has nothing queued the card is simply not there rather than borrowing a local track. Local artwork is also blocked from painting that card while Spotify is playing, so a late-arriving cover cannot leak across. The next button already acted on the right source in each mode, and the list stays local-only in Spotify mode. Groundwork for the queue sheet is in this build but the sheet itself is not open yet.</div>
+        <div class="meta">117 KB &middot; 25 Dec 2026</div>
+        <div class="sha">sha256 f2a8e27160819c8006fee5b5dfeff4b0519487dfd652db6cda063cca3cd16af2</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1T0n2YH588scYzfeEiY_Id4AOhWgLRehH&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.10.4</div>
         <div class="meta">THE OFF THE WALL BACKDROP NOW RUNS ON SPOTIFY, AND THE BACKDROP FILLS THE SCREEN. Two fixes. First, the effect only ever started when you picked a song from this phone; when the song came from Spotify the drawing layer was never switched on, so it sat there doing nothing. It is now armed on both paths. Second, the screen edges: the app was drawing inside a padded box, so the backdrop and the effect could not reach behind the status bar or behind the control pill, which is where the black strips came from. The padding now sits on the rows instead, so the backdrop goes edge to edge in portrait and landscape and only the controls and lyrics keep their margins. The overflow menu also has a one-line diagnostic: Backdrop, then on, off, or off because it failed, with the album it matched and whether the song came from this phone or Spotify. Landscape opens straight into the flipped view with a bigger cover.</div>
         <div class="meta">113 KB &middot; 25 Dec 2026</div>
         <div class="sha">sha256 e6bcc92417447162442f63a8cc64553a5b5c3227ed25202848b395ccb7f9e2df</div>
