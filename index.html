@@ -36,7 +36,18 @@
 <div class="card latest">
     <div class="row">
       <div class="grow">
-        <div class="ver">0.59.5 <span class="tag">LATEST</span></div>
+        <div class="ver">0.59.7 <span class="tag">LATEST</span></div>
+        <div class="meta">The words no longer loop inside a line. The highlight used to walk from one word to the next and then jump back to the first, over and over, because the player keeps repeating its last known position and the app was taking that repeat as the truth: every repeat pulled the lyric clock back a second, and every pull re-marked an earlier word. The clock now only moves forward while the song plays, the active word is whichever word's own time window holds the current position, and the last word of a line holds until the next line starts. A repeated position no longer moves the words, and the number beside the bar keeps counting instead of sitting on one second. Also in this build: the screen at rest is grey and white with no accent left over from the last song, a monochrome cover gets a plain white glow instead of a colour pulled out of nothing, the backdrop cross-fades on a track change, and an instrumental line is a dash rather than a box with a note in it.</div>
+        <div class="meta">828 KB &middot; 27 Dec 2026</div>
+        <div class="sha">sha256 244de74b735a1d0d05fe88a32bd821eb8e9eab6fd41694fd1b4ee940849854e5</div>
+      </div>
+      <a class="btn" href="https://drive.usercontent.google.com/download?id=1d4SDdD7Ttxa1XsNRXCguoEfdpFkSr0-o&export=download&confirm=t">Install</a>
+    </div>
+  </div>
+<div class="card latest">
+    <div class="row">
+      <div class="grow">
+        <div class="ver">0.59.5</div>
         <div class="meta">No screen or audio capture anywhere in this build: the recording permission, the capture service and the microphone path are gone, so nothing can ask to record the screen again. Spotify's library now asks for a fresh consent when a permission is missing, and if a shelf is refused the app says one line with a Reconnect button instead of a wall of API text. Playback goes through the Web API and can make the phone's own Spotify the active device, and the words no longer step backwards on a stale position.</div>
         <div class="meta">824 KB &middot; 27 Dec 2026</div>
         <div class="sha">sha256 86bb97c054f33aea8746dfdaf2048ee96b139957e3b30b76359d9eb1bfc5b55e</div>
