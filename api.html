@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeve - Spotify API coverage</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 20px 14px 60px; background: #0b0910; color: #eceaf2;
+         font: 15px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: rgba(255,255,255,.55); font-size: 13px; margin-bottom: 18px; }
+  .count { display: inline-block; margin: 0 0 18px; padding: 6px 10px; border-radius: 999px;
+           background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; vertical-align: top;
+           border-bottom: 1px solid rgba(255,255,255,.07); }
+  tr.sec th { padding-top: 18px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
+              color: rgba(255,255,255,.45); border-bottom: 1px solid rgba(255,255,255,.14); }
+  td.ep { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+  td.sc { color: rgba(255,255,255,.5); font-size: 11.5px; }
+  td.note { color: rgba(255,255,255,.55); font-size: 12px; }
+  .ok { color: #7ee0a8; font-weight: 600; }
+  .nb { color: rgba(255,255,255,.45); }
+  .na { color: #ff9d8a; font-weight: 600; }
+  footer { margin-top: 26px; color: rgba(255,255,255,.4); font-size: 12px; }
+  a { color: #9fc4ff; }
+</style></head>
+<body>
+  <h1>Spotify API coverage</h1>
+  <div class="sub">Generated from the app's own source. The status column is read out of
+    Spotify.java and SpotifyRemote.java, so a row says implemented only when the code calls it.</div>
+  <div class="count">17 endpoints called by the app today</div>
+  <table>
+    <tr><th>Endpoint</th><th>Purpose</th><th>Scopes</th><th>Status</th><th>Notes</th></tr>
+    <tr class="sec"><th colspan="5">Discovery and search</th></tr>
+    <tr><td class="ep">GET /search</td><td>songs, albums, artists, playlists, shows, episodes</td><td class="sc">token</td><td class="ok">implemented</td><td class="note">tracks/albums/artists only today; other types are unbuilt</td></tr>
+    <tr><td class="ep">GET /albums/{id}</td><td>album details</td><td class="sc">token</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /albums/{id}/tracks</td><td>album tracks</td><td class="sc">token</td><td class="nb">not built</td><td class="note">paginated</td></tr>
+    <tr><td class="ep">GET /tracks/{id}</td><td>track details</td><td class="sc">token</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /artists/{id}</td><td>artist details</td><td class="sc">token</td><td class="ok">implemented</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /artists/{id}/albums</td><td>discography</td><td class="sc">token</td><td class="nb">not built</td><td class="note">paginated</td></tr>
+    <tr><td class="ep">GET /artists/{id}/top-tracks</td><td>top tracks</td><td class="sc">token</td><td class="nb">not built</td><td class="note">not available to apps in development mode</td></tr>
+    <tr class="sec"><th colspan="5">Personal library</th></tr>
+    <tr><td class="ep">GET /me/tracks</td><td>saved songs</td><td class="sc">user-library-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">PUT/DELETE /me/tracks</td><td>save / unsave a song</td><td class="sc">user-library-modify</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/albums</td><td>saved albums</td><td class="sc">user-library-read</td><td class="ok">implemented</td><td class="note">first page only</td></tr>
+    <tr><td class="ep">PUT/DELETE /me/albums</td><td>save / unsave an album</td><td class="sc">user-library-modify</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/following</td><td>followed artists</td><td class="sc">user-follow-read</td><td class="ok">implemented</td><td class="note">read only</td></tr>
+    <tr><td class="ep">GET /me/playlists</td><td>the user’s playlists</td><td class="sc">playlist-read-private</td><td class="ok">implemented</td><td class="note">first page only</td></tr>
+    <tr><td class="ep">GET /me/shows, /me/audiobooks</td><td>saved shows and audiobooks</td><td class="sc">user-library-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr class="sec"><th colspan="5">Playlist management</th></tr>
+    <tr><td class="ep">GET /playlists/{id}</td><td>playlist and contents</td><td class="sc">playlist-read-private</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">POST /users/{id}/playlists</td><td>create a playlist</td><td class="sc">playlist-modify-public/private</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">PUT /playlists/{id}</td><td>rename, description, visibility</td><td class="sc">playlist-modify-*</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">POST /playlists/{id}/tracks</td><td>add items</td><td class="sc">playlist-modify-*</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">DELETE /playlists/{id}/tracks</td><td>remove items</td><td class="sc">playlist-modify-*</td><td class="nb">not built</td><td class="note">the old slug is deprecated; use Remove Playlist Items</td></tr>
+    <tr><td class="ep">PUT /playlists/{id}/tracks</td><td>reorder / replace</td><td class="sc">playlist-modify-*</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /playlists/{id}/images</td><td>cover artwork</td><td class="sc">token</td><td class="nb">not built</td><td class="note">read only</td></tr>
+    <tr><td class="ep">PUT /playlists/{id}/images</td><td>custom cover</td><td class="sc">ugc-image-upload + playlist-modify</td><td class="nb">not built</td><td class="note">AVAILABLE: base64 JPEG under 256KB, no data: prefix, no line breaks</td></tr>
+    <tr class="sec"><th colspan="5">History and personalisation</th></tr>
+    <tr><td class="ep">GET /me/player/recently-played</td><td>recently played</td><td class="sc">user-read-recently-played</td><td class="ok">implemented</td><td class="note">first page only</td></tr>
+    <tr><td class="ep">GET /me/top/artists</td><td>most played artists</td><td class="sc">user-top-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/top/tracks</td><td>most played tracks</td><td class="sc">user-top-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/player/currently-playing</td><td>now playing</td><td class="sc">user-read-currently-playing</td><td class="nb">not built</td><td class="note">state comes from /me/player today</td></tr>
+    <tr><td class="ep">full listening history</td><td>every track ever played</td><td class="sc">—</td><td class="nb">not built</td><td class="note">does not exist in the Web API; nothing is invented in its place</td></tr>
+    <tr class="sec"><th colspan="5">Playback</th></tr>
+    <tr><td class="ep">PUT /me/player/play</td><td>start or resume</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only; App Remote is the primary path</td></tr>
+    <tr><td class="ep">PUT /me/player/pause</td><td>pause</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only</td></tr>
+    <tr><td class="ep">POST /me/player/next</td><td>skip forward</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only</td></tr>
+    <tr><td class="ep">POST /me/player/previous</td><td>go back</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only</td></tr>
+    <tr><td class="ep">PUT /me/player/seek</td><td>seek</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only</td></tr>
+    <tr><td class="ep">PUT /me/player</td><td>transfer playback</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only</td></tr>
+    <tr><td class="ep">GET /me/player/devices</td><td>devices</td><td class="sc">user-read-playback-state</td><td class="ok">implemented</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/player</td><td>playback state</td><td class="sc">user-read-playback-state</td><td class="ok">implemented</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/player/queue</td><td>the queue</td><td class="sc">user-read-playback-state</td><td class="ok">implemented</td><td class="note"></td></tr>
+    <tr><td class="ep">POST /me/player/queue</td><td>add to queue</td><td class="sc">user-modify-playback-state</td><td class="ok">implemented</td><td class="note">Premium only</td></tr>
+    <tr><td class="ep">remove a queue entry</td><td>take one item out of the queue</td><td class="sc">—</td><td class="na">not available</td><td class="note">NOT AVAILABLE: the reference has add and read only</td></tr>
+    <tr class="sec"><th colspan="5">Audiobooks and podcasts</th></tr>
+    <tr><td class="ep">GET /me/audiobooks</td><td>saved audiobooks</td><td class="sc">user-library-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /audiobooks/{id}/chapters</td><td>chapters</td><td class="sc">user-library-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /me/shows</td><td>saved shows</td><td class="sc">user-library-read</td><td class="nb">not built</td><td class="note"></td></tr>
+    <tr><td class="ep">GET /shows/{id}/episodes</td><td>episodes</td><td class="sc">user-library-read</td><td class="nb">not built</td><td class="note">playback through App Remote untested, not claimed</td></tr>
+    <tr class="sec"><th colspan="5">Account</th></tr>
+    <tr><td class="ep">GET /me</td><td>profile and account</td><td class="sc">user-read-private, user-read-email</td><td class="ok">implemented</td><td class="note">name only today</td></tr>
+  </table>
+  <footer>Sources: the official Web API reference (developer.spotify.com/documentation/web-api/reference).
+    Not available means the reference does not offer it. Not built means we have not written it yet.
+    <br><a href="./">Back to the install page</a></footer>
+</body></html>
