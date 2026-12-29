@@ -27,8 +27,9 @@ body.p-kin{background:#080a10;color:#eef1f7;font:16px/1.6 -apple-system,BlinkMac
 .p-kin .appicon{animation:lamp 7s ease-in-out infinite}
 @keyframes lamp{0%,92%,100%{filter:none}94%{filter:brightness(1.25) saturate(1.1)}96%{filter:brightness(.85)}98%{filter:brightness(1.12)}}
 .p-kin .hero{position:relative;overflow:hidden}
-.p-kin .hero::after{content:"";position:absolute;top:-40%;left:-30%;width:40%;height:180%;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,214,150,.10),transparent);transform:rotate(8deg);animation:sweep 11s linear infinite}
+.p-kin .hero::after{content:"";position:absolute;top:-40%;left:-30%;width:22%;height:180%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,214,150,.05),transparent);
+  filter:blur(26px);transform:rotate(8deg);animation:sweep 13s ease-in-out infinite}
 @keyframes sweep{0%{left:-40%}55%{left:120%}100%{left:120%}}
 .p-kin h1{font-size:clamp(38px,8vw,68px);margin:18px 0 6px;letter-spacing:-.03em}
 .tagline{color:#a9b6c9;font-size:18px;margin:0 0 24px;max-width:620px}
