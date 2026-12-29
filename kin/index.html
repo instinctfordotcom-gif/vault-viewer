@@ -80,7 +80,7 @@ h2{font-size:clamp(22px,3.4vw,30px);margin:56px 0 14px;letter-spacing:-.02em}
   <span>built <b>29 Dec 2026</b></span>
   <span>sha256 <b>80da6c6e&hellip;7e85f</b></span>
 </div>
-<p class="warn">Uninstall the old Kin first. This build is signed with a different key from the old app, so Android refuses to install it over the top.</p>
+<p class="warn">Installing 0.1.6c replaces the old Kin and keeps your data. If you installed one of the earlier builds from tonight (0.1.5 or 0.1.6), that one is a separate app and will still be on your phone: uninstall it so you only have one Kin.</p>
 
     </div>
   </header>
@@ -93,14 +93,14 @@ h2{font-size:clamp(22px,3.4vw,30px);margin:56px 0 14px;letter-spacing:-.02em}
   </section>
   <section class="photos">
     <h2>Pictures</h2>
-    <div class="gap">No screenshots on this page yet. Kin runs natively and the frames that exist are developer captures with debug overlays on them; a debug stamp on a public page is worse than an empty gallery. Real frames are being picked and will land here.</div>
+    <div class="grid"><figure><img loading="lazy" src="/vault-viewer/assets/shots/kin-fifth-ave.jpg" alt="Fifth Avenue at night, from the pavement: lit windows, shopfronts at street level, paving joints and a lamp post. No HUD and no debug overlay."><figcaption>Fifth Avenue at night, from the pavement: lit windows, shopfronts at street level, paving joints and a lamp post. No HUD and no debug overlay.</figcaption></figure></div>
   </section>
   <section class="updates">
     <h2>Every update</h2>
-    <p class="gap" style="margin:0 0 18px">The native build list below is being replaced with the build agent's own record - version, date, one line of what it added. The WebView line that ran before it, 0.2.0 to 0.3.83, is on <a href="/vault-viewer/all.html" style="color:#9fc4ff">the old page</a>.</p>
+    <p class="gap" style="margin:0 0 18px">The native engine line, newest first, from the build agent's own record. The WebView line that ran before it, 0.2.0 to 0.3.83, is on <a href="/vault-viewer/all.html" style="color:#9fc4ff">the old page</a>.</p>
     <input id="q" class="filter" type="search" placeholder="Filter by version or word&hellip;" aria-label="Filter updates">
     <div id="list" class="list">
-    <details open><summary><span class="v">0.1.6c</span><span class="d">29 Dec 2026</span></summary><div class="note"><p>First build of the native engine on the page as a separate app: Godot, arm64, release export, 68 MB. Package <code>com.instinct.kin.game</code>, signed with the Kin release key.</p><p>If an install fails over the old app, that is the key change, not a broken file: uninstall the old Kin and install this one.</p></div></details><details open><summary><span class="v">0.1.6</span><span class="d">29 Dec 2026</span></summary><div class="note"><p>Release-signed build with the player walking, the day cycle, the crowd, the dialogue runtime and the police cruiser and HUD merged onto main.</p></div></details><details open><summary><span class="v">0.1.5</span><span class="d">28 Dec 2026</span></summary><div class="note"><p>Earlier native probe build, signed with a debug key. Kept on the server as a probe; not the one to install.</p></div></details>
+    <details open><summary><span class="v">0.1.6c</span><span class="d">29 Dec 2026, 22:48</span></summary><div class="note"><ul><li>The build on this page. versionCode 300, arm64 only, 70,277,155 bytes, signed with the Kin release key.</li><li>It carries the same package and the same signing certificate as the old 0.3.84, with a higher version code, so it installs straight over the old Kin and keeps its data.</li></ul></div></details><details open><summary><span class="v">0.1.6b</span><span class="d">29 Dec 2026, about 22:45</span></summary><div class="note"><ul><li>Withdrawn within minutes of being published: an arm64-only cut of the same package as 0.1.6.</li></ul></div></details><details open><summary><span class="v">0.1.6</span><span class="d">29 Dec 2026, 21:30, re-added 22:48</span></summary><div class="note"><ul><li>First release-signed build of the new native line: package <code>com.instinct.kin</code>, versionCode 138, arm64 and x86_64.</li><li>That package is a different app from the old Kin, so it installs alongside it rather than over it.</li></ul></div></details><details><summary><span class="v">0.1.5</span><span class="d">29 Dec 2026, before 22:40</span></summary><div class="note"><ul><li>Earlier build of the new native line, debug-signed, package <code>com.instinct.kin</code>. No recorded change note.</li></ul></div></details><details><summary><span class="v">0.1.1</span><span class="d">29 Dec 2026, 19:50</span></summary><div class="note"><ul><li>Earlier build, debug-signed. No recorded change note.</li></ul></div></details><details><summary><span class="v">0.1.0</span><span class="d">29 Dec 2026, 19:43</span></summary><div class="note"><ul><li>First APK on the page: debug-signed, arm64, with the streamed Newark city.</li></ul></div></details>
     </div>
   </section>
   <footer class="foot"><a href="/vault-viewer/">All games</a> &middot; <a href="/vault-viewer/all.html">every build ever published</a></footer>
