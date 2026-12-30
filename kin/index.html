@@ -3,119 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kin</title>
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="/vault-viewer/assets/icons/kin.png">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body.p-kin{background:#080a10;color:#eef1f7;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
-.p-kin .bg{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-   radial-gradient(60vw 40vw at 15% -5%, rgba(242,180,90,.20), transparent 60%),
-   radial-gradient(50vw 40vw at 85% 10%, rgba(56,214,192,.13), transparent 62%),
-   linear-gradient(180deg,#0a0d15 0%,#080a10 40%,#06070b 100%)}
-.p-kin .bg::after{content:"";position:absolute;inset:0;opacity:.22;
-  background-image:repeating-linear-gradient(103deg, rgba(255,255,255,.05) 0 1px, transparent 1px 7px);
-  animation:rain 1.4s linear infinite}
-@keyframes rain{from{transform:translateY(-14px)}to{transform:translateY(0)}}
-.p-kin main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 22px 90px}
-.back{position:relative;z-index:2;display:inline-block;margin:22px 0 0 22px;color:#8b98ae;text-decoration:none;font-size:14px}
-.back:hover{color:#f2b45a}
-.p-kin .hero{padding:44px 0 26px;text-align:left}
-.appicon{width:120px;height:120px;border-radius:28px;box-shadow:0 24px 60px -20px rgba(242,180,90,.55),0 0 0 1px rgba(255,255,255,.06)}
-.p-kin .appicon{animation:lamp 7s ease-in-out infinite}
-@keyframes lamp{0%,92%,100%{filter:none}94%{filter:brightness(1.25) saturate(1.1)}96%{filter:brightness(.85)}98%{filter:brightness(1.12)}}
-.p-kin .hero{position:relative;overflow:hidden}
-.p-kin .hero::after{content:"";position:absolute;top:-40%;left:-30%;width:22%;height:180%;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,214,150,.05),transparent);
-  filter:blur(26px);transform:rotate(8deg);animation:sweep 13s ease-in-out infinite}
-@keyframes sweep{0%{left:-40%}55%{left:120%}100%{left:120%}}
-.p-kin h1{font-size:clamp(38px,8vw,68px);margin:18px 0 6px;letter-spacing:-.03em}
-.tagline{color:#a9b6c9;font-size:18px;margin:0 0 24px;max-width:620px}
-.installbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#f7c877,#e8a13f);color:#241703;text-decoration:none;
-  font-weight:800;padding:15px 26px;border-radius:14px;box-shadow:0 16px 34px -16px rgba(242,180,90,.8);transition:transform .18s}
-.btn:hover{transform:translateY(-2px)}
-.btn.secondary{background:#141a26;color:#e8eefb;border:1px solid #253044;box-shadow:none}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;color:#8b98ae;font-size:13px}
-.facts b{color:#dfe7f4;font-weight:600}
-.warn{border-left:3px solid #f2b45a;background:rgba(242,180,90,.08);padding:12px 16px;border-radius:0 10px 10px 0;color:#f3d9ae;max-width:640px;margin:18px 0 0;font-size:15px}
-h2{font-size:clamp(22px,3.4vw,30px);margin:56px 0 14px;letter-spacing:-.02em}
-.about p{color:#c2ccdb;max-width:720px}
-.about p b{color:#fff}
-.photos .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (max-width:700px){.photos .grid{grid-template-columns:1fr}}
-.photos figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid #1c2433;background:#0d1119}
-.photos img{display:block;width:100%;height:auto}
-.photos figcaption{padding:9px 12px;color:#8b98ae;font-size:13px}
-.gap{border:1px dashed #2a3448;border-radius:14px;padding:18px;color:#8b98ae;background:#0b0f17}
-.filter{width:100%;margin:6px 0 18px;padding:12px 14px;border-radius:12px;border:1px solid #1f2838;background:#0c111a;color:#e8eefb;font-size:15px}
-.list details{border-top:1px solid #171e2b;padding:2px 0}
-.list details summary{cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:13px 2px;list-style:none}
-.list details summary::-webkit-details-marker{display:none}
-.list summary .v{font-weight:800;color:#f2b45a;font-variant-numeric:tabular-nums;min-width:86px}
-.list summary .d{color:#7b889c;font-size:13px}
-.list .note{color:#b7c3d4;padding:0 2px 16px;font-size:15px}
-.list .note ul{margin:8px 0 0;padding-left:20px}
-.list .note code{background:#151c28;padding:1px 5px;border-radius:5px;font-size:.92em}
-.foot{margin-top:60px;color:#6d7a8e;font-size:13px}
-.foot a{color:#9fc4ff;text-decoration:none}
-@media (prefers-reduced-motion:reduce){.p-kin .bg::after,.p-kin .appicon,.p-kin .hero::after{animation:none}}
-</style>
+<title>Kin - install</title>
+<!-- One page, not two. This file was a copy of kin.html left behind by an earlier publish, so the
+     page at /kin/ went stale while /kin.html moved on: it kept its 0.1.7 button and pointed it at
+     a file that had been withdrawn, which reads as a broken build rather than a cached page.
+     It redirects now, so there is nothing here to go stale. -->
+<meta http-equiv="refresh" content="0; url=../kin.html">
+<link rel="canonical" href="../kin.html">
+<style>body{margin:0;background:#0b0d10;color:#e8ecf1;font:16px/1.5 -apple-system,Roboto,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:48px 20px}a{color:#9ecbff}</style>
 </head>
-<body class="p-kin">
-<div class="bg" aria-hidden="true"></div>
-<a class="back" href="/vault-viewer/">&larr; All games</a>
+<body>
 <main>
-  <header class="hero">
-    <img class="appicon" src="/vault-viewer/assets/icons/kin.png" alt="Kin app icon" width="120" height="120">
-    <h1>Kin</h1>
-    <p class="tagline">An open-world crime game. Newark at night, on foot and behind the wheel.</p>
-    <div class="installbox">
-      
-<a class="btn" href="/vault-viewer/kin/kin-0.1.7.apk">Install Kin 0.1.7</a>
-<a class="btn secondary" href="/vault-viewer/kin/kin-0.1.6c.apk">Keep 0.1.6c (the one you ran)</a>
-<a class="btn secondary" href="/vault-viewer/kin-audio.html">Hear it first: 93 sounds &amp; 5 radio stations</a>
-<div class="facts">
-  <span><b>95 MB</b></span><span>Android 7.0+</span><span>arm64</span><span>landscape</span>
-  <span>built <b>30 Dec 2026</b></span>
-  <span>sha256 <b>60d0fd36&hellip;e6b60</b></span>
-</div>
-<p class="warn"><b>0.1.7 has never been run on a phone.</b> It builds, signs and passes every gate, and the first phone it will ever launch on is yours. If it does not start, install <b>0.1.6c</b> from the second button: that is the build you confirmed working on 29 December, and it stays on this page for exactly that reason.</p>
-<p class="warn">Installing 0.1.7 replaces the old Kin and keeps your data. If you installed one of the earlier builds (0.1.5 or 0.1.6), that one is a separate app and will still be on your phone: uninstall it so you only have one Kin.</p>
-
-    </div>
-  </header>
-  <section class="about">
-    
-<p><b>Kin is an open-world crime game for Android.</b> It started as a GTA-shaped idea and grew into a city you walk and drive through: Newark modelled from the real city at night, then Jersey City and Manhattan, with the story running from 2000 to 2017 around Marcus Kane.</p>
-<p>It began as a WebView build and those releases ran to 0.3.83. Since 29 December 2026 it is a native Godot build with its own engine path, and the version line restarted at 0.1 to say so: this is a new app, not a downgrade of the old one.</p>
-<p>Nothing here has been checked on a phone yet by the people building it, which is worth knowing before you judge it. What is in the build is a city, a player who walks, cars, police, a day cycle, a crowd and the first mission.</p>
-
-  </section>
-  <section class="photos">
-    <h2>Pictures</h2>
-    <div class="grid"><figure><img loading="lazy" src="/vault-viewer/assets/shots/kin-fifth-ave.jpg" alt="Fifth Avenue at night, from the pavement: lit windows, shopfronts at street level, paving joints and a lamp post. No HUD and no debug overlay."><figcaption>Fifth Avenue at night, from the pavement: lit windows, shopfronts at street level, paving joints and a lamp post. No HUD and no debug overlay.</figcaption></figure></div>
-  </section>
-  <section class="updates">
-    <h2>Every update</h2>
-    <p class="gap" style="margin:0 0 18px">The native engine line, newest first, from the build agent's own record. The WebView line that ran before it, 0.2.0 to 0.3.83, is on <a href="/vault-viewer/all.html" style="color:#9fc4ff">the old page</a>.</p>
-    <input id="q" class="filter" type="search" placeholder="Filter by version or word&hellip;" aria-label="Filter updates">
-    <div id="list" class="list">
-    <details open><summary><span class="v">0.1.7</span><span class="d">30 Dec 2026, 03:04</span></summary><div class="note"><ul><li>94,852,688 bytes, versionCode 1040, arm64 only, package <code>com.instinct.kin.game</code>, signed with the Kin release key. Same package and key as 0.1.6c, higher version code, so it installs over it and keeps your data.</li><li><b>Not yet run on a phone.</b> It passes the build gates and the fresh-clone check; nobody has launched it on a device.</li><li>What is in it: the police system (cruisers on the city street lines, officers on foot, a bust), the crowd now reacts to you - a shot is heard, a raised gun is seen, being noticed spreads - the cast and rig work, Manhattan's city art, and the whole interface rebuilt for a phone screen instead of a desktop one.</li><li><b>A bust puts you back where you were arrested, not at a police station.</b> The fix is in the repository and will be in the next build.</li><li>What is not: the shipped tiles were baked before street props were added, so the street is barer than it will be; the head's blink and mouth shapes exist in a file the game does not load yet; Manhattan is in the repository but not in this build - Newark is the city that ships.</li></ul></div></details><details open><summary><span class="v">0.1.6c</span><span class="d">29 Dec 2026, 22:48</span></summary><div class="note"><ul><li>The build on this page. versionCode 300, arm64 only, 70,277,155 bytes, signed with the Kin release key.</li><li>It carries the same package and the same signing certificate as the old 0.3.84, with a higher version code, so it installs straight over the old Kin and keeps its data.</li></ul></div></details><details open><summary><span class="v">0.1.6b</span><span class="d">29 Dec 2026, about 22:45</span></summary><div class="note"><ul><li>Withdrawn within minutes of being published: an arm64-only cut of the same package as 0.1.6.</li></ul></div></details><details open><summary><span class="v">0.1.6</span><span class="d">29 Dec 2026, 21:30, re-added 22:48</span></summary><div class="note"><ul><li>First release-signed build of the new native line: package <code>com.instinct.kin</code>, versionCode 138, arm64 and x86_64.</li><li>That package is a different app from the old Kin, so it installs alongside it rather than over it.</li></ul></div></details><details><summary><span class="v">0.1.5</span><span class="d">29 Dec 2026, before 22:40</span></summary><div class="note"><ul><li>Earlier build of the new native line, debug-signed, package <code>com.instinct.kin</code>. No recorded change note.</li></ul></div></details><details><summary><span class="v">0.1.1</span><span class="d">29 Dec 2026, 19:50</span></summary><div class="note"><ul><li>Earlier build, debug-signed. No recorded change note.</li></ul></div></details><details><summary><span class="v">0.1.0</span><span class="d">29 Dec 2026, 19:43</span></summary><div class="note"><ul><li>First APK on the page: debug-signed, arm64, with the streamed Newark city.</li></ul></div></details>
-    </div>
-  </section>
-  <footer class="foot"><a href="/vault-viewer/">All games</a> &middot; <a href="/vault-viewer/all.html">every build ever published</a></footer>
+  <p>The install page has moved to <a href="../kin.html">the Kin page</a>.</p>
 </main>
-<script>
-(function(){
-  var q=document.getElementById('q'), items=[].slice.call(document.querySelectorAll('#list details'));
-  q.addEventListener('input',function(){
-    var v=q.value.trim().toLowerCase();
-    items.forEach(function(d){ d.style.display = !v || d.textContent.toLowerCase().indexOf(v)>-1 ? '' : 'none'; });
-  });
-})();
-</script>
 </body>
 </html>
