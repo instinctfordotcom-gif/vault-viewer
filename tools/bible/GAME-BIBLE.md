@@ -455,6 +455,31 @@ recompute it from the live data and refuse when the two disagree.**
   control is only on the player's own subjects. **The standing it costs is set in the code and is not
   printed by the build, so it is not stated here.**
 
+### 2.14 Three map modes, and manpower that is produced — built
+**The modes are lenses, not states.** Economy paints each province by its value, manpower by the men it
+raises, and connections by the fronts the game will actually let two countries attack across. **Switching
+a mode changes nothing about the game** - the shipped check hashes the whole state, switches through all
+three and back, and fails unless the hash comes out identical. Anything that a mode could alter is a bug
+in the mode, not a feature of it.
+
+- **The economy legend states the data instead of pretending to a gradient.** The map has
+  **{{values_distinct}} distinct province values**, and two of them cover almost all of it: value 1 on
+  **{{value1_count}} provinces ({{value1_share}}%)** and value 8 on **{{value8_count}} ({{value8_share}}%)**.
+  A legend that showed a smooth ramp would be lying about a map that is two colours and a scatter.
+  Those shares are counted from the shipped `world-1936.json` when this page is published.
+- **The manpower mode sums to the gain**, and the check compares its total against the growth the game
+  already had, to three decimals. **Nothing was rebalanced to make the mode exist:** the old rule
+  `1 + value/100` is exactly one man from the capital province plus one per hundred points of value in
+  every province, so province-level manpower reproduces the old numbers per province - the shipped
+  measure prints old, new and the ratio country by country.
+- **Manpower is produced, not stocked.** Men accrue monthly and return to the pool, so spending them is
+  no longer permanent.
+- **Connections are drawn as real border runs**, read from `conn_borders.bin` in the artefact
+  (**749,032 bytes**), not as lines between capitals. The layer refuses a file with the wrong header
+  rather than drawing nonsense from it. The graph is the same border data the AI's attack decision
+  reads, so the mode shows the fronts the game will act on - and it names the pairs the graph calls a
+  front although they share no border on the ground, rather than hiding them.
+
 ## 3. Decisions he made, in his words
 
 - *"No same version"* (1 Jan) — fixes ship as the **same version number with the asset replaced

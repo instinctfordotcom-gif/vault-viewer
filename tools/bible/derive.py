@@ -19,7 +19,8 @@ import sys
 import zipfile
 
 TOKENS = ("countries", "provinces", "value", "verified", "both", "straddles", "no_geometry",
-          "per_state", "base_countries", "base_provinces", "versionCode", "versionName")
+          "per_state", "base_countries", "base_provinces", "values_distinct", "value1_count",
+          "value1_share", "value8_count", "value8_share", "versionCode", "versionName")
 
 
 def axml_versions(apk):
@@ -95,6 +96,13 @@ def measurements(apk):
     if conf.get("provinces") and conf["provinces"] != provinces:
         raise SystemExit("FAIL: the world file's confidence block says %d provinces but holds %d"
                          % (conf["provinces"], provinces))
+    # THE VALUE HISTOGRAM, counted rather than remembered: the economy mode's legend states what share of
+    # the map each value covers, and those shares are a fact about the data, not a design choice.
+    import collections
+    hist = collections.Counter(p.get("value", 0) for p in world["provinces"])
+    top = hist.most_common(2)
+    v1 = hist.get(1, 0)
+    v8 = hist.get(8, 0)
     code, name = axml_versions(apk)
     return {
         "countries": countries,
@@ -107,6 +115,11 @@ def measurements(apk):
         "per_state": round(provinces / countries) if countries else 0,
         "base_countries": len(base["countries"]),
         "base_provinces": len(base["provinces"]),
+        "values_distinct": len(hist),
+        "value1_count": v1,
+        "value1_share": round(100.0 * v1 / provinces, 1) if provinces else 0,
+        "value8_count": v8,
+        "value8_share": round(100.0 * v8 / provinces, 1) if provinces else 0,
         "versionCode": code,
         "versionName": name if isinstance(name, str) else "",
     }
