@@ -1,3 +1,3 @@
-The world decides for itself now. Every country rolls each month whether it acts, so the same campaign no longer plays out the same way twice - the same country still comes back at you, but not on the same month.
-The world rolls its own moves each month
-countries=149 provinces=4135 value=17908 verified=3964 both=3714
+The world decides for itself now. Every country rolls each month whether it acts, and when it does the province it takes is weighted towards the ones that matter most - so the same campaign no longer plays out the same way twice. A founded country's claims lift at eight recognitions. Danzig and Karafuto fly their own flags, and Karafuto is the island alone.
+Danzig and Karafuto fly their own flags
+countries=149 provinces=4136 value=17908 verified=3964 both=3714
