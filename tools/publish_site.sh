@@ -238,9 +238,28 @@ try:
     if int(recorded[1]) != page_size:
         sys.exit("FAIL: the page icon was extracted from a %s-byte APK but the page claims %d bytes - "
                  "re-run tools/extract_icons.sh on the current APK before publishing" % (recorded[1], page_size))
-    if int(asset["size"]) != page_size:
-        sys.exit("FAIL: the release API still reports a %d-byte asset while the page claims %d - the upload has not "
-                 "settled; re-run the publish in a minute so the card's date is the build the page shows" % (asset["size"], page_size))
+    # THE ASSET IS IDENTIFIED BY ITS SHA, NOT ITS SIZE. Two builds of this game have shared a byte size and
+    # differed in every byte of their map - 361 and 362 are both 38,740,010 B, 366 and 367 are both 38,761,591 B
+    # with different world files - so a size comparison passes either build and is no evidence at all. The
+    # release publishes the asset's own digest; compare it with the sha of the APK on disk, and with the hash
+    # the page carries. This replaces the size check, which could not tell 366 from 367.
+    import hashlib as _hash, os as _os
+    _apk = pathlib.Path(_os.environ.get("WARS_APK", "/tmp/wars.apk"))
+    if not _apk.exists():
+        sys.exit("FAIL: no APK at %s - the release asset cannot be tied to a build" % _apk)
+    _apk_sha = _hash.sha256(_apk.read_bytes()).hexdigest()
+    _api_sha = (asset.get("digest") or "").split(":")[-1]
+    if not _api_sha:
+        sys.exit("FAIL: the release API reports no digest for the asset - the page cannot be tied to a build")
+    if _api_sha != _apk_sha:
+        sys.exit("FAIL: the release asset is sha256 %s but the APK on disk is %s - the button would serve a "
+                 "different build than the page describes; re-run the publish when the upload has settled"
+                 % (_api_sha[:8], _apk_sha[:8]))
+    _page_hash = _re.search(r"sha256 <b>([0-9a-f]{8})&hellip;([0-9a-f]{8})</b>",
+                            pathlib.Path("wars/index.html").read_text(encoding="utf-8"))
+    if not _page_hash or (_page_hash.group(1), _page_hash.group(2)) != (_api_sha[:8], _api_sha[-8:]):
+        sys.exit("FAIL: the page's sha256 does not match the release asset's digest %s - refusing to publish a "
+                 "page that describes a different build" % _api_sha[:8])
     dt = datetime.strptime(created, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ZoneInfo("Africa/Cairo"))
     stamp = "Updated %d %s %d, %02d:%02d" % (dt.day, dt.strftime("%b"), dt.year, dt.hour, dt.minute)
 except Exception as exc:
