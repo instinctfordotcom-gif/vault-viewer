@@ -465,9 +465,16 @@ write_page(" %d countries and %s provinces as they stood on 1 January 1936."
 print("map count: " + line3 + " (measured from assets/data/world-1936.json inside the shipped APK)")
 # THE CHANGELOG'S OWN HEADLINE IS A COUNT OF ITS OWN ENTRIES. "All 188 builds" was typed beside a list
 # that could hold any number; counting the entries makes the sentence true by construction.
-entries = pathlib.Path(page).read_text(encoding="utf-8").count("<details")
-fill_id(page, "update-count", str(entries))
-print("update count: %d entries in the changelog list" % entries)
+# The 1.13 changelog left the Wars page on 1 January (main, 15:26): that history is in git and the release, not
+# on a page whose subject is the rebuild. So the count is filled only when the list is actually there - and a list
+# with no count span is still a failure, because that would be a changelog nobody can say the size of.
+_pg = pathlib.Path(page).read_text(encoding="utf-8")
+entries = _pg.count("<details")
+if entries == 0 and 'id="update-count"' not in _pg:
+    print("update count: no changelog on the page (the 1.13 history lives in git and the release)")
+else:
+    fill_id(page, "update-count", str(entries))
+    print("update count: %d entries in the changelog list" % entries)
 MAPCOUNT
 then :; else echo "FAIL: the map count could not be settled - refusing to publish" >&2; exit 1; fi
 
