@@ -50,6 +50,18 @@ a { color: #e7d3a1; }
 </li>
 <li>Country names and capital stars are drawn by <code>scripts/map_labels.gd</code>: wide capitals turned to each country's long axis, fixed size on screen, with a dark ring so a name holds over relief. A name is dropped rather than moved far, because a name in the wrong place is worse than no name.
 </li>
+<li><strong>A name sits on the ground its country holds now, not on the ground the file gave it.</strong> Three rules, all the same rule:
+<ul>
+<li>the name is placed at the centre of the <strong>largest contiguous cluster</strong> the country holds now, not the mean of everything it owns, so a country with one province across the water is named where it actually is;
+</li>
+<li><strong>no provinces, no name</strong> - a country that has been wiped off the map keeps no label, because a name over someone else's land is a click that goes nowhere. A capital star goes with a name, so a country with no name has no star either;
+</li>
+<li>a name is <strong>placed on the largest block but sized by everything the country holds</strong>: where it goes is a question about its shape, how big it reads is a question about its size. A country cut in two by an invasion is still 19 of 27 provinces and its name reads that way (84% of full size) while sitting on the 10-province block it still holds, because the centroid of a split country can land in enemy ground. It never grows past its 1936 size, and it is dropped below 45% of it, because an unreadable name is worse than no name.
+</li>
+<li><strong>a country split by water is named on its larger piece, never between them.</strong> Measured on Indonesia: 33 provinces in clusters, largest 8, name inside that block's box and 36 map units away from the centroid of all its provinces. At 1 January 1936 nothing moves: ownership is the file's, so every name is placed exactly where it was before this rule existed (measured: 10 of 2,583,360 pixels differ between the frame before and after the change, maximum channel delta 1, which is shading noise, not a label). A rebuild touches only the countries that changed hands: 0.38 ms for a conquest, 3.2 ms for a full comparison, and a load or a restore rebuilds everything in one pass instead of 4,000 one-province moves.
+</li>
+</ul>
+</li>
 <li><strong>Every name must stay inside the safe area on all four sides.</strong> The guard is read from the top bar's own height (<code>labels.top_guard = TopBar.size.y + 18</code>), never a constant. The label's box is measured from the <strong>cap line to the baseline</strong>, because the baseline is not the middle of a capital letter's box.
 </li>
 </ul>
@@ -398,6 +410,16 @@ a { color: #e7d3a1; }
 </li>
 </ol>
 </li>
+<li><strong>An instrument that cannot report the fault it is pointed at has happened three times in this build, and each one is worth remembering by name.</strong>
+<ul>
+<li><strong>The apron artefact (0.026):</strong> a measurement that read the instrument rather than the thing.
+</li>
+<li><strong>The tick rounding:</strong> a month is 240 ticks and 240 x (1/240) does not land on 1.0 in binary, so the fractions were banked with a tolerance; without it the warning moved from 4 months to 1 and the attack from 8 to 4.
+</li>
+<li><strong><code>snapshot()</code> returned the live state dictionary.</strong> Anything holding a "snapshot" was holding the running campaign, so the next action changed it and restoring it restored nothing. <strong>Every save and load check written against it was checking something that could not fail.</strong> <code>snap_check</code> happened to call <code>.duplicate(true)</code> on the result, which is the only reason it kept passing; the check written for the country card did not duplicate and caught the bug. <code>snapshot()</code> returns a deep copy now, and <code>snap_check</code> proves both directions: the snapshot does not change when the state does, and the comparison does report a difference when there is one.
+</li>
+</ul>
+</li>
 <li><strong>Leader and party are state fields and they are empty</strong> until there is 1936 data for them: the data's leader is the modern officeholder (171 of 175 countries) and it has no party for any country. See 2.2.
 </li>
 <li><strong>The picker's National Spirit slots are empty</strong>, and there is no ideology or government data.
@@ -412,7 +434,17 @@ a { color: #e7d3a1; }
 <p>The other modes start you as a country that exists. <strong>Founding starts you as a country that did not.</strong> You take ground from states that already hold it, and the whole mode is the price of that.</p>
 <h3 id="s13-1">13.1 The claim clock</h3>
 <ul>
-<li>You take <strong>up to ten provinces</strong> from countries that already hold them.
+<li>You take <strong>ten provinces in total</strong>, from countries that already hold them.
+</li>
+<li><strong>Three at most from any one country</strong>, across however many countries the ten come from.
+</li>
+<li><strong>One at most from a country that holds three provinces or fewer.</strong>
+</li>
+<li><strong>Never a country's last province.</strong> No donor is ever erased at the start, so <strong>every claimant is a state that still exists, with an army still in the field</strong> - which is what makes a claim something to answer rather than a ghost.
+</li>
+<li><strong>A one-province state cannot be taken from at all</strong>, and a two-province state gives at most one. That is deliberate: <strong>the map can never lose a country before the campaign begins.</strong>
+</li>
+<li><strong>The ten can come from as few as four countries or as many as ten</strong>, and <strong>every country you take from becomes a claimant.</strong> So spreading the pick is a real trade - a better shape for your borders, at the cost of more states holding a claim on you from the first day.
 </li>
 <li><strong>Those countries do not declare war.</strong> They hold a <strong>claim</strong>, and they treat your ground as their territory until they lift it.
 </li>
@@ -429,6 +461,26 @@ a { color: #e7d3a1; }
 <li><strong>The mode's centre is that the quick way to secure your borders is the way to lose your seat at the table.</strong> The claim clock is the pressure; recognition is the prize.
 </li>
 </ul>
+<h3 id="s13-1">13.1a Where you come from - Rebellion or Out of nowhere</h3>
+<p><strong>Both keep every claim.</strong> The difference is what you start with and what is already happening to you.</p>
+<ul>
+<li><strong>Rebellion</strong> - you broke away from a state that is now trying to take you back. <strong>You start at war with your parent, not merely claimed by it</strong>, and its allies can join. In exchange the <strong>Army ministry starts half built</strong>, you have militia that can actually fight, and some of the old administration came with you.
+</li>
+<li><strong>Out of nowhere</strong> - nobody is shooting at you; every claimant holds a claim and nothing more. In exchange <strong>all six institutions start at zero, there is no army at all, and there is no administration past the capital.</strong>
+</li>
+</ul>
+<p><strong>Neither is easier. They fail differently, and that is the point</strong> - one is a war you are already in with a state to spend, the other is a peace you have to survive while you build one.</p>
+<h3 id="s13-1">13.1b The selection screen prices the choice - designed, not built</h3>
+<p><strong>The screen has to price the pick before he commits</strong>, or ten provinces is a guess and the difficulty is discovered twenty minutes in. On every province clicked it should show:</p>
+<ul>
+<li><strong>how many claimants that province creates</strong> - one per country you take from, so the count is a running total as the pick grows;
+</li>
+<li><strong>which organisations that position unlocks or locks out</strong>, since 13.5 is decided by where the ten provinces are;
+</li>
+<li><strong>what share of that country is being taken</strong>, because one of three provinces is a different act from one of forty.
+</li>
+</ul>
+<p>Nothing of this is built. It is written here so the picker is designed with the mode rather than after it.</p>
 <h3 id="s13-2">13.2 The recognition cascade</h3>
 <p>Three states, and you start in the worst.</p>
 <ul>
@@ -456,6 +508,7 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <h3 id="s13-4">13.4 Focus trees, flag, leader</h3>
+<p><strong>These three are small decisions waiting on the rest of the mode, not systems of the weight of 13.1 to 13.3.</strong> They are written down so they are not lost, and each one is a choice that gets made once the claim clock, the recognition cascade and the institutions exist to hang them on - a tree is only a character if the state behind it has something to spend. Nothing here is sized, costed or sequenced yet.</p>
 <ul>
 <li><strong>Focus trees are ideology-based, not historical</strong>, because you have no history. Socialist is land and industry; nationalist is the nation and the border; liberal is the constitution and the vote. <strong>The tree is your country's character, not its events.</strong>
 </li>
@@ -478,11 +531,13 @@ a { color: #e7d3a1; }
 </li>
 <li><strong>Whether the ten provinces can be taken from anywhere, must be contiguous, or must be within one region. This one is load-bearing, not cosmetic:</strong> if a player may scatter ten provinces across four continents, they can collect every organisation the geography gate is meant to ration (NATO, the African Union, the Arab League) in the first years, and the gate that 13.5 rests on stops being a gate. The answer decides whether the mode is "a new country" or "a new empire", and it has to be decided before any of 13.5 is built.
 </li>
+<li><strong>Whether an untouchable one-province state leaves holes a player cannot found next to</strong> - the rule that keeps the map from losing a country before the campaign begins also puts a one-province state inside a region where a new country cannot take ground. Whether that is a harmless detail or a map a player keeps bumping into has not been played.
+</li>
 <li><strong>What the 1936 map does with a state that never existed</strong>: the map colours provinces by owner, so a founded country needs a colour and a name that the data does not hold.
 </li>
 <li><strong>How Founding interacts with the campaign and historical modes</strong>, which start you as an existing country.
 </li>
 </ul>
-<p class="src">Generated from the game's own notes at commit <code>675b231</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from the game's own notes at commit <code>489ff45</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
