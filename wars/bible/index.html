@@ -32,7 +32,7 @@ a { color: #e7d3a1; }
 <h1 id="wars-the-game-bible">WARS — the game bible</h1>
 <p>The single source of truth for what this game is, what it does, and why.</p>
 <p><strong>Read this before changing anything. Update it in the same commit as the change. If a change contradicts an entry here, stop and bring it to Eyad rather than quietly overriding it.</strong></p>
-<p>Last updated: 1 January 2027, build <code>0.0.0.1</code> (versionCode 381, package <code>com.instinct.ironborders</code>).</p>
+<p>Last updated: 1 January 2027, build <code>0.0.0.1</code> (versionCode 382, package <code>com.instinct.ironborders</code>).</p>
 <hr>
 <h2 id="s1">1. What the game is</h2>
 <p>WARS is a grand-strategy map game on Android, played on the real map of the world in 1936. You are one country. You take provinces from your neighbours, they take them back, and money and army come from the ground you hold.</p>
@@ -153,6 +153,7 @@ a { color: #e7d3a1; }
 <li>Decorative overlays are <code>MOUSE_FILTER_IGNORE</code> (<code>mouse_filter = 2</code>) or they eat touches.
 </li>
 </ul>
+<p><strong>One modal, not one per panel.</strong> The chrome a modal wears - the curtain that dims the map, the frame, the title, the close button, the scrolling list, and the rect derived from the viewport - lives once, in <code>scripts/modal.gd</code>, and every panel extends it. <strong>Two panels written separately is how the diplomacy curtain came to dim the map at 2392x1080 and not at 1280x720</strong>; the fix was not to patch one panel's rect, it was to make there be one rect.</p>
 <h3 id="s2-6">2.6 The menu</h3>
 <p><code>scenes/MainMenu.tscn</code>: the skull background (cover-fit, <code>menu_closed.jpg</code> with <code>menu_open.jpg</code> crossfaded for the jaw), the bone frame, the carved title, the divider, four plaques.</p>
 <ul>
@@ -181,7 +182,7 @@ a { color: #e7d3a1; }
 </li>
 <li>Base canvas 1920x1080, stretch <code>canvas_items</code>, aspect <code>expand</code>.
 </li>
-<li>Package <code>com.instinct.ironborders</code>, versionCode 381, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
+<li>Package <code>com.instinct.ironborders</code>, versionCode 382, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
 </li>
 <li>Data files are not resources: the export needs <code>include_filter="data/*"</code> and every build should be checked with <code>unzip -l</code>.
 </li>
@@ -265,6 +266,16 @@ a { color: #e7d3a1; }
 <p><strong>An annex effect moves the provinces of the row's own country, so a row on the annexer runs the map backwards - and nothing errors.</strong> Twenty-one of the thirty-nine annex rows in the event table sat on the annexer: <strong>Germany's Anschluss would have moved German ground to Austria.</strong> The row belongs to the country losing the ground, never the one gaining it.</p>
 <p><strong>This is a rule, not a caution: a row whose effect is annex and whose country is not the victim is a data error the loader rejects.</strong> Twenty-one of thirty-nine were wrong and nothing errored, so "be careful" is not a protection and a rejection is. <strong>The loader already refuses a bad id by name and row number; this is the same rule one level up.</strong></p>
 <p><strong>Partial annexation takes a province set.</strong> <code>effect: annex</code> accepts an optional <code>effect_provinces</code> list. <strong>The entries are province ids from the 1936 map, never names</strong> - names are ambiguous, with two provinces called Călărași and two called Rezina, and a name-to-id conversion moved the wrong one twice. <strong>Five historical cases cannot be expressed without it:</strong> the Sudetenland, Memel, Northern Transylvania, Libya's coastal provinces, and Bessarabia with Northern Bukovina - and <strong>Bessarabia as a whole-country annex erases Romania in June 1940.</strong> Where the map's provinces straddle the historical line the rule is <strong>to under-move: a country keeping ground it lost is a smaller lie than losing ground it kept.</strong></p>
+<h3 id="s2-12">2.12 The month log — built</h3>
+<p><strong>The log is not a second system that reports on the game. It is the game's own sentences, kept.</strong> Every line the player sees in the notice band is appended to a record tagged with the month it happened in, so the log cannot disagree with the game - it is the same sentence, stored, not a summary written about it.</p>
+<ul>
+<li>The panel is titled <strong>THE WAR SO FAR</strong>, with the line "Every month, newest first. This is the record of what the game told you." Newest month first; a month with nothing in it is recorded as <strong>quiet</strong>.
+</li>
+<li><strong>Quiet is a claim the build checks.</strong> A month that lost ground is never allowed to read as quiet; a recognition must appear in the month it happened; no entry may belong to a month that has not happened yet; every finished month must be in the record. Those four are the shipped checks, and they are the reason the log can be trusted where a summary could not.
+</li>
+<li>It survives a reload, and it is <strong>bounded</strong> - the record is capped, so a long campaign cannot grow it without limit. The cap is a number in the code rather than a printed one, so it is not stated here; the check that the log is bounded is in the build.
+</li>
+</ul>
 <h2 id="s3">3. Decisions he made, in his words</h2>
 <ul>
 <li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.
@@ -683,6 +694,6 @@ a { color: #e7d3a1; }
 </ul>
 <p><strong>The point of the section: every one of these looked like success.</strong> A passing test, a plausible number, a log with no errors - and the game was wrong underneath it. <strong>The instrument is the first suspect, not the last.</strong> The Călărași row is the argument for building an instrument; the six above it are the argument for not trusting one blindly.</p>
 <p><strong>And the rule that came out of tonight: the number that matters gets read from the artifact at the moment it is needed, not carried in a message.</strong> The country count went wrong twice that way - one stale copy of the world file reached two lanes and a wrong count reached a third, all from the same pre-patch copy - and the fix was not a correction, it was reading the count off the shipped file instead of off the message that carried it. <strong>A count that is absent is honest; a count that is stale looks like a fact.</strong></p>
-<p class="src">Generated from this site's copy of the notes at commit <code>da03c82</code> (markdown sha256 <code>1b2d75c7792f</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from this site's copy of the notes at commit <code>d1cc8ff</code> (markdown sha256 <code>1f0a0f37bc6d</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
