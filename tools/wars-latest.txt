@@ -1,2 +1,2 @@
-The map is 1936 now: 148 countries as they stood on 1 January 1936 - the Soviet Union, British India, Manchukuo, Czechoslovakia, Yugoslavia - over the same 4,132 provinces.
-The map is 1936 now
+Aden Protectorate is its own country now - 6 provinces and 41 value split out of British India, which goes from 69 to 63 - and every province now carries how confident the map is in it, with 3,714 confirmed by two independent datasets.
+Aden splits from India; the map is checked
