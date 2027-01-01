@@ -1,1 +1,2 @@
-Country card and map names now follow the war instead of the 1936 file, the picker panel wraps its content, and save and restore work.
+A campaign now ends: defeat when the last province goes, otherwise victory or survival by growth rank at 1946 - and a campaign saved paused comes back paused.
+A campaign now ends - by rank at 1946
