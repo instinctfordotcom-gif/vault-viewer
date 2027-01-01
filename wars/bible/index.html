@@ -276,6 +276,22 @@ a { color: #e7d3a1; }
 <li>It survives a reload, and it is <strong>bounded</strong> - the record is capped, so a long campaign cannot grow it without limit. The cap is a number in the code rather than a printed one, so it is not stated here; the check that the log is bounded is in the build.
 </li>
 </ul>
+<h3 id="s2-13">2.13 The map is painted, and subjects are not the same as sovereigns — built</h3>
+<p><strong>A baked artefact and a live rule will disagree, so something has to compare them - and the comparison has to be able to fail on a map that was never repainted.</strong> <code>data/map.bin</code> carries a colour per province, and those colours were baked when most of the world's provinces were drawn as sovereign. <code>paint_all()</code> repaints all <strong>4,136</strong> provinces from the data at ready, and <code>map_paint_check</code> fails if any province is still sitting on the baked vertex colour ("nothing is left on the baked vertex colour", "every province is painted from the data"). The general rule is worth keeping beyond the map: <strong>if a number or a colour can be baked into an artefact, something must recompute it from the live data and refuse when the two disagree.</strong></p>
+<ul>
+<li><strong>A subject wears its master's colour, at one separation.</strong> The separation is <strong>one number</strong> and the lift is arithmetic per colour - the check says so in those words ("the rule is one number and the lift is arithmetic"), and it fails when any subject is not at that separation or is identical to its master. Where a master has no headroom toward white, the subject takes the separation the other way rather than being clamped into a colour nobody chose.
+</li>
+<li><strong>The autonomy table lives once</strong>, in <code>scripts/data/autonomy.gd</code>, and is read by both the campaign and <code>country_stats.gd</code>. Its vocabulary, from the build: sovereign, free city (league), de facto autonomous, US commonwealth, dominion, condominium, protectorate, mandate, colony, Soviet satellite, Soviet dependent, puppet of Japan, US territory.
+</li>
+<li><strong>Tribute</strong> is paid in the monthly tick and logged, in the build's own lines: "Tribute to %s: %d gold and %d men." and "Tribute from %d subject%s: %d gold and %d men." The two stats are defined in the stat registry as <em>the share of a subject's gold and manpower that goes to its overlord</em>, and a sovereign pays nobody.
+</li>
+<li><strong>Only the player's flows are real, and only the player's are logged.</strong> The world has no per-country treasury, so a line saying one AI country pays another would be a lie and there is no such line. <strong>That is a design decision, not an omission</strong> (his word, 1 January): the books the player sees are the player's.
+</li>
+<li><strong>A subject does not go to war on its own account.</strong> The refusal is in words - "%s cannot declare war: it is %s's subject. %s declares for it." - and a master drags its subjects into its own wars in the month the war started. <strong>Participation lives inside the war's own <code>sides</code>, so it cannot drift</strong>, and <code>at_war</code> reads <code>sides</code>; it did not before, which meant a country dragged into a war was in it while every other system called it at peace. The shipped checks: the subject is in the war, the log names master, subject and enemy, and when the master's war ends the subject is out.
+</li>
+<li><strong>Call to arms</strong> is the diplomacy screen's second verb, on a subject's row, only while that subject is at war, and it costs the subject's goodwill - the build refuses with "refused: its goodwill is spent" and the check asserts that a call puts the subject in the war <em>and costs its goodwill</em>. The control is only on the player's own subjects. <strong>The standing it costs is set in the code and is not printed by the build, so it is not stated here.</strong>
+</li>
+</ul>
 <h2 id="s3">3. Decisions he made, in his words</h2>
 <ul>
 <li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.
@@ -694,6 +710,6 @@ a { color: #e7d3a1; }
 </ul>
 <p><strong>The point of the section: every one of these looked like success.</strong> A passing test, a plausible number, a log with no errors - and the game was wrong underneath it. <strong>The instrument is the first suspect, not the last.</strong> The Călărași row is the argument for building an instrument; the six above it are the argument for not trusting one blindly.</p>
 <p><strong>And the rule that came out of tonight: the number that matters gets read from the artifact at the moment it is needed, not carried in a message.</strong> The country count went wrong twice that way - one stale copy of the world file reached two lanes and a wrong count reached a third, all from the same pre-patch copy - and the fix was not a correction, it was reading the count off the shipped file instead of off the message that carried it. <strong>A count that is absent is honest; a count that is stale looks like a fact.</strong></p>
-<p class="src">Generated from this site's copy of the notes at commit <code>d1cc8ff</code> (markdown sha256 <code>1f0a0f37bc6d</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from this site's copy of the notes at commit <code>c6ab2f3</code> (markdown sha256 <code>2ea4858d9bfc</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
