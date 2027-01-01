@@ -1,2 +1,2 @@
-Neighbours now remember: one that lost ground to you comes back sooner, and one that watches you take three provinces arms twice as fast - and Options has an ICON row.
-Neighbours remember - and an icon row in Options
+The country you pick is the country you play - its provinces, its army, its will and its neighbours, with the campaign opening on it - and the picker now walks the whole country list.
+The country you pick is the country you play
