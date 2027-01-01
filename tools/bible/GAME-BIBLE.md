@@ -250,6 +250,19 @@ ending. Three ways to lose, and only the first exists today:
   and the campaign ends without the last province being taken. *Open, first guess, not a
   decision: **will at zero for six consecutive months** - a month is 60 seconds of game time, so
   that is six minutes at 1x.*
+
+  **Collapse is a churn condition, and the arithmetic is the reason it has to be.** At 2 will per
+  province lost, a country needs **50 provinces lost** to collapse on losses alone. The map
+  averages about 24 provinces per state (4,132 across 175), and Egypt has 27: **ground down
+  passively it reaches conquest at will 46 and never collapses at all.** So collapse is not the
+  rout, it is the **long war**: will falls 2 per province lost and rises 1 per province taken, so
+  a player who trades ground evenly is **1 will down per cycle** - lose two, take one back, net
+  one down. **100 will at 1 per cycle is a hundred cycles, which is a decade of attrition**, and
+  it is reached by the player who keeps fighting a war he is not winning rather than by the one
+  who is simply beaten. The numbers 2 and 1 are already in the game and measured, so this is a
+  statement about what they mean, not a new guess. *Open: whether a cycle should cost 1 will or
+  more, and whether taking ground should ever restore will above where the campaign began - it is
+  clamped at 100 today, so a player who wins ground back cannot bank consent he never lost.*
 - **Capitulation** - the capital is lost and value stays below a share of the starting value for
   a sustained period. This is the "losing but not yet dead" state made real: the war is lost while
   provinces remain. *Open, first guess, not a decision: **the capital lost and value below half
@@ -292,17 +305,50 @@ run.** A passive player must never end in victory. Three things stop it:
   passive player already loses ground and will, so test one can pass on those two legs alone and
   never exercise the rank at all - it can pass for the right answer and the wrong reason.** So:
   **two runs with identical player behaviour, one with the world moving and one with the AI
-  frozen, and the rank must differ.** Same player, same commands, same ground; the only variable
-  is what everyone else did. **If the rank comes out the same, the rank is not reading the
-  world and must not ship.** *This test needs a switch that does not exist yet: an AI-off debug
-  flag, in the same shape as the existing `--scene` and `--fresh` switches.*
+  frozen.** Same player, same commands, same ground; the only variable is what everyone else did.
+  **And the direction is part of the assertion, because a rank that is inverted or off by one
+  also differs and would also pass: for the same player, the frozen-world rank must be no worse
+  than the moving-world rank.** Freeze everyone else and the player cannot have slipped behind
+  them. If the rank is identical in both runs it is not reading the world; if it is worse in the
+  frozen run it has the sign wrong. Either way it must not ship. *This test needs a switch that
+  does not exist yet: an AI-off debug flag, in the same shape as the existing `--scene` and
+  `--fresh` switches.*
+- **Test four, collapse.** **The passive regression can never produce a collapse** - the passive
+  player is conquered first, at will 46, so a collapse assertion hung on that run can never fail
+  and proves nothing. Collapse is tested by **a churn script**: a headless run that alternately
+  loses and retakes one province, one cycle per month, and must reach will zero inside a stated
+  number of months. *First guess, not a decision: the churn script runs 240 months and must
+  collapse inside them, which at 1 will per cycle is 100 cycles with room to spare.* **And the
+  passive run asserts the opposite, so the two tests pin the rule from both sides:** the passive
+  player is conquered, the churning player collapses, and neither reaches zero will by simply
+  being attacked.
 - **The end date is a parameter, not a constant.** *First guess, not a decision: **1 January
   1946**, ten years from the 1936 start.*
+- **How the tests run, because ten years is 7,200 game seconds - two hours at 1x, 24 minutes at
+  5x, per run - and a verification cycle has four of them.** None of these tests is played in
+  real time. **Every one of them runs through `skip_month()`, which jumps a month instantly: the
+  passive regression already covers 36 months in about two seconds, so a 120-month campaign is
+  seconds, not hours.** Real time is used only where the thing under test *is* the clock (the
+  clock-rate check), and never for a win or lose condition. *The churn script of test four is the
+  one piece of harness this needs that does not exist yet, and it is the same shape as the
+  existing `skip_month()` runs.*
 
-#### 2.10.5 The result screen
-**One sentence naming which result happened and the date, with the numbers behind it** - value
-and provinces against the start, will against the start, and the rank. A campaign that ends
-without saying why is the same as one that never ended.
+#### 2.10.5 The result screen, and which ending wins when two of them are true
+**Collapse and capitulation overlap, and the overlap needs a rule or the result screen is a race.**
+A player can sit at zero will for six months while also being under the capitulation line for
+twelve; both conditions are true and only one sentence can be shown.
+
+- **The earliest month wins.** A condition that fired in March is the ending, even if another
+  condition becomes true in June.
+- **When two fire in the same month, the more concrete one is shown, in this order: conquest,
+  then capitulation, then collapse.** The result screen names the most visible fact about the map
+  first - the country is gone, then the war is lost, then the country has withdrawn its consent.
+  **This is a display rule, not a severity rule:** all three are defeat, and none of them is
+  softer than another.
+
+**The screen itself: one sentence naming which result happened and the date, with the numbers
+behind it** - value and provinces against the start, will against the start, and the rank. A
+campaign that ends without saying why is the same as one that never ended.
 
 **Not in it:** campaigns as goals (§8), historical objectives, and any reward for winning beyond
 the result screen. Those are designed elsewhere and stay unbuilt.

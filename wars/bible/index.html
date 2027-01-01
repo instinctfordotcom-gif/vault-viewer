@@ -202,6 +202,9 @@ a { color: #e7d3a1; }
 </li>
 <li><strong>Collapse</strong> - will reaches zero and stays there. Will starts at 100, falls 2 for every province lost and rises 1 for every province taken, so <strong>it is the one number that records how much of the country's consent the war has spent.</strong> At zero the government has lost the country and the campaign ends without the last province being taken. <em>Open, first guess, not a decision: <strong>will at zero for six consecutive months</strong> - a month is 60 seconds of game time, so that is six minutes at 1x.</em>
 </li>
+</ul>
+<p><strong>Collapse is a churn condition, and the arithmetic is the reason it has to be.</strong> At 2 will per province lost, a country needs <strong>50 provinces lost</strong> to collapse on losses alone. The map averages about 24 provinces per state (4,132 across 175), and Egypt has 27: <strong>ground down passively it reaches conquest at will 46 and never collapses at all.</strong> So collapse is not the rout, it is the <strong>long war</strong>: will falls 2 per province lost and rises 1 per province taken, so a player who trades ground evenly is <strong>1 will down per cycle</strong> - lose two, take one back, net one down. <strong>100 will at 1 per cycle is a hundred cycles, which is a decade of attrition</strong>, and it is reached by the player who keeps fighting a war he is not winning rather than by the one who is simply beaten. The numbers 2 and 1 are already in the game and measured, so this is a statement about what they mean, not a new guess. <em>Open: whether a cycle should cost 1 will or more, and whether taking ground should ever restore will above where the campaign began - it is clamped at 100 today, so a player who wins ground back cannot bank consent he never lost.</em></p>
+<ul>
 <li><strong>Capitulation</strong> - the capital is lost and value stays below a share of the starting value for a sustained period. This is the "losing but not yet dead" state made real: the war is lost while provinces remain. <em>Open, first guess, not a decision: <strong>the capital lost and value below half the starting value for twelve consecutive months.</strong></em>
 </li>
 </ul>
@@ -231,13 +234,24 @@ a { color: #e7d3a1; }
 </li>
 <li><strong>Test two, the active player.</strong> An active game that takes ground must be <strong>able</strong> to reach victory, or the condition is unreachable and the game has no win.
 </li>
-<li><strong>Test three, and it is the one that tests the rank rather than the other two legs.</strong> <strong>A passive player already loses ground and will, so test one can pass on those two legs alone and never exercise the rank at all - it can pass for the right answer and the wrong reason.</strong> So: <strong>two runs with identical player behaviour, one with the world moving and one with the AI frozen, and the rank must differ.</strong> Same player, same commands, same ground; the only variable is what everyone else did. <strong>If the rank comes out the same, the rank is not reading the world and must not ship.</strong> <em>This test needs a switch that does not exist yet: an AI-off debug flag, in the same shape as the existing <code>--scene</code> and <code>--fresh</code> switches.</em>
+<li><strong>Test three, and it is the one that tests the rank rather than the other two legs.</strong> <strong>A passive player already loses ground and will, so test one can pass on those two legs alone and never exercise the rank at all - it can pass for the right answer and the wrong reason.</strong> So: <strong>two runs with identical player behaviour, one with the world moving and one with the AI frozen.</strong> Same player, same commands, same ground; the only variable is what everyone else did. <strong>And the direction is part of the assertion, because a rank that is inverted or off by one also differs and would also pass: for the same player, the frozen-world rank must be no worse than the moving-world rank.</strong> Freeze everyone else and the player cannot have slipped behind them. If the rank is identical in both runs it is not reading the world; if it is worse in the frozen run it has the sign wrong. Either way it must not ship. <em>This test needs a switch that does not exist yet: an AI-off debug flag, in the same shape as the existing <code>--scene</code> and <code>--fresh</code> switches.</em>
+</li>
+<li><strong>Test four, collapse.</strong> <strong>The passive regression can never produce a collapse</strong> - the passive player is conquered first, at will 46, so a collapse assertion hung on that run can never fail and proves nothing. Collapse is tested by <strong>a churn script</strong>: a headless run that alternately loses and retakes one province, one cycle per month, and must reach will zero inside a stated number of months. <em>First guess, not a decision: the churn script runs 240 months and must collapse inside them, which at 1 will per cycle is 100 cycles with room to spare.</em> <strong>And the passive run asserts the opposite, so the two tests pin the rule from both sides:</strong> the passive player is conquered, the churning player collapses, and neither reaches zero will by simply being attacked.
 </li>
 <li><strong>The end date is a parameter, not a constant.</strong> <em>First guess, not a decision: <strong>1 January 1946</strong>, ten years from the 1936 start.</em>
 </li>
+<li><strong>How the tests run, because ten years is 7,200 game seconds - two hours at 1x, 24 minutes at 5x, per run - and a verification cycle has four of them.</strong> None of these tests is played in real time. <strong>Every one of them runs through <code>skip_month()</code>, which jumps a month instantly: the passive regression already covers 36 months in about two seconds, so a 120-month campaign is seconds, not hours.</strong> Real time is used only where the thing under test <em>is</em> the clock (the clock-rate check), and never for a win or lose condition. <em>The churn script of test four is the one piece of harness this needs that does not exist yet, and it is the same shape as the existing <code>skip_month()</code> runs.</em>
+</li>
 </ul>
-<h4 id="s2-10-5">2.10.5 The result screen</h4>
-<p><strong>One sentence naming which result happened and the date, with the numbers behind it</strong> - value and provinces against the start, will against the start, and the rank. A campaign that ends without saying why is the same as one that never ended.</p>
+<h4 id="s2-10-5">2.10.5 The result screen, and which ending wins when two of them are true</h4>
+<p><strong>Collapse and capitulation overlap, and the overlap needs a rule or the result screen is a race.</strong> A player can sit at zero will for six months while also being under the capitulation line for twelve; both conditions are true and only one sentence can be shown.</p>
+<ul>
+<li><strong>The earliest month wins.</strong> A condition that fired in March is the ending, even if another condition becomes true in June.
+</li>
+<li><strong>When two fire in the same month, the more concrete one is shown, in this order: conquest, then capitulation, then collapse.</strong> The result screen names the most visible fact about the map first - the country is gone, then the war is lost, then the country has withdrawn its consent. <strong>This is a display rule, not a severity rule:</strong> all three are defeat, and none of them is softer than another.
+</li>
+</ul>
+<p><strong>The screen itself: one sentence naming which result happened and the date, with the numbers behind it</strong> - value and provinces against the start, will against the start, and the rank. A campaign that ends without saying why is the same as one that never ended.</p>
 <p><strong>Not in it:</strong> campaigns as goals (§8), historical objectives, and any reward for winning beyond the result screen. Those are designed elsewhere and stay unbuilt.</p>
 <h2 id="s3">3. Decisions he made, in his words</h2>
 <ul>
@@ -613,6 +627,6 @@ a { color: #e7d3a1; }
 <li><strong>How Founding interacts with the campaign and historical modes</strong>, which start you as an existing country.
 </li>
 </ul>
-<p class="src">Generated from the game's own notes at commit <code>89f074d</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from the game's own notes at commit <code>08dc5fc</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
