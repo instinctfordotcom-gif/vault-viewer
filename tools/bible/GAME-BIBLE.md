@@ -401,6 +401,21 @@ a whole-country annex erases Romania in June 1940.** Where the map's provinces s
 historical line the rule is **to under-move: a country keeping ground it lost is a smaller lie than
 losing ground it kept.**
 
+### 2.12 The month log — built
+**The log is not a second system that reports on the game. It is the game's own sentences, kept.** Every
+line the player sees in the notice band is appended to a record tagged with the month it happened in, so
+the log cannot disagree with the game - it is the same sentence, stored, not a summary written about it.
+
+- The panel is titled **THE WAR SO FAR**, with the line "Every month, newest first. This is the record of
+  what the game told you." Newest month first; a month with nothing in it is recorded as **quiet**.
+- **Quiet is a claim the build checks.** A month that lost ground is never allowed to read as quiet; a
+  recognition must appear in the month it happened; no entry may belong to a month that has not happened
+  yet; every finished month must be in the record. Those four are the shipped checks, and they are the
+  reason the log can be trusted where a summary could not.
+- It survives a reload, and it is **bounded** - the record is capped, so a long campaign cannot grow it
+  without limit. The cap is a number in the code rather than a printed one, so it is not stated here;
+  the check that the log is bounded is in the build.
+
 ### 2.13 The map is painted, and subjects are not the same as sovereigns — built
 **A baked artefact and a live rule will disagree, so something has to compare them - and the
 comparison has to be able to fail on a map that was never repainted.** `data/map.bin` carries a
@@ -439,21 +454,6 @@ recompute it from the live data and refuse when the two disagree.**
   spent" and the check asserts that a call puts the subject in the war *and costs its goodwill*. The
   control is only on the player's own subjects. **The standing it costs is set in the code and is not
   printed by the build, so it is not stated here.**
-
-### 2.12 The month log — built
-**The log is not a second system that reports on the game. It is the game's own sentences, kept.** Every
-line the player sees in the notice band is appended to a record tagged with the month it happened in, so
-the log cannot disagree with the game - it is the same sentence, stored, not a summary written about it.
-
-- The panel is titled **THE WAR SO FAR**, with the line "Every month, newest first. This is the record of
-  what the game told you." Newest month first; a month with nothing in it is recorded as **quiet**.
-- **Quiet is a claim the build checks.** A month that lost ground is never allowed to read as quiet; a
-  recognition must appear in the month it happened; no entry may belong to a month that has not happened
-  yet; every finished month must be in the record. Those four are the shipped checks, and they are the
-  reason the log can be trusted where a summary could not.
-- It survives a reload, and it is **bounded** - the record is capped, so a long campaign cannot grow it
-  without limit. The cap is a number in the code rather than a printed one, so it is not stated here;
-  the check that the log is bounded is in the build.
 
 ## 3. Decisions he made, in his words
 
