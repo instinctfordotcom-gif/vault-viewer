@@ -1,1 +1,1 @@
-Industrial capacity, manpower and political will on the country line - and political will now falls when you lose a province.
+Country card and map names now follow the war instead of the 1936 file, the picker panel wraps its content, and save and restore work.
