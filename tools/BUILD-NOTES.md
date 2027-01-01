@@ -1,0 +1,15 @@
+# Build notes for the Wars lane
+
+Things that cost a failed run once and will cost the next one too. Not page facts: pipeline facts.
+
+- **`export_presets.cfg` ships with an empty keystore path.** A fresh clone fails its first Android
+  export until the presets are filled in with the key and its password. The build lane hit this
+  tonight; fill the presets before the first export, or the export fails before it produces anything.
+- **The APK's versionCode cannot be read out of the shipped file with the tools in this lane.** The
+  versionName and the package are strings in the binary manifest and can be read; the code is an
+  integer attribute and needs a real AXML parser. The page never prints it, so nothing false ships,
+  but a number reported for it is the builder's, not a measurement made here.
+- **Flag images ship as one `.import` per flag** under `assets/assets/flags/` with the textures
+  compiled into `.godot/imported/`. The count of flags in a build is the count of those `.import`
+  entries: 174 on the 08:10 build (173 country codes plus one atlas). The mapping from country to
+  flag lives in code, so how many *countries* draw one is not readable from the artifact.

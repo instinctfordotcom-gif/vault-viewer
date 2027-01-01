@@ -20,6 +20,8 @@
 #
 #   tools/publish_site.sh            render, write, commit, push
 #   tools/publish_site.sh --no-push  render and write only
+#
+# Build-side traps that cost a failed run are recorded in tools/BUILD-NOTES.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
