@@ -49,6 +49,96 @@ if grep -qE '^[[:space:]]*\|.*\|[[:space:]]*$' "$BIBLE_MD"; then
 	exit 1
 fi
 
+# MARKDOWN GATES for the three defects that reached the page tonight. Two gates on the same class
+# of defect is cheap: the Wars lane now gates its hand-over too, and the ones that got through were
+# each found by a person reading the page.
+python3 - "$BIBLE_MD" <<'MDGATE'
+import re, sys
+lines = open(sys.argv[1], encoding="utf-8").read().splitlines()
+
+def bold_open(text):
+    """Count ** outside inline code spans; odd means a bold run is still open."""
+    return re.sub(r"`[^`]*`", "", text).count("**") % 2 == 1
+
+# Blocks: a plain paragraph, or a list item together with its indented continuation lines.
+# A bold run may legitimately open in a list item and close on its continuation lines; what it may
+# not do is open in a plain paragraph and run into a list marker, which is the defect that reached
+# the page at 675b231.
+blocks = []
+cur = None
+def close():
+    global cur
+    if cur:
+        blocks.append(cur)
+        cur = None
+
+for i, line in enumerate(lines, 1):
+    st = line.strip()
+    if not st or st.startswith(("#", "```", ">", "---")):
+        close(); continue
+    m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", line)
+    if m:
+        indent = len(m.group(1))
+        if cur and cur["kind"] == "item" and indent > cur["indent"]:
+            cur["text"].append(m.group(3)); continue
+        close()
+        cur = {"kind": "item", "start": i, "indent": indent, "text": [m.group(3)]}
+        continue
+    if cur is None:
+        cur = {"kind": "para", "start": i, "indent": 0, "text": [line]}
+    else:
+        cur["text"].append(line)
+close()
+
+fails = []
+for k, b in enumerate(blocks):
+    if not bold_open(" ".join(b["text"])):
+        continue
+    nxt = blocks[k + 1] if k + 1 < len(blocks) else None
+    if b["kind"] == "para" and nxt and nxt["kind"] == "item" and nxt["indent"] == 0:
+        fails.append((b["start"], "a list marker inside an open bold run - the bold would bleed across the list", b["text"][0]))
+    else:
+        fails.append((b["start"], "bold opened here is never closed in the same block", b["text"][0]))
+
+if fails:
+    for n, why, text in fails[:5]:
+        print("FAIL line %d: %s" % (n, why), file=sys.stderr)
+        print("    %s" % text.strip()[:120], file=sys.stderr)
+    sys.exit(1)
+MDGATE
+if [ $? -ne 0 ]; then
+	echo "FAIL: the markdown has unbalanced bold or a list marker inside an open bold run - refusing to publish" >&2
+	exit 1
+fi
+
+# SECTION ORDER: numbered headings must ascend within their level. 2.10 landed between 2.8 and 2.9 in
+# cd0ec88 - it rendered perfectly and read wrong, and only a person noticed. A capstone section filed
+# among the systems is a reading fault, so this refuses rather than warns.
+python3 - "$BIBLE_MD" <<'ORDER'
+import re, sys
+lines = open(sys.argv[1], encoding="utf-8").read().splitlines()
+seen = {}
+bad = []
+for i, line in enumerate(lines, 1):
+    m = re.match(r"^(#{2,3})\s+(\d+(?:\.\d+)*)([a-z]?)\b", line)
+    if not m:
+        continue
+    level = len(m.group(1))
+    key = tuple(int(x) for x in m.group(2).split(".")) + (m.group(3),)
+    prev = seen.get(level)
+    if prev and key < prev[1]:
+        bad.append((i, "%s comes after %s" % (m.group(2) + m.group(3), prev[2])))
+    seen[level] = (i, key, m.group(2) + m.group(3))
+if bad:
+    for n, why in bad[:5]:
+        print("FAIL line %d: heading order - %s" % (n, why), file=sys.stderr)
+    sys.exit(1)
+ORDER
+if [ $? -ne 0 ]; then
+	echo "FAIL: numbered headings are out of order - refusing to publish a page whose sections read wrong" >&2
+	exit 1
+fi
+
 # SAY WHAT THE STRUCTURE IS, so a flattened list is visible in the log rather than only on the page.
 python3 - "$BIBLE_MD" <<'STRUCT'
 import re, sys
