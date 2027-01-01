@@ -38,88 +38,126 @@ def inline(text: str) -> str:
 
 
 def render(md: str) -> str:
-    out, in_ul, in_ol, in_code = [], False, False, False
-    # A paragraph is collected before it is rendered. The bible wraps its bold across line breaks
-    # ("**Read this before changing anything. ... contradicts an entry here**"), and a renderer that
-    # works one line at a time leaves those asterisks on the page: measured 20 of them in the first
-    # real render. Joining the paragraph first is also what markdown means by a paragraph.
-    para: list[str] = []
-    li_buf: list[str] = []
+    """Markdown the bible actually uses: h1-h6, hr, paragraphs, bold/em/code, fences,
+    blockquotes, and lists that nest by indentation.
 
-    def flush_li() -> None:
-        if li_buf:
-            out.append("<li>" + inline(" ".join(li_buf)) + "</li>")
-            li_buf.clear()
+    Lists are the part that matters: the bible grows sections that are hierarchies (a mode with
+    ten provinces, a ladder with five rungs, six institutions), and a renderer that flattens them
+    turns a structure into a wall of siblings. Each open list is a frame holding its indent, its
+    tag, and the text of the item not yet written out, so a deeper item opens its list INSIDE the
+    item above it and a shallower one closes back out in the right order.
+    """
+    out: list[str] = []
+    para: list[str] = []
+    frames: list[dict] = []          # {"indent": int, "tag": "ul"|"ol", "text": str|None, "open": bool}
+    in_code = False
+    in_quote = False
+
+    def write_item(fr: dict) -> None:
+        if fr["text"] is not None:
+            out.append("<li>" + inline(" ".join(fr["text"].split())) )
+            fr["text"] = None
+            fr["open"] = True
+
+    def close_item(fr: dict) -> None:
+        write_item(fr)
+        if fr["open"]:
+            out.append("</li>")
+            fr["open"] = False
+
+    def close_all_lists() -> None:
+        while frames:
+            fr = frames.pop()
+            close_item(fr)
+            out.append("</%s>" % fr["tag"])
 
     def flush_para() -> None:
         if para:
             out.append("<p>" + inline(" ".join(para)) + "</p>")
             para.clear()
 
+    def flush_quote() -> None:
+        nonlocal in_quote
+        if in_quote:
+            out.append("</blockquote>")
+            in_quote = False
+
+    def flush_all() -> None:
+        close_all_lists()
+        flush_para()
+        flush_quote()
+
     for raw in md.splitlines():
         line = raw.rstrip()
+        indent = len(line) - len(line.lstrip(" "))
+
         if line.startswith("```"):
+            flush_all()
             out.append("</code></pre>" if in_code else "<pre><code>")
             in_code = not in_code
             continue
         if in_code:
             out.append(html.escape(line, quote=False))
             continue
+
         if not line.strip():
-            flush_para()
-            flush_li()
-            if in_ul:
-                out.append("</ul>")
-                in_ul = False
-            if in_ol:
-                out.append("</ol>")
-                in_ol = False
+            flush_all()
             continue
-        m = re.match(r"^(#{1,4})\s+(.*)$", line)
+
+        m = re.match(r"^(#{1,6})\s+(.*)$", line)
         if m:
-            flush_li()
-            flush_para()
-            if in_ul:
-                out.append("</ul>")
-                in_ul = False
-            if in_ol:
-                out.append("</ol>")
-                in_ol = False
+            flush_all()
             level = len(m.group(1))
-            out.append(f"<h{level}>{inline(m.group(2))}</h{level}>")
+            out.append("<h%d>%s</h%d>" % (level, inline(m.group(2)), level))
             continue
+
         if line.startswith("---"):
-            flush_para()
+            flush_all()
             out.append("<hr>")
             continue
-        if re.match(r"^\s*[-*]\s+", line):
-            flush_li()
+
+        if line.lstrip().startswith(">"):
+            close_all_lists()
             flush_para()
-            if not in_ul:
-                out.append("<ul>")
-                in_ul = True
-            li_buf.append(re.sub(r"^\s*[-*]\s+", "", line).strip())
+            if not in_quote:
+                out.append("<blockquote>")
+                in_quote = True
+            out.append("<p>" + inline(line.lstrip()[1:].strip()) + "</p>")
             continue
-        m = re.match(r"^\s*(\d+)\.\s+(.*)$", line)
-        if m:
-            flush_li()
+        flush_quote()
+
+        ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
+        ol = re.match(r"^(\s*)(\d+)\.\s+(.*)$", line)
+        if ul or ol:
             flush_para()
-            if not in_ol:
-                out.append("<ol>")
-                in_ol = True
-            li_buf.append(m.group(2).strip())
+            tag = "ul" if ul else "ol"
+            item = (ul.group(2) if ul else ol.group(3)).strip()
+            while frames and (frames[-1]["indent"] > indent
+                              or (frames[-1]["indent"] == indent and frames[-1]["tag"] != tag)):
+                fr = frames.pop()
+                close_item(fr)
+                out.append("</%s>" % fr["tag"])
+            if frames and frames[-1]["indent"] == indent:
+                close_item(frames[-1])
+            if not frames or frames[-1]["indent"] < indent:
+                if frames:
+                    write_item(frames[-1])      # the nested list opens inside this item
+                out.append("<%s>" % tag)
+                frames.append({"indent": indent, "tag": tag, "text": None, "open": False})
+            frames[-1]["text"] = item
             continue
-        if in_ul or in_ol:
-            li_buf.append(line.strip())
-            continue
-        para.append(line.strip())
-    flush_li()
-    flush_para()
-    if in_ul:
-        out.append("</ul>")
-    if in_ol:
-        out.append("</ol>")
-    return "\n".join(out)
+
+        if frames:
+            if frames[-1]["text"] is not None:
+                frames[-1]["text"] += " " + line.strip()
+            else:
+                flush_all()
+                para.append(line.strip())
+        else:
+            para.append(line.strip())
+
+    flush_all()
+    return "\n".join(x for x in out if x != "")
 
 
 CSS = """
