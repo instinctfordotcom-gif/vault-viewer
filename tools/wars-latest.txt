@@ -1,3 +1,3 @@
-The world fights back: the AI is in the campaign for the first time, so countries act on their own instead of waiting for the calendar to move them. And a tax nobody agreed to is gone - wars between other countries no longer bill you for their conquests, which had been draining your will and manpower every time anyone took anything.
-The AI is in: the world fights back now
+Every country shows its flag now: in the top bar, beside its name in the picker, and on both cards. And a country's card names the capital it had in 1936 rather than the province it happens to sit in today - Brazil reads Rio de Janeiro, not Brasilia, Nigeria reads Lagos, not Abuja, Gambia reads Bathurst, not Banjul. Where a country had no single seat - South Africa, British Malaya, the Trucial States - the row is hidden rather than filled with something wrong.
+Flags on every country, capitals as in 1936
 countries=149 provinces=4132 value=17908 verified=3960 both=3714
