@@ -383,13 +383,21 @@ if python3 - wars/index.html "$LATEST_FILE" "$WARS_APK" <<'MAPCOUNT'
 import hashlib, json, pathlib, re, sys, zipfile
 page, latest_file, apk = sys.argv[1], sys.argv[2], sys.argv[3]
 
-def write_page(text):
-    src = pathlib.Path(page).read_text(encoding="utf-8")
-    new, n = re.subn(r'(<span id="map-count">).*?(</span>)',
+def fill_id(path, ident, text):
+    src = pathlib.Path(path).read_text(encoding="utf-8")
+    new, n = re.subn(r'(<span id="%s">).*?(</span>)' % re.escape(ident),
                      lambda m: m.group(1) + text + m.group(2), src, count=1, flags=re.S)
     if n != 1:
-        sys.exit('FAIL: wars/index.html has no <span id="map-count"> to fill')
-    pathlib.Path(page).write_text(new, encoding="utf-8")
+        sys.exit("FAIL: %s has no <span id=\"%s\"> to fill" % (path, ident))
+    pathlib.Path(path).write_text(new, encoding="utf-8")
+
+def write_page(text):
+    # THE COUNT HAS ONE HOME AND THREE PLACES. The tagline, the about paragraph and the front-door
+    # card all state the province count, and each was a typed number that could disagree with the
+    # other two - the card and the about paragraph were both still 4,132 when the map held 4,133.
+    fill_id(page, "map-count", text)
+    fill_id(page, "map-count-body", text.split("and ", 1)[-1].split(" as they stood")[0] if text else "")
+    fill_id("index.html", "wars-provinces", text.split("and ", 1)[-1].split(" as they stood")[0] if text else "")
 
 def drop_line3():
     p = pathlib.Path(latest_file)
