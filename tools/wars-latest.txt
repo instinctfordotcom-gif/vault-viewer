@@ -1,3 +1,3 @@
-Peace works now. The button appears while a war is open, the enemy decides, and a refusal tells you why - whether they are ahead on the ground or asking for a province they do not have. If you are losing they take it and you keep what you hold.
-Peace works now, and a refusal says why
+The card's buttons stay where they are. Tapping ATTACK twice used to buy you an army, because the recruit button appeared in its place the moment you took the province - the rows are fixed now, disabled rather than absent. And the notice band has a background, so a line you have to read no longer runs over the map.
+The card's buttons stay where they are
 countries=149 provinces=4135 value=17908 verified=3964 both=3714
