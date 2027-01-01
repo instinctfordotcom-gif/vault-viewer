@@ -74,7 +74,10 @@ else
 	echo "stamp: $STAMP - not a commit in this repo (the Wars repo owns the markdown); not checked here"
 fi
 
-TMP="$(mktemp)"; DERIVED="$(mktemp)"; trap 'rm -f "$TMP" "$DERIVED"' EXIT
+# The derived markdown sits BESIDE the source, not in /tmp: the generator reads SOURCE.txt from the
+# markdown's own directory, and a copy elsewhere loses the stamp the page is supposed to carry.
+DERIVED="$(dirname "$BIBLE_MD")/.derived-$$.md"
+TMP="$(mktemp)"; trap 'rm -f "$TMP" "$DERIVED"' EXIT
 # THE BIBLE'S NUMBERS ARE MEASURED, NOT TYPED. On 1 January the bible said 175 countries, 4,132 provinces
 # and versionCode 349 while the page shipped 149, 4,136 and 380 - three wrong numbers in the document that
 # is meant to be the truth about the game. tools/bible/derive.py fills every token from the APK being
