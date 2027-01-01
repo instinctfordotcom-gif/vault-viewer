@@ -498,4 +498,38 @@ git add -A tools/bible tools/publish_site.sh tools/extract_icons.sh tools/BUILD-
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
+# THE PAGE'S CLAIM AND THE RELEASE'S CONTENTS ARE COMPARED AT THE END, NOT ONLY AT THE START. On 1 January an
+# upload died mid-POST after the old asset had been deleted: for two minutes the button 404'd while the page still
+# described the previous build, and nothing in this script was running to say so. So the last thing a publish does
+# is ask the release what it actually holds and refuse to call the run finished unless there is exactly one asset
+# and its digest is the hash the page now carries.
+if ! python3 - "$WARS_APK" <<'ENDCHECK'
+import json, pathlib, re, subprocess, sys
+apk = sys.argv[1]
+page = pathlib.Path("wars/index.html").read_text(encoding="utf-8")
+m = re.search(r"sha256 <b>([0-9a-f]{8})&hellip;([0-9a-f]{8})</b>", page)
+if not m:
+    sys.exit("FAIL: the page carries no sha256 to check the release against")
+raw = subprocess.run(["curl", "-s", "https://api.github.com/repos/instinctfordotcom-gif/vault-viewer/releases?per_page=100"],
+                     capture_output=True, text=True, timeout=30).stdout
+try:
+    rel = json.loads(raw)
+except Exception:
+    sys.exit("FAIL: the release API could not be read - the served bytes were not checked")
+assets = [a for r in rel for a in r.get("assets", []) if a["name"] == "wars-0.0.0.1.apk"]
+if not assets:
+    sys.exit("FAIL: the release holds NO wars asset - the button is dead even though the page was published")
+if len(assets) > 1:
+    sys.exit("FAIL: the release holds %d wars assets - the button's target is ambiguous" % len(assets))
+digest = (assets[0].get("digest") or "").split(":")[-1]
+if not digest or (digest[:8], digest[-8:]) != (m.group(1), m.group(2)):
+    sys.exit("FAIL: the release asset is sha256 %s but the page describes %s - the button and the page disagree"
+             % (digest[:8] or "unknown", m.group(1)))
+print("release: one asset, sha256 %s...%s, which is what the page describes" % (digest[:8], digest[-8:]))
+ENDCHECK
+then
+	echo "FAIL: the publish is NOT finished - the served asset does not match the page. Fix the release before" >&2
+	echo "      anything else: an interrupted upload leaves it empty, and recovery is re-uploading." >&2
+	exit 1
+fi
 echo "== published"
