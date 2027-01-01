@@ -292,6 +292,18 @@ a { color: #e7d3a1; }
 <li><strong>Call to arms</strong> is the diplomacy screen's second verb, on a subject's row, only while that subject is at war, and it costs the subject's goodwill - the build refuses with "refused: its goodwill is spent" and the check asserts that a call puts the subject in the war <em>and costs its goodwill</em>. The control is only on the player's own subjects. <strong>The standing it costs is set in the code and is not printed by the build, so it is not stated here.</strong>
 </li>
 </ul>
+<h3 id="s2-14">2.14 Three map modes, and manpower that is produced — built</h3>
+<p><strong>The modes are lenses, not states.</strong> Economy paints each province by its value, manpower by the men it raises, and connections by the fronts the game will actually let two countries attack across. <strong>Switching a mode changes nothing about the game</strong> - the shipped check hashes the whole state, switches through all three and back, and fails unless the hash comes out identical. Anything that a mode could alter is a bug in the mode, not a feature of it.</p>
+<ul>
+<li><strong>The economy legend states the data instead of pretending to a gradient.</strong> The map has <strong>8 distinct province values</strong>, and two of them cover almost all of it: value 1 on <strong>2,158 provinces (52.2%)</strong> and value 8 on <strong>1,798 (43.5%)</strong>. A legend that showed a smooth ramp would be lying about a map that is two colours and a scatter. Those shares are counted from the shipped <code>world-1936.json</code> when this page is published.
+</li>
+<li><strong>The manpower mode sums to the gain</strong>, and the check compares its total against the growth the game already had, to three decimals. <strong>Nothing was rebalanced to make the mode exist:</strong> the old rule <code>1 + value/100</code> is exactly one man from the capital province plus one per hundred points of value in every province, so province-level manpower reproduces the old numbers per province - the shipped measure prints old, new and the ratio country by country.
+</li>
+<li><strong>Manpower is produced, not stocked.</strong> Men accrue monthly and return to the pool, so spending them is no longer permanent.
+</li>
+<li><strong>Connections are drawn as real border runs</strong>, read from <code>conn_borders.bin</code> in the artefact (<strong>749,032 bytes</strong>), not as lines between capitals. The layer refuses a file with the wrong header rather than drawing nonsense from it. The graph is the same border data the AI's attack decision reads, so the mode shows the fronts the game will act on - and it names the pairs the graph calls a front although they share no border on the ground, rather than hiding them.
+</li>
+</ul>
 <h2 id="s3">3. Decisions he made, in his words</h2>
 <ul>
 <li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.
@@ -710,6 +722,6 @@ a { color: #e7d3a1; }
 </ul>
 <p><strong>The point of the section: every one of these looked like success.</strong> A passing test, a plausible number, a log with no errors - and the game was wrong underneath it. <strong>The instrument is the first suspect, not the last.</strong> The Călărași row is the argument for building an instrument; the six above it are the argument for not trusting one blindly.</p>
 <p><strong>And the rule that came out of tonight: the number that matters gets read from the artifact at the moment it is needed, not carried in a message.</strong> The country count went wrong twice that way - one stale copy of the world file reached two lanes and a wrong count reached a third, all from the same pre-patch copy - and the fix was not a correction, it was reading the count off the shipped file instead of off the message that carried it. <strong>A count that is absent is honest; a count that is stale looks like a fact.</strong></p>
-<p class="src">Generated from this site's copy of the notes at commit <code>c6ab2f3</code> (markdown sha256 <code>2ea4858d9bfc</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from this site's copy of the notes at commit <code>8002d45</code> (markdown sha256 <code>3123386b1889</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
