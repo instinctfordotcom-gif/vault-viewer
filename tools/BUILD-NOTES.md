@@ -23,3 +23,7 @@ Things that cost a failed run once and will cost the next one too. Not page fact
   payload and the git blob differ, the shipped tree and the tested tree are two different trees, whatever
   the page says. Measured across the night: 351-354 carried `236cf2ae`, 355 and 356 carried `c526555a`,
   and the counts never moved (149 / 4,132 / 17,908 / 147 holding ground).
+- **A province can draw and still be untappable.** `ids.png` does not ship as a PNG: it compiles to a
+  `.ctex`, so a stale import leaves the map rendering a province that no tap can reach while every
+  file-level check passes. The proof that catches it is two-step: hash the tree's `.ctex` against the
+  one inside the APK, then tap the province in the running game. A file comparison alone is not enough.
