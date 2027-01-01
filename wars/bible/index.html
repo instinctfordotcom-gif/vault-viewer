@@ -32,7 +32,7 @@ a { color: #e7d3a1; }
 <h1 id="wars-the-game-bible">WARS — the game bible</h1>
 <p>The single source of truth for what this game is, what it does, and why.</p>
 <p><strong>Read this before changing anything. Update it in the same commit as the change. If a change contradicts an entry here, stop and bring it to Eyad rather than quietly overriding it.</strong></p>
-<p>Last updated: 1 January 2027, build <code>0.0.0.1</code> (versionCode 380, package <code>com.instinct.ironborders</code>).</p>
+<p>Last updated: 1 January 2027, build <code>0.0.0.1</code> (versionCode 381, package <code>com.instinct.ironborders</code>).</p>
 <hr>
 <h2 id="s1">1. What the game is</h2>
 <p>WARS is a grand-strategy map game on Android, played on the real map of the world in 1936. You are one country. You take provinces from your neighbours, they take them back, and money and army come from the ground you hold.</p>
@@ -44,7 +44,7 @@ a { color: #e7d3a1; }
 <ul>
 <li><strong>The game you play is 149 countries and 4,136 provinces</strong> as they stood on 1 January 1936, with <strong>17,908 total value</strong>. Those three numbers are measured from the shipped build's own <code>world-1936.json</code> when this page is published, so they cannot disagree with the game.
 </li>
-<li>They are built on the <strong>modern base map, <code>data/world.json</code>: 175 countries and 4,132 provinces</strong>, which is the map the 1936 layer regroups. <strong>The game does not ship that file</strong> - it ships the 1936 regrouping of it. So 175 and 4,132 are the base map's numbers and not the game's, and they are the one pair here still written by hand, because the build does not carry that file for the page to measure.
+<li>They are built on the <strong>modern base map, <code>data/world.json</code>: 175 countries and 4,132 provinces</strong>, which the game ships beside the 1936 layer and which the 1936 layer regroups. <strong>Both maps are measured from the same APK when this page is published</strong>, so neither pair can drift from the build - and if the APK ever stops carrying <code>world.json</code>, the publish fails rather than falling back to a number someone remembers.
 </li>
 <li>Each province carries its country, value, capital flag, population and its neighbour list (<code>nb</code>).
 </li>
@@ -181,7 +181,7 @@ a { color: #e7d3a1; }
 </li>
 <li>Base canvas 1920x1080, stretch <code>canvas_items</code>, aspect <code>expand</code>.
 </li>
-<li>Package <code>com.instinct.ironborders</code>, versionCode 380, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
+<li>Package <code>com.instinct.ironborders</code>, versionCode 381, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
 </li>
 <li>Data files are not resources: the export needs <code>include_filter="data/*"</code> and every build should be checked with <code>unzip -l</code>.
 </li>
@@ -436,7 +436,7 @@ a { color: #e7d3a1; }
 <p><strong>His decision, 05:55: "Don't use a modern map on a ww2 campaign."</strong> So the modern political map is <strong>not acceptable</strong> for the 1936 campaign. The fix is the one below and only that one: <strong>the 4,132 provinces and their internal borders stay exactly as they are</strong> (they are real, and <code>map.bin</code> is not touched), <strong>the countries are regrouped</strong> into whoever held that ground in 1936. A separate lane is researching the country table - every modern country to its 1936 owner, plus the dozen places where a 1936 border cuts through a modern one (Alsace, the Sudetenland, eastern Poland, East Prussia, Memel, the Saar).</p>
 <p><strong>The open decision, and it is his to make: colonies.</strong> Once the colonies sit inside their metropole (British India inside Britain, French Indochina inside France), <strong>the playable country count falls from 175 to roughly 60.</strong> Whether that is what he wants - a 1936 world of about sixty playable states - or whether the colonies stand alone as their own entries, has not been answered. It changes the feel of the map more than any other single decision in this section, and nothing should be built on the grouping until it is answered.</p>
 <p><strong>The finding, counted from <code>data/world.json</code> (the base map):</strong> 175 countries, <strong>4,132 provinces, 17,908 total value</strong> — and <strong>79 of the 175 entries did not exist as sovereign states in 1936</strong>, while <strong>three of the biggest 1936 actors do not exist at all</strong>: the USSR, Czechoslovakia and Yugoslavia. The errors run both ways. This is a fact about the campaign data, not a bug in the engine.</p>
-<p><strong>In the game itself the same three numbers are 149 countries, 4,136 provinces and 17,908 total value</strong>, measured from the shipped build when this page is published - the base map's 175 and 4,132 above describe the file the 1936 layer was built from, not the thing you play.</p>
+<p><strong>In the game itself the same three numbers are 149 countries, 4,136 provinces and 17,908 total value</strong>, measured from the shipped build when this page is published - the base map's 175 and 4,132 above describe the map the 1936 layer was regrouped from, not the thing you play.</p>
 <p><strong>The rule, decided 05:40: a country is a grouping over provinces, defined by the campaign, not a fact about the map.</strong></p>
 <ul>
 <li><strong>The provinces are the units and they are correct.</strong> <code>map.bin</code> is not touched, borders are not repainted, nothing is reshaped.
@@ -597,6 +597,22 @@ a { color: #e7d3a1; }
 <li><strong>Recognised as a terrorist organisation</strong> — what early aggression earns you. It <strong>cascades</strong>: once two or three countries say it, the rest follow. <strong>A terrorist "state" can be attacked by anyone with no penalty and can join nothing.</strong>
 </li>
 </ul>
+<h3 id="s13-2a">13.2a The diplomacy screen — built</h3>
+<p><strong>Standing is the currency, and gold is how you buy it.</strong> The screen exists in the shipped build: a country search, a panel for the country you picked, and one action that matters to a founded state, <strong>GIFT</strong>. Its own line, printed by the build, is:</p>
+<blockquote>
+<p>"%d gold in hand. A gift of %d gold raises standing, and standing is what makes a country</p>
+<p>recognise you."</p>
+</blockquote>
+<ul>
+<li><strong>One gift per country per month.</strong> The button is enabled only when you can afford it and that country has not already had your gift this month; the build's own check asserts both ("the gift costs its price and buys its standing", "one gift per country per month").
+</li>
+<li><strong>What standing buys, in the build's own numbers:</strong> an alliance needs <strong>40</strong> standing, an ally answers a call at <strong>25</strong>, and a concession buys <strong>15</strong> standing once a year.
+</li>
+<li><strong>What standing feeds:</strong> recognition. <strong>Eight recognitions</strong> lifts the claims on the ground you founded on; with fewer, the clock lifts them at <strong>24 months</strong>. A founded country starts unrecognised, and an unrecognised state trades at <strong>0.6</strong>.
+</li>
+<li><strong>The one gap, stated rather than filled:</strong> the gift's price and the standing a gift buys are format slots in the shipped text, not printed numbers, so this section does not state them. They are set in the code. If they are to appear here, either the build prints them or they are recorded as design choices with his word behind them - a number in this document that nobody can check against the build is exactly the fault this file exists to avoid.
+</li>
+</ul>
 <h3 id="s13-3">13.3 The exclusive system — state-building</h3>
 <p>Six institutions, <strong>each starting at nothing</strong> - <strong>except where the origin in 13.1a says otherwise, and the one exception is Rebellion, whose Army ministry starts half built.</strong> Read 13.1a as the only thing that can change a starting institution; with no exception, all six start at nothing. Each has a cost to build and an upkeep once built. <strong>You cannot afford six early, so the first years of every campaign are choosing which three.</strong> What each one's absence costs you:</p>
 <ul>
@@ -667,6 +683,6 @@ a { color: #e7d3a1; }
 </ul>
 <p><strong>The point of the section: every one of these looked like success.</strong> A passing test, a plausible number, a log with no errors - and the game was wrong underneath it. <strong>The instrument is the first suspect, not the last.</strong> The Călărași row is the argument for building an instrument; the six above it are the argument for not trusting one blindly.</p>
 <p><strong>And the rule that came out of tonight: the number that matters gets read from the artifact at the moment it is needed, not carried in a message.</strong> The country count went wrong twice that way - one stale copy of the world file reached two lanes and a wrong count reached a third, all from the same pre-patch copy - and the fix was not a correction, it was reading the count off the shipped file instead of off the message that carried it. <strong>A count that is absent is honest; a count that is stale looks like a fact.</strong></p>
-<p class="src">Generated from this site's copy of the notes at commit <code>1752cfc</code> (markdown sha256 <code>a4d6a3008ee8</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from this site's copy of the notes at commit <code>da03c82</code> (markdown sha256 <code>1b2d75c7792f</code>&hellip;), 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
