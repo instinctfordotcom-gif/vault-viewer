@@ -1,2 +1,2 @@
-The country you pick is the country you play - its provinces, its army, its will and its neighbours, with the campaign opening on it - and the picker now walks the whole country list.
-The country you pick is the country you play
+The country card is clean: the empty portrait frame is gone, no country wears another country's flag, and the panel reads straight down.
+The country card is clean
