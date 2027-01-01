@@ -140,6 +140,16 @@ Two pressures, because they answer different failures. Both are announced before
   at a lower bar: its army at least **equal to yours**. Expanding makes enemies.
 - **Warning.** The month a neighbour first becomes able to reach you, the notice band says
   *"[Country]'s army now outweighs yours."* A pressure the player cannot see is a bug.
+
+**And the inverse, learned the hard way: a consequence that fires must be announced, and the
+announcement must survive the month it is made in.** The warning that a neighbour had become able
+to attack was being generated and then overwritten by the attack itself in the same month, because
+the notice band carries one line. **Nothing errored, nothing was missing from the log, and the
+player was never told.** So: **a country that has just become able to reach the player is announced
+this month and attacks next month** - the announcement gets its own month, not its own line. **Moving the
+attack was the fix for this case; the room to be seen is the fix for the class.** A notice that shares a
+line with the thing it warns about can still be overwritten by it, so **the announcement must have
+somewhere to be seen, not only a month in which to be made.**
 - It takes your **weakest** bordering province, and spends 2 army doing it, so one neighbour
   cannot steamroll month after month.
 - **Measured, real time, passive player, in a played run:** the warning lands on **6 May 1936**
@@ -301,18 +311,16 @@ run.** A passive player must never end in victory. Three things stop it:
   wrong, not the numbers.
 - **Test two, the active player.** An active game that takes ground must be **able** to reach
   victory, or the condition is unreachable and the game has no win.
-- **Test three, and it is the one that tests the rank rather than the other two legs.** **A
-  passive player already loses ground and will, so test one can pass on those two legs alone and
-  never exercise the rank at all - it can pass for the right answer and the wrong reason.** So:
-  **two runs with identical player behaviour, one with the world moving and one with the AI
-  frozen.** Same player, same commands, same ground; the only variable is what everyone else did.
-  **And the direction is part of the assertion, because a rank that is inverted or off by one
-  also differs and would also pass: for the same player, the frozen-world rank must be no worse
-  than the moving-world rank.** Freeze everyone else and the player cannot have slipped behind
-  them. If the rank is identical in both runs it is not reading the world; if it is worse in the
-  frozen run it has the sign wrong. Either way it must not ship. *This test needs a switch that
-  does not exist yet: an AI-off debug flag, in the same shape as the existing `--scene` and
-  `--fresh` switches.*
+- **Test three, and it replaces the rank comparison that used to be here.** **The old test said a
+  frozen-world rank must be no worse than a moving-world rank, and it cannot mean anything once
+  countries can be destroyed:** a frozen world finishes with 143 survivors and a moving one with
+  128, so the two ranks are drawn from different populations and the comparison is a living last
+  against a dead last. **The replacement is a fact rather than a comparison: a passive player must
+  be conquered by the world, and the month is the number.** **It does not matter which country does it** -
+  a conquest by a country that is itself about to die still counts, because it happened; the test is that
+  standing still is fatal, not that a particular neighbour is the killer. On the shipped rule that month is
+  **65**; with the world moving it is **42**, and it is re-measured whenever the AI changes rather
+  than assumed to hold.
 - **Test four, collapse.** **The passive regression can never produce a collapse** - the passive
   player is conquered first, at will 46, so a collapse assertion hung on that run can never fail
   and proves nothing. Collapse is tested by **a churn script**: a headless run that alternately
@@ -352,6 +360,27 @@ campaign that ends without saying why is the same as one that never ended.
 
 **Not in it:** campaigns as goals (§8), historical objectives, and any reward for winning beyond
 the result screen. Those are designed elsewhere and stay unbuilt.
+
+### 2.11 Events, and where an annexation row sits
+
+**An annex effect moves the provinces of the row's own country, so a row on the annexer runs the map
+backwards - and nothing errors.** Twenty-one of the thirty-nine annex rows in the event table sat on
+the annexer: **Germany's Anschluss would have moved German ground to Austria.** The row belongs to
+the country losing the ground, never the one gaining it.
+
+**This is a rule, not a caution: a row whose effect is annex and whose country is not the victim is a data
+error the loader rejects.** Twenty-one of thirty-nine were wrong and nothing errored, so "be careful" is
+not a protection and a rejection is. **The loader already refuses a bad id by name and row number; this
+is the same rule one level up.**
+
+**Partial annexation takes a province set.** `effect: annex` accepts an optional `effect_provinces`
+list. **The entries are province ids from the 1936 map, never names** - names are ambiguous, with two
+provinces called Călărași and two called Rezina, and a name-to-id conversion moved the wrong one twice.
+**Five historical cases cannot be expressed without it:** the Sudetenland, Memel, Northern
+Transylvania, Libya's coastal provinces, and Bessarabia with Northern Bukovina - and **Bessarabia as
+a whole-country annex erases Romania in June 1940.** Where the map's provinces straddle the
+historical line the rule is **to under-move: a country keeping ground it lost is a smaller lie than
+losing ground it kept.**
 
 ## 3. Decisions he made, in his words
 
@@ -692,6 +721,15 @@ Japanese, Greenland Danish, Puerto Rico and the Falklands British and American, 
 French, Cyprus British, Spanish Sahara Spanish, Kosovo Yugoslav. **The work is a mapping, not a
 judgement call per province.**
 
+
+**Where the map comes from, and what checks it.** **OpenHistoricalMap is the ship-from source and
+CShapes is the cross-check.** 1936: **3,960 provinces verified against CShapes**, 150 straddling a
+border, 22 with no geometry, and **3,714 of the 4,132 shipped provinces confirmed by both datasets** - so
+"verified against a boundary source" means a second dataset answered, not a person squinting at a map. 1914: 63 of 63
+on a control test where CShapes failed 6 of 50. **OHM wins because it answers in the language of the
+country as it was** - Österreich-Ungarn, Российская империя, دولتْ علیّه عثمانیّه - and **a checker
+that read "fail" until it read the script would have thrown away a perfect result.**
+
 ## 11. Routes data — researched, in `docs/ROUTES.md`, not implemented
 
 **The route content is a separate file, `docs/ROUTES.md` (239 KB), because it would make this
@@ -816,7 +854,8 @@ of that.
 - **Those countries do not declare war.** They hold a **claim**, and they treat your ground as
   their territory until they lift it.
 - A claim ends one of three ways:
-  1. **They lift it** — relations above a threshold, held over time.
+  1. **They lift it** — relations above a threshold, held over time. *First guess, not a decision:
+     **standing 25 held for twelve months, per claimant, and it resets the month it drops below.***
   2. **You buy it** — concessions that cost something permanent.
   3. **You fight them** — the claim becomes conquest, and everyone remembers you did it that
      way.
@@ -917,3 +956,44 @@ recognition first.
   owner, so a founded country needs a colour and a name that the data does not hold.
 - **How Founding interacts with the campaign and historical modes**, which start you as an
   existing country.
+### 13.7 The capital tap, and the order things are decided in
+
+**The capital tap defines the country: the province tapped plus the nine nearest by adjacency.** So
+**the first gesture decides who you are seceding from, which ten provinces you owe, and what route
+you can run** - which is why it is one gesture rather than a form. **The ladder out of the founding
+state is four rungs, and each rung is a situation, not a number.**
+
+**The claim clock is the world's patience rather than the player's** (§13.1 has the standing and the
+reset); it stops on recognition, not on losing ground. **And the flag and the name come after the claim**, because a flag with no country
+under it is decoration.
+
+## 14. What went wrong, and why it looked right
+
+**Every entry below was found by a test that could go red, or by a number that was impossible. None
+of them errored.**
+
+- **A revenger archetype issued zero orders in ten years** while its distribution test passed - the
+  test measured what it was dealt, not what it did with it.
+- **A tempo cap let the great powers take every slot** and starved a hundred countries: a global
+  budget spent by whoever is fastest is not a cap on anyone in particular.
+- **A warning was overwritten by its own attack** in the same month, because one band carries one
+  line.
+- **Twenty-one annex rows sat on the annexer**, so the effect would have moved the wrong country's
+  ground.
+- **Two provinces are called Călărași**, one Moldovan and one Romanian, and a name-to-id conversion
+  moves the wrong one of them. **This is the odd one out: the six above it are instruments that lied, and
+  this is a case with no instrument at all.**
+- **A harness's copy of the game's own rank rule disagreed with the game**, so it tested a rule the
+  game did not use.
+- **A border-index test went red on a correct index** because the test double-counted.
+
+**The point of the section: every one of these looked like success.** A passing test, a plausible
+number, a log with no errors - and the game was wrong underneath it. **The instrument is the first
+suspect, not the last.** The Călărași row is the argument for building an instrument; the six above it
+are the argument for not trusting one blindly.
+
+**And the rule that came out of tonight: the number that matters gets read from the artifact at the
+moment it is needed, not carried in a message.** The country count went wrong twice that way - one stale
+copy of the world file reached two lanes and a wrong count reached a third, all from the same pre-patch
+copy - and the fix was not a correction, it was reading the count off the shipped file instead of off the
+message that carried it. **A count that is absent is honest; a count that is stale looks like a fact.**
