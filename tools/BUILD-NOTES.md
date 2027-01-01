@@ -17,3 +17,9 @@ Things that cost a failed run once and will cost the next one too. Not page fact
   and passed on a quiet rerun with its baseline unchanged.** If these harnesses are ever run in
   parallel, that is the shape of a false red - a single failure under load is not a regression until
   it reproduces alone.
+- **Report the world file's sha in every publish, and compare it across builds rather than against a
+  remembered value.** `unzip -p wars.apk assets/data/world-1936.json | sha256sum`; the builder compares
+  the same payload against `git cat-file -p HEAD:data/world-1936.json` in the game repo. If the APK's
+  payload and the git blob differ, the shipped tree and the tested tree are two different trees, whatever
+  the page says. Measured across the night: 351-354 carried `236cf2ae`, 355 and 356 carried `c526555a`,
+  and the counts never moved (149 / 4,132 / 17,908 / 147 holding ground).
