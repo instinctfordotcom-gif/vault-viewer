@@ -111,6 +111,127 @@ if [ $? -ne 0 ]; then
 	exit 1
 fi
 
+# THE FRONT DOOR MUST SHOW FRESHNESS. A replaced asset keeps its version, so "latest 0.0.0.1" reads the same
+# whether the build is minutes or days old - the user saw exactly that and could not tell tonight's build from
+# an old one. The Wars card therefore carries the asset's own publish time (read from the release, not from this
+# machine's clock) and the same one-line change the project page carries, trimmed to fit a card.
+python3 - <<'CARD'
+import json, subprocess, sys, pathlib
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+page = pathlib.Path("index.html")
+html = page.read_text(encoding="utf-8")
+lines = [l.strip() for l in pathlib.Path("tools/wars-latest.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+if not lines:
+    sys.exit("FAIL: tools/wars-latest.txt is empty - the card cannot say what changed")
+line = lines[0]                      # the sentence the Wars page carries
+card_line = lines[1] if len(lines) > 1 else None   # optional shorter line for the front-door card
+
+def trim(text, limit=46):
+    """A card gets the first whole clause, and no more than two lines of it at phone width.
+
+    At 360px a card is 316 wide, so anything past about 46 characters clamps mid-phrase - which reads
+    as a broken sentence rather than a short one. Prefer the first clause, then a word boundary.
+    """
+    if len(text) <= limit:
+        return text
+    first = text.split(",")[0].strip()
+    if len(first) <= limit:
+        return first
+    cut = text[:limit]
+    cut = cut[:cut.rfind(" ")] if " " in cut else cut
+    return cut.rstrip(" ,.;:-")
+
+stamp = ""
+try:
+    raw = subprocess.run(["curl", "-s", "https://api.github.com/repos/instinctfordotcom-gif/vault-viewer/releases?per_page=100"],
+                         capture_output=True, text=True, timeout=30).stdout
+    rel = json.loads(raw)
+    asset = next(a for r in rel for a in r.get("assets", []) if a["name"] == "wars-0.0.0.1.apk")
+    created = asset["created_at"]
+    # THE ICON IS TIED TO THE APK IT CAME FROM. If the served asset is not the one the icon was extracted
+    # from, the page is showing a picture of a build that no longer exists - which is exactly how the old
+    # shield icon survived a rebuild. Refuse instead.
+    # VERSIONS ARE READ, NOT TYPED. A "latest 0.1.45" that a person has to remember to change is the same
+    # fault as the icon was: it looks right until it is a build behind. Both chips come from the release tags.
+    tags = {r["tag_name"]: r["tag_name"].split("-", 1)[1] for r in rel}
+    for name, prefix in (("kin-0.1.45", "kin"), ("wars-0.0.0.1", "wars")):
+        version = tags.get(name)
+        if not version:
+            sys.exit("FAIL: the %s release is missing from the API - the card's version chip cannot be read" % name)
+        marker = {"kin": "--ac:#f2b45a", "wars": "--ac:#c8503f"}[prefix]
+        start = html.index(marker)
+        end = html.index("</a>", start)
+        seg = html[start:end]
+        # The guard is that the chip EXISTS, not that its text changed: when the derived version equals the
+        # one already on the page nothing changes, and the first version of this check refused that.
+        if '<span class="chip">latest ' not in seg:
+            sys.exit("FAIL: the %s card has no version chip to fill - refusing to publish a version a person has to keep in step" % prefix)
+        import re as _re2
+        seg2 = _re2.sub(r'(<span class="chip">latest )([^<]*)(</span>)', r'\g<1>%s\g<3>' % version, seg, 1)
+        html = html[:start] + seg2 + html[end:]
+
+    # Sleeve has no release to read a tag from, so its chip comes from its own page - the page the version
+    # is published on. Themes keeps a phase chip that no build feeds; that one is still typed, and it is the
+    # only version on the front door a person has to keep in step.
+    sleeve_page = pathlib.Path("sleeve/index.html").read_text(encoding="utf-8")
+    sleeve_ver = _re2.search(r'latest[^0-9]{0,80}([0-9]+\.[0-9]+\.[0-9]+)', sleeve_page)
+    if not sleeve_ver:
+        sys.exit("FAIL: sleeve/index.html states no latest version - the Sleeve chip cannot be read")
+    start = html.index("--ac:#8f7dff"); end = html.index("</a>", start)
+    seg = html[start:end]
+    if '<span class="chip">latest ' not in seg:
+        sys.exit("FAIL: the Sleeve card has no version chip to fill")
+    html = html[:start] + _re2.sub(r'(<span class="chip">latest )([^<]*)(</span>)', r'\g<1>%s\g<3>' % sleeve_ver.group(1), seg, 1) + html[end:]
+
+    fromfile = pathlib.Path("assets/icons/wars.from")
+    if not fromfile.exists():
+        sys.exit("FAIL: assets/icons/wars.from is missing - run tools/extract_icons.sh <apk> wars so the icon comes from the build")
+    recorded = fromfile.read_text(encoding="utf-8").split()
+    # Compare against the size the PAGE claims, not the release API: the API lags a fresh upload by
+    # minutes and refused a good publish because of it.
+    import re as _re
+    claimed = _re.search(r"([0-9][0-9,]{5,}) bytes", pathlib.Path("wars/index.html").read_text(encoding="utf-8"))
+    if not claimed:
+        sys.exit("FAIL: wars/index.html states no byte size - the icon check cannot tell which build the page is claiming")
+    page_size = int(claimed.group(1).replace(",", ""))
+    if int(recorded[1]) != page_size:
+        sys.exit("FAIL: the page icon was extracted from a %s-byte APK but the page claims %d bytes - "
+                 "re-run tools/extract_icons.sh on the current APK before publishing" % (recorded[1], page_size))
+    if int(asset["size"]) != page_size:
+        sys.exit("FAIL: the release API still reports a %d-byte asset while the page claims %d - the upload has not "
+                 "settled; re-run the publish in a minute so the card's date is the build the page shows" % (asset["size"], page_size))
+    dt = datetime.strptime(created, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ZoneInfo("Africa/Cairo"))
+    stamp = "Updated %d %s %d, %02d:%02d" % (dt.day, dt.strftime("%b"), dt.year, dt.hour, dt.minute)
+except Exception as exc:
+    print("bible: WARNING could not read the asset publish time (%s) - the Wars card keeps its old date" % exc, file=sys.stderr)
+
+wars = html.index("--ac:#c8503f")
+end = html.index("</a>", wars)
+card = html[wars:end]
+new_card = card
+if '<p class="change">' not in card:
+    sys.exit("FAIL: the Wars card has no change line to fill - refusing to publish a card that cannot show what changed")
+if stamp and '<div class="when">' not in card:
+    sys.exit("FAIL: the Wars card has no date line to fill - refusing to publish a card that cannot show freshness")
+if stamp:
+    new_card = new_card.replace(new_card[new_card.index('<div class="when">'):new_card.index("</div>", new_card.index('<div class="when">')) + 6],
+                                '<div class="when">%s</div>' % stamp)
+new_card = new_card.replace(new_card[new_card.index('<p class="change">'):new_card.index("</p>", new_card.index('<p class="change">')) + 4],
+                            '<p class="change">%s</p>' % (card_line or trim(line)))
+# The check is that the card CARRIES both lines, not that the text changed: republishing the same build
+# with the same change line is legitimate, and the first version of this guard refused it.
+if '<p class="change">' not in new_card or '<div class="when">' not in new_card:
+    sys.exit("FAIL: the Wars card has no change line or no date line - refusing to publish a card that cannot show freshness")
+page.write_text(html[:wars] + new_card + html[end:], encoding="utf-8")
+print("front door: Wars card -> %s | %s" % (stamp or "(date unchanged)", card_line or trim(line)))
+CARD
+if [ $? -ne 0 ]; then
+	echo "FAIL: could not refresh the front-door card" >&2
+	exit 1
+fi
+
 # SECTION ORDER: numbered headings must ascend within their level. 2.10 landed between 2.8 and 2.9 in
 # cd0ec88 - it rendered perfectly and read wrong, and only a person noticed. A capstone section filed
 # among the systems is a reading fault, so this refuses rather than warns.
@@ -214,7 +335,7 @@ fi
 if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # wars/index.html is staged too: the bible is linked from the Wars page, and the two are published
 # by this one run so the link and the page it points at can never be out of step.
-git add -A tools/bible "$OUT" wars/index.html index.html "$LATEST_FILE"
+git add -A tools/bible "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
