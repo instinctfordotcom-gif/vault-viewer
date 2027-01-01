@@ -1,3 +1,3 @@
-Found a communist state, a fascist one, a liberal one or a monarchy, and the 1936 organisations judge the state you are founding rather than the countries you took the ground from.
-Found a communist, fascist or liberal state
+The four party and origin choices on the picker now look like choices, and a founded country starts unrecognised - the world's recognition is tracked from the founding, and today the clock is the only path that moves it.
+Recognition is tracked; the clock moves it
 countries=149 provinces=4135 value=17908 verified=3964 both=3714
