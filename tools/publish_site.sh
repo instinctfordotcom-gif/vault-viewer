@@ -494,10 +494,22 @@ if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # by this one run so the link and the page it points at can never be out of step.
 # The pipeline versions itself: a gate that only exists in one working copy is a gate the next
 # clone does not have.
-git add -A tools/bible tools/publish_site.sh tools/extract_icons.sh tools/BUILD-NOTES.md "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
+git add -A tools/bible tools/publish_site.sh tools/check_download_links.py tools/extract_icons.sh tools/BUILD-NOTES.md "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
+# EVERY DOWNLOAD LINK ON A SERVED PAGE MUST ACTUALLY DOWNLOAD. The Kin page carried two "Older builds"
+# buttons whose releases had been deleted: readable, and dead to tap, and nothing looked. So after the push this
+# fetches the pages people are actually served, pulls every download link out of them, and refuses unless each
+# one resolves and - for a GitHub release link - names an asset the release still holds. It runs against the
+# SERVED page, not the copy in the repo, and it waits for the served copy to match what was just pushed rather
+# than checking the previous version. A page with no download link is reported as nothing checked, never green.
+if ! python3 tools/check_download_links.py --await wars/index.html=wars/index.html \
+	--page wars/index.html --page kin.html --page sleeve/index.html --page index.html
+then
+	echo "FAIL: the publish is NOT finished - a served page carries a download link that does not download." >&2
+	exit 1
+fi
 # THE PAGE'S CLAIM AND THE RELEASE'S CONTENTS ARE COMPARED AT THE END, NOT ONLY AT THE START. On 1 January an
 # upload died mid-POST after the old asset had been deleted: for two minutes the button 404'd while the page still
 # described the previous build, and nothing in this script was running to say so. So the last thing a publish does
