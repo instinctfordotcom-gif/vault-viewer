@@ -139,7 +139,7 @@ def main():
         v = vals[key]
         return "{:,}".format(v) if isinstance(v, int) and key != "versionCode" else str(v)
 
-    out = re.sub(r"\{\{([a-zA-Z_]+)\}\}", sub, out)
+    out = re.sub(r"\{\{([a-zA-Z0-9_]+)\}\}", sub, out)
     if "{{" in out:
         raise SystemExit("FAIL: a token survived substitution - the bible would show it to a reader")
     if not seen:
