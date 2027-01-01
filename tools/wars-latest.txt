@@ -1,3 +1,3 @@
-Colonies and subjects wear their master's colour now instead of their own, pay tribute every month, and are dragged into their master's wars - and a master can call a subject to arms while it is at war.
-Subjects wear their master's colour now
+Three map modes now - economy, manpower and connections - and each one is a lens, so switching changes nothing about the game. Manpower is produced every month from the provinces instead of being spent once.
+Three map modes, and manpower is produced
 countries=149 provinces=4136 value=17908 verified=3964 both=3714
