@@ -13,3 +13,7 @@ Things that cost a failed run once and will cost the next one too. Not page fact
   compiled into `.godot/imported/`. The count of flags in a build is the count of those `.import`
   entries: 174 on the 08:10 build (173 country codes plus one atlas). The mapping from country to
   flag lives in code, so how many *countries* draw one is not readable from the artifact.
+- **The harness set has one known flake: `diplo_check` failed once under six parallel Godot instances
+  and passed on a quiet rerun with its baseline unchanged.** If these harnesses are ever run in
+  parallel, that is the shape of a false red - a single failure under load is not a regression until
+  it reproduces alone.

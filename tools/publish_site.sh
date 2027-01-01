@@ -444,7 +444,7 @@ if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # by this one run so the link and the page it points at can never be out of step.
 # The pipeline versions itself: a gate that only exists in one working copy is a gate the next
 # clone does not have.
-git add -A tools/bible tools/publish_site.sh tools/extract_icons.sh "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
+git add -A tools/bible tools/publish_site.sh tools/extract_icons.sh tools/BUILD-NOTES.md "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
