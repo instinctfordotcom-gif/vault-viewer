@@ -1,3 +1,3 @@
-The country picker is the map now - tap a country to select it, tap again to start, drag and pinch to move - the era is chosen on that same screen, leader portraits show on the country card, and a 2016 campaign opens on 1 January 2016 with its own map, countries and leaders.
-The picker is the map now
+The map has a new look - navy sea, saturated country fills, no relief - with country borders drawn about four and a half times heavier than the province seams so a country reads as a country; Egypt is a client of Britain in 1936 with its own king and army.
+A new map look, and Egypt as a client
 countries=149 provinces=4136 value=17908 verified=3964 both=3714
