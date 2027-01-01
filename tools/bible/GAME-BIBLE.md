@@ -5,7 +5,7 @@ The single source of truth for what this game is, what it does, and why.
 **Read this before changing anything. Update it in the same commit as the change. If a change
 contradicts an entry here, stop and bring it to Eyad rather than quietly overriding it.**
 
-Last updated: 1 January 2027, build `0.0.0.1` (versionCode 349, package `com.instinct.ironborders`).
+Last updated: 1 January 2027, build `0.0.0.1` (versionCode {{versionCode}}, package `com.instinct.ironborders`).
 
 ---
 
@@ -29,8 +29,15 @@ ITS JUST BAD."*
 ## 2. Systems
 
 ### 2.1 The map
-- 4,132 provinces across 175 countries, from `data/world.json`. Each province carries its
-  country, value, capital flag, population and its neighbour list (`nb`).
+- **The game you play is {{countries}} countries and {{provinces}} provinces** as they stood on
+  1 January 1936, with **{{value}} total value**. Those three numbers are measured from the shipped
+  build's own `world-1936.json` when this page is published, so they cannot disagree with the game.
+- They are built on the **modern base map, `data/world.json`: 175 countries and 4,132 provinces**,
+  which is the map the 1936 layer regroups. **The game does not ship that file** - it ships the 1936
+  regrouping of it. So 175 and 4,132 are the base map's numbers and not the game's, and they are the
+  one pair here still written by hand, because the build does not carry that file for the page to
+  measure.
+- Each province carries its country, value, capital flag, population and its neighbour list (`nb`).
 - The province art is baked into `data/map.bin` (20.7 MB) and `data/ids.png`: the province a
   touch lands on is read from the id texture, not from geometry, which is why hit-testing is
   exact at any zoom.
@@ -214,7 +221,7 @@ pedal. The crow on the menu. Volume for music and crow in Options, in 10% steps,
 - Landscape, sensor (`display/window/handheld/orientation=4`; **1 is PORTRAIT in Godot 4**).
 - Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.
 - Base canvas 1920x1080, stretch `canvas_items`, aspect `expand`.
-- Package `com.instinct.ironborders`, versionCode 349, arm64 release, signed with the keystore
+- Package `com.instinct.ironborders`, versionCode {{versionCode}}, arm64 release, signed with the keystore
   that is **not in this repo** and must be backed up outside the sandbox.
 - Data files are not resources: the export needs `include_filter="data/*"` and every build
   should be checked with `unzip -l`.
@@ -263,7 +270,7 @@ ending. Three ways to lose, and only the first exists today:
 
   **Collapse is a churn condition, and the arithmetic is the reason it has to be.** At 2 will per
   province lost, a country needs **50 provinces lost** to collapse on losses alone. The map
-  averages about 24 provinces per state (4,132 across 175), and Egypt has 27: **ground down
+  averages about {{per_state}} provinces per state ({{provinces}} across {{countries}}), and Egypt has 27: **ground down
   passively it reaches conquest at will 46 and never collapses at all.** So collapse is not the
   rout, it is the **long war**: will falls 2 per province lost and rises 1 per province taken, so
   a player who trades ground evenly is **1 will down per cycle** - lose two, take one back, net
@@ -683,10 +690,14 @@ playable states - or whether the colonies stand alone as their own entries, has 
 It changes the feel of the map more than any other single decision in this section, and nothing
 should be built on the grouping until it is answered.
 
-**The finding, counted from `data/world.json`:** 175 countries, **4,132 provinces, 17,908 total
-value** — and **79 of the 175 entries did not exist as sovereign states in 1936**, while **three
+**The finding, counted from `data/world.json` (the base map):** 175 countries, **4,132 provinces,
+17,908 total value** — and **79 of the 175 entries did not exist as sovereign states in 1936**, while **three
 of the biggest 1936 actors do not exist at all**: the USSR, Czechoslovakia and Yugoslavia. The
 errors run both ways. This is a fact about the campaign data, not a bug in the engine.
+
+**In the game itself the same three numbers are {{countries}} countries, {{provinces}} provinces and
+{{value}} total value**, measured from the shipped build when this page is published - the base map's
+175 and 4,132 above describe the file the 1936 layer was built from, not the thing you play.
 
 **The rule, decided 05:40: a country is a grouping over provinces, defined by the campaign, not
 a fact about the map.**
@@ -733,8 +744,8 @@ judgement call per province.**
 
 
 **Where the map comes from, and what checks it.** **OpenHistoricalMap is the ship-from source and
-CShapes is the cross-check.** 1936: **3,960 provinces verified against CShapes**, 150 straddling a
-border, 22 with no geometry, and **3,714 of the 4,132 shipped provinces confirmed by both datasets** - so
+CShapes is the cross-check.** 1936: **{{verified}} provinces verified**, {{straddles}} straddling a
+border, {{no_geometry}} with no geometry, and **{{both}} of the {{provinces}} shipped provinces confirmed by both datasets** - so
 "verified against a boundary source" means a second dataset answered, not a person squinting at a map. 1914: 63 of 63
 on a control test where CShapes failed 6 of 50. **OHM wins because it answers in the language of the
 country as it was** - Österreich-Ungarn, Российская империя, دولتْ علیّه عثمانیّه - and **a checker

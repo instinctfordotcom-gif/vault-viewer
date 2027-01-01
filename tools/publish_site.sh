@@ -74,9 +74,17 @@ else
 	echo "stamp: $STAMP - not a commit in this repo (the Wars repo owns the markdown); not checked here"
 fi
 
-TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
+TMP="$(mktemp)"; DERIVED="$(mktemp)"; trap 'rm -f "$TMP" "$DERIVED"' EXIT
+# THE BIBLE'S NUMBERS ARE MEASURED, NOT TYPED. On 1 January the bible said 175 countries, 4,132 provinces
+# and versionCode 349 while the page shipped 149, 4,136 and 380 - three wrong numbers in the document that
+# is meant to be the truth about the game. tools/bible/derive.py fills every token from the APK being
+# published; a token it cannot fill, or a token left unfilled, stops the publish instead of reaching a reader.
+if ! python3 tools/bible/derive.py "$BIBLE_MD" "${WARS_APK:-/tmp/wars.apk}" > "$DERIVED"; then
+	echo "FAIL: the bible's measured numbers could not be filled from the APK - refusing to publish" >&2
+	exit 1
+fi
 # The generator takes the source and the output path as arguments and writes the file itself.
-if ! python3 "$BIBLE_GEN" "$BIBLE_MD" "$TMP"; then
+if ! python3 "$BIBLE_GEN" "$DERIVED" "$TMP"; then
 	echo "FAIL: the bible generator exited non-zero - refusing to publish" >&2
 	exit 1
 fi
