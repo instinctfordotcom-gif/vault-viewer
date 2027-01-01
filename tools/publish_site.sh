@@ -11,8 +11,9 @@
 #
 # DESCRIPTIVE COPY DOES NOT CARRY A COUNT. Only a measurement does, and a measurement names what it
 # measured and when. A count in prose goes stale the moment the data changes and reads as a fact about
-# the game - "175 countries" was true of the world file and false of the 1936 game. The facts line is
-# the exception because it is measured at publish: bytes and hash of the file actually served.
+# the game - "175 countries" was true of the world file and false of the 1936 game. Two things are the
+# exception, both measured at publish: the facts line (bytes and hash of the file actually served) and
+# the map count (read out of the world file inside the APK being published, and dropped if it cannot be).
 #
 # A FAILED RENDER IS A FAILED PUBLISH. A bible that quietly stops updating is worse than one that
 # is visibly broken, because the only reason to trust it is that it is always current.
@@ -34,6 +35,42 @@ MIN_BYTES="${MIN_BYTES:-2000}"
 	echo "      The Wars repo owns it; nothing is published from this repo without it." >&2; exit 1; }
 [ -s "$BIBLE_GEN" ] || { echo "FAIL: no bible generator at $BIBLE_GEN" >&2
 	echo "      Nothing is published from this repo without it." >&2; exit 1; }
+
+# --- the stamp must name a commit whose copy of the markdown is THIS file ---------------------
+# The page's provenance line is the only thing that lets a reader see the copy lagging, and it is
+# worth nothing if it names a commit that holds different text. 08dc5fc sat there through eight
+# sections of edits tonight. So: if the stamped commit is in this repo, its copy of the markdown
+# must be byte-identical to the file being rendered. Commit the markdown first, stamp that commit.
+SRC_FILE="$(dirname "$BIBLE_MD")/SOURCE.txt"
+[ -s "$SRC_FILE" ] || { echo "FAIL: no $SRC_FILE - the page cannot say which commit it is from" >&2; exit 1; }
+STAMP="$(head -1 "$SRC_FILE" | tr -d '[:space:]')"
+[ -n "$STAMP" ] || { echo "FAIL: $SRC_FILE is empty - the page cannot say which commit it is from" >&2; exit 1; }
+# THE TEXT ITSELF IS PINNED. A commit sha in a repo this one cannot read proves nothing about which
+# text was rendered, so the stamp also carries the markdown's own sha256 and it has to match.
+WANT_SHA="$(sed -n 's/^sha256=//p' "$SRC_FILE" | tr -d '[:space:]')"
+MD_SHA="$(sha256sum "$BIBLE_MD" | cut -c1-12)"
+if [ -n "$WANT_SHA" ] && [ "$WANT_SHA" != "$MD_SHA" ]; then
+	echo "FAIL: $SRC_FILE pins markdown sha256 $WANT_SHA but $BIBLE_MD is $MD_SHA - the stamp describes" >&2
+	echo "      different text from the file being rendered. Update the sha line after committing." >&2
+	exit 1
+fi
+OWNER="$(sed -n 's/^repo=//p' "$SRC_FILE" | tr -d '[:space:]')"
+if [ "$OWNER" = "site" ]; then
+	git cat-file -e "${STAMP}^{commit}" 2>/dev/null || {
+		echo "FAIL: $SRC_FILE says this site owns the copy, but $STAMP is not a commit here - stamp the" >&2
+		echo "      site commit that carries $BIBLE_MD." >&2; exit 1; }
+fi
+if git cat-file -e "${STAMP}^{commit}" 2>/dev/null; then
+	if git show "$STAMP:$BIBLE_MD" 2>/dev/null | cmp -s - "$BIBLE_MD"; then
+		echo "stamp: $STAMP - that commit's copy of $BIBLE_MD is byte-identical to this one"
+	else
+		echo "FAIL: the page would be stamped $STAMP, but that commit's $BIBLE_MD is not the file being" >&2
+		echo "      rendered. Commit the markdown, stamp that commit in $SRC_FILE, then publish." >&2
+		exit 1
+	fi
+else
+	echo "stamp: $STAMP - not a commit in this repo (the Wars repo owns the markdown); not checked here"
+fi
 
 TMP="$(mktemp)"; trap 'rm -f "$TMP"' EXIT
 # The generator takes the source and the output path as arguments and writes the file itself.
@@ -332,10 +369,80 @@ then
 	exit 1
 fi
 
+# --- the map counts, measured from the shipped APK ----------------------------------------
+# A count in prose is a remembered number and it goes stale: "175 countries" was true of one world
+# file and false of the 1936 game, and 148 was true of a pre-patch copy that reached three lanes.
+# So the counts are read out of the world file INSIDE the APK being published, at publish time, and
+# written to line 3 of the latest-change file so the number has exactly one home. If the APK cannot
+# be read the page states no count at all - a count that is absent is honest, and a count that is
+# stale looks like a fact.
+WARS_APK="${WARS_APK:-/tmp/wars.apk}"
+if python3 - wars/index.html "$LATEST_FILE" "$WARS_APK" <<'MAPCOUNT'
+import hashlib, json, pathlib, re, sys, zipfile
+page, latest_file, apk = sys.argv[1], sys.argv[2], sys.argv[3]
+
+def write_page(text):
+    src = pathlib.Path(page).read_text(encoding="utf-8")
+    new, n = re.subn(r'(<span id="map-count">).*?(</span>)',
+                     lambda m: m.group(1) + text + m.group(2), src, count=1, flags=re.S)
+    if n != 1:
+        sys.exit('FAIL: wars/index.html has no <span id="map-count"> to fill')
+    pathlib.Path(page).write_text(new, encoding="utf-8")
+
+def drop_line3():
+    p = pathlib.Path(latest_file)
+    lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    p.write_text("\n".join(lines[:2]) + "\n", encoding="utf-8")
+
+# THREE DIFFERENT SITUATIONS, and they must not collapse into one:
+#   no APK on disk        -> nothing to measure, the page states no count, loud in the log
+#   the wrong APK         -> refuse: the counts would describe a different build
+#   the shipped APK        -> measure, and a missing world file inside it is a defect, not a shrug
+if not pathlib.Path(apk).exists():
+    drop_line3()
+    write_page("")
+    print("map count: NOT MEASURED (%s is not on disk) - the page states no count" % apk)
+    sys.exit(0)
+
+src = pathlib.Path(page).read_text(encoding="utf-8")
+m = re.search(r"sha256 <b>([0-9a-f]{8})&hellip;([0-9a-f]{8})</b>", src)
+if not m:
+    sys.exit("FAIL: the page carries no full-enough sha256 to check the APK against")
+digest = hashlib.sha256(pathlib.Path(apk).read_bytes()).hexdigest()
+if (digest[:8], digest[-8:]) != (m.group(1), m.group(2)):
+    sys.exit("FAIL: %s is %s..%s but the page serves %s..%s - download the build the page points at"
+             % (apk, digest[:8], digest[-8:], m.group(1), m.group(2)))
+
+try:
+    raw = zipfile.ZipFile(apk).read("assets/data/world-1936.json")
+except Exception as exc:
+    sys.exit("FAIL: the shipped APK carries no assets/data/world-1936.json (%s) - the count cannot be "
+             "measured and must not be guessed" % exc)
+
+w = json.loads(raw)
+countries, provinces = len(w["countries"]), len(w["provinces"])
+value = sum(p.get("value", 0) or 0 for p in w["provinces"])
+conf = w.get("confidence") or {}
+if conf.get("provinces") and conf["provinces"] != provinces:
+    sys.exit("FAIL: the world file's own confidence block says %d provinces but it holds %d"
+             % (conf["provinces"], provinces))
+line3 = "countries=%d provinces=%d value=%d verified=%d both=%d" % (
+    countries, provinces, value, conf.get("verified", 0), conf.get("both_sources_agree", 0))
+p = pathlib.Path(latest_file)
+lines = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()][:2]
+p.write_text("\n".join(lines + [line3]) + "\n", encoding="utf-8")
+write_page(" %d countries and %s provinces as they stood on 1 January 1936."
+           % (countries, format(provinces, ",")))
+print("map count: " + line3 + " (measured from assets/data/world-1936.json inside the shipped APK)")
+MAPCOUNT
+then :; else echo "FAIL: the map count could not be settled - refusing to publish" >&2; exit 1; fi
+
 if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # wars/index.html is staged too: the bible is linked from the Wars page, and the two are published
 # by this one run so the link and the page it points at can never be out of step.
-git add -A tools/bible "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons
+# The pipeline versions itself: a gate that only exists in one working copy is a gate the next
+# clone does not have.
+git add -A tools/bible tools/publish_site.sh tools/extract_icons.sh "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
