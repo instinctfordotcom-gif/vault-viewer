@@ -1,2 +1,2 @@
-A campaign now ends: defeat when the last province goes, otherwise victory or survival by growth rank at 1946 - and a campaign saved paused comes back paused.
-A campaign now ends - by rank at 1946
+Neighbours now remember: one that lost ground to you comes back sooner, and one that watches you take three provinces arms twice as fast - and Options has an ICON row.
+Neighbours remember - and an icon row in Options
