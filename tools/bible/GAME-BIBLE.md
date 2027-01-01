@@ -32,11 +32,11 @@ ITS JUST BAD."*
 - **The game you play is {{countries}} countries and {{provinces}} provinces** as they stood on
   1 January 1936, with **{{value}} total value**. Those three numbers are measured from the shipped
   build's own `world-1936.json` when this page is published, so they cannot disagree with the game.
-- They are built on the **modern base map, `data/world.json`: 175 countries and 4,132 provinces**,
-  which is the map the 1936 layer regroups. **The game does not ship that file** - it ships the 1936
-  regrouping of it. So 175 and 4,132 are the base map's numbers and not the game's, and they are the
-  one pair here still written by hand, because the build does not carry that file for the page to
-  measure.
+- They are built on the **modern base map, `data/world.json`: {{base_countries}} countries and
+  {{base_provinces}} provinces**, which the game ships beside the 1936 layer and which the 1936 layer
+  regroups. **Both maps are measured from the same APK when this page is published**, so neither pair
+  can drift from the build - and if the APK ever stops carrying `world.json`, the publish fails rather
+  than falling back to a number someone remembers.
 - Each province carries its country, value, capital flag, population and its neighbour list (`nb`).
 - The province art is baked into `data/map.bin` (20.7 MB) and `data/ids.png`: the province a
   touch lands on is read from the id texture, not from geometry, which is why hit-testing is
@@ -697,7 +697,8 @@ errors run both ways. This is a fact about the campaign data, not a bug in the e
 
 **In the game itself the same three numbers are {{countries}} countries, {{provinces}} provinces and
 {{value}} total value**, measured from the shipped build when this page is published - the base map's
-175 and 4,132 above describe the file the 1936 layer was built from, not the thing you play.
+{{base_countries}} and {{base_provinces}} above describe the map the 1936 layer was regrouped from, not
+the thing you play.
 
 **The rule, decided 05:40: a country is a grouping over provinces, defined by the campaign, not
 a fact about the map.**
@@ -926,6 +927,28 @@ Three states, and you start in the worst.
 - **Recognised as a terrorist organisation** — what early aggression earns you. It **cascades**:
   once two or three countries say it, the rest follow. **A terrorist "state" can be attacked by
   anyone with no penalty and can join nothing.**
+
+### 13.2a The diplomacy screen — built
+**Standing is the currency, and gold is how you buy it.** The screen exists in the shipped build:
+a country search, a panel for the country you picked, and one action that matters to a founded
+state, **GIFT**. Its own line, printed by the build, is:
+
+> "%d gold in hand. A gift of %d gold raises standing, and standing is what makes a country
+> recognise you."
+
+- **One gift per country per month.** The button is enabled only when you can afford it and that
+  country has not already had your gift this month; the build's own check asserts both ("the gift
+  costs its price and buys its standing", "one gift per country per month").
+- **What standing buys, in the build's own numbers:** an alliance needs **40** standing, an ally
+  answers a call at **25**, and a concession buys **15** standing once a year.
+- **What standing feeds:** recognition. **Eight recognitions** lifts the claims on the ground you
+  founded on; with fewer, the clock lifts them at **24 months**. A founded country starts
+  unrecognised, and an unrecognised state trades at **0.6**.
+- **The one gap, stated rather than filled:** the gift's price and the standing a gift buys are
+  format slots in the shipped text, not printed numbers, so this section does not state them. They
+  are set in the code. If they are to appear here, either the build prints them or they are recorded
+  as design choices with his word behind them - a number in this document that nobody can check
+  against the build is exactly the fault this file exists to avoid.
 
 ### 13.3 The exclusive system — state-building
 Six institutions, **each starting at nothing** - **except where the origin in 13.1a says

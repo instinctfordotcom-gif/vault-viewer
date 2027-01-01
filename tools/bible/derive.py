@@ -19,7 +19,7 @@ import sys
 import zipfile
 
 TOKENS = ("countries", "provinces", "value", "verified", "both", "straddles", "no_geometry",
-          "per_state", "versionCode", "versionName")
+          "per_state", "base_countries", "base_provinces", "versionCode", "versionName")
 
 
 def axml_versions(apk):
@@ -78,7 +78,17 @@ def axml_versions(apk):
 
 
 def measurements(apk):
-    world = json.loads(zipfile.ZipFile(apk).read("assets/data/world-1936.json"))
+    zf = zipfile.ZipFile(apk)
+    # THE BASE MAP IS IN THE ARTEFACT. On 1 January this page claimed data/world.json was not shipped, so its
+    # numbers had to be typed; they were in the APK the whole time, at assets/data/world.json. Both maps are
+    # measured here, and a missing file is reported as missing - "the build does not carry it" and "this script
+    # could not read it" are different sentences and only one of them can be true.
+    try:
+        base = json.loads(zf.read("assets/data/world.json"))
+    except KeyError:
+        raise SystemExit("FAIL: the APK carries no assets/data/world.json - the base map's counts cannot be "
+                         "measured, and the bible must not claim they were")
+    world = json.loads(zf.read("assets/data/world-1936.json"))
     conf = world.get("confidence") or {}
     countries = len(world["countries"])
     provinces = len(world["provinces"])
@@ -95,6 +105,8 @@ def measurements(apk):
         "straddles": conf.get("straddles", 0),
         "no_geometry": conf.get("no_geometry", 0),
         "per_state": round(provinces / countries) if countries else 0,
+        "base_countries": len(base["countries"]),
+        "base_provinces": len(base["provinces"]),
         "versionCode": code,
         "versionName": name if isinstance(name, str) else "",
     }
