@@ -200,6 +200,17 @@ Menu theme: a quiet melody passed between instruments, cello and French horn, wi
 pedal. The crow on the menu. Volume for music and crow in Options, in 10% steps, saved to
 `user://wars.cfg [audio]` and applied through the `Music` autoload.
 
+### 2.9 Platform
+- Landscape, sensor (`display/window/handheld/orientation=4`; **1 is PORTRAIT in Godot 4**).
+- Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.
+- Base canvas 1920x1080, stretch `canvas_items`, aspect `expand`.
+- Package `com.instinct.ironborders`, versionCode 349, arm64 release, signed with the keystore
+  that is **not in this repo** and must be backed up outside the sandbox.
+- Data files are not resources: the export needs `include_filter="data/*"` and every build
+  should be checked with `unzip -l`.
+
+---
+
 ### 2.10 How a campaign ends — **designed, not built, awaiting his word**
 
 **The game has no result.** It runs until the player stops, so nothing is at stake except the
@@ -220,7 +231,7 @@ campaign began:**
 - **Time** is the third, and it is the end date, not a score.
 
 **And the result is a rank, not a threshold: where you finished among every state on the map by
-growth in value.** A threshold can be reached by accident - take one province in the first month,
+growth in value.** *First guess, not a decision: **the top ten places are a victory.*** A threshold can be reached by accident - take one province in the first month,
 sit still for nine years, and "ahead of your start" is true. A rank cannot: it compares you to
 what everyone else did with the same years. **That is also the answer to the passive-player
 question in 2.10.4.**
@@ -236,11 +247,13 @@ ending. Three ways to lose, and only the first exists today:
 - **Collapse** - will reaches zero and stays there. Will starts at 100, falls 2 for every
   province lost and rises 1 for every province taken, so **it is the one number that records how
   much of the country's consent the war has spent.** At zero the government has lost the country
-  and the campaign ends without the last province being taken. *Open: whether zero for a month is
-  enough, or it must be held.*
+  and the campaign ends without the last province being taken. *Open, first guess, not a
+  decision: **will at zero for six consecutive months** - a month is 60 seconds of game time, so
+  that is six minutes at 1x.*
 - **Capitulation** - the capital is lost and value stays below a share of the starting value for
   a sustained period. This is the "losing but not yet dead" state made real: the war is lost while
-  provinces remain. *Open: the share and the period.*
+  provinces remain. *Open, first guess, not a decision: **the capital lost and value below half
+  the starting value for twelve consecutive months.***
 
 **A rump is not an ending by itself, and the loop already says why:** every province lost costs
 will and nothing restores it except taking ground. A country reduced to five provinces is a
@@ -269,10 +282,22 @@ run.** A passive player must never end in victory. Three things stop it:
 - **And the result is a rank, not a threshold**, so even a small early gain that is then defended
   for nine years does not read as a victory if everyone else grew more.
 
-**The acceptance test, in the same form as every other one in this file:** run the passive
-regression to the end date and the result must be **defeat or survival, never victory**; run an
-active game that takes ground and it must be **possible** to reach victory. If a passive run can
-end in victory, the condition is wrong, not the numbers.
+**The acceptance tests, in the same form as every other one in this file:**
+- **Test one, the passive player.** Run the passive regression to the end date: the result must be
+  **defeat or survival, never victory**. If a passive run can end in victory, the condition is
+  wrong, not the numbers.
+- **Test two, the active player.** An active game that takes ground must be **able** to reach
+  victory, or the condition is unreachable and the game has no win.
+- **Test three, and it is the one that tests the rank rather than the other two legs.** **A
+  passive player already loses ground and will, so test one can pass on those two legs alone and
+  never exercise the rank at all - it can pass for the right answer and the wrong reason.** So:
+  **two runs with identical player behaviour, one with the world moving and one with the AI
+  frozen, and the rank must differ.** Same player, same commands, same ground; the only variable
+  is what everyone else did. **If the rank comes out the same, the rank is not reading the
+  world and must not ship.** *This test needs a switch that does not exist yet: an AI-off debug
+  flag, in the same shape as the existing `--scene` and `--fresh` switches.*
+- **The end date is a parameter, not a constant.** *First guess, not a decision: **1 January
+  1946**, ten years from the 1936 start.*
 
 #### 2.10.5 The result screen
 **One sentence naming which result happened and the date, with the numbers behind it** - value
@@ -281,17 +306,6 @@ without saying why is the same as one that never ended.
 
 **Not in it:** campaigns as goals (§8), historical objectives, and any reward for winning beyond
 the result screen. Those are designed elsewhere and stay unbuilt.
-
-### 2.9 Platform
-- Landscape, sensor (`display/window/handheld/orientation=4`; **1 is PORTRAIT in Godot 4**).
-- Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.
-- Base canvas 1920x1080, stretch `canvas_items`, aspect `expand`.
-- Package `com.instinct.ironborders`, versionCode 349, arm64 release, signed with the keystore
-  that is **not in this repo** and must be backed up outside the sandbox.
-- Data files are not resources: the export needs `include_filter="data/*"` and every build
-  should be checked with `unzip -l`.
-
----
 
 ## 3. Decisions he made, in his words
 
@@ -802,7 +816,10 @@ Three states, and you start in the worst.
   anyone with no penalty and can join nothing.**
 
 ### 13.3 The exclusive system — state-building
-Six institutions, **each starting at nothing**, each with a cost to build and an upkeep once
+Six institutions, **each starting at nothing** - **except where the origin in 13.1a says
+otherwise, and the one exception is Rebellion, whose Army ministry starts half built.** Read
+13.1a as the only thing that can change a starting institution; with no exception, all six start
+at nothing. Each has a cost to build and an upkeep once
 built. **You cannot afford six early, so the first years of every campaign are choosing which
 three.** What each one's absence costs you:
 

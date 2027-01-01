@@ -166,6 +166,20 @@ a { color: #e7d3a1; }
 <p>Eagle → PRESENTS → WARS → menu, on the first launch only (<code>user://wars.cfg [opening] seen</code>). <code>--skip-opening</code> bypasses it. The crow lands with the menu. The Godot boot splash is off (<code>boot_splash/show_image=false</code>): a raw-export default is the first thing he sees, and it is part of why the old build did not read as a game.</p>
 <h3 id="s2-8">2.8 Audio</h3>
 <p>Menu theme: a quiet melody passed between instruments, cello and French horn, with a bowed bass pedal. The crow on the menu. Volume for music and crow in Options, in 10% steps, saved to <code>user://wars.cfg [audio]</code> and applied through the <code>Music</code> autoload.</p>
+<h3 id="s2-9">2.9 Platform</h3>
+<ul>
+<li>Landscape, sensor (<code>display/window/handheld/orientation=4</code>; <strong>1 is PORTRAIT in Godot 4</strong>).
+</li>
+<li>Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.
+</li>
+<li>Base canvas 1920x1080, stretch <code>canvas_items</code>, aspect <code>expand</code>.
+</li>
+<li>Package <code>com.instinct.ironborders</code>, versionCode 349, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
+</li>
+<li>Data files are not resources: the export needs <code>include_filter="data/*"</code> and every build should be checked with <code>unzip -l</code>.
+</li>
+</ul>
+<hr>
 <h3 id="s2-10">2.10 How a campaign ends — <strong>designed, not built, awaiting his word</strong></h3>
 <p><strong>The game has no result.</strong> It runs until the player stops, so nothing is at stake except the ground itself. <strong>Every number below is open. None of them is decided and none should be guessed into code.</strong></p>
 <h4 id="s2-10-1">2.10.1 What winning is, and whether it is the same for Egypt as for Germany</h4>
@@ -179,16 +193,16 @@ a { color: #e7d3a1; }
 <li><strong>Time</strong> is the third, and it is the end date, not a score.
 </li>
 </ul>
-<p><strong>And the result is a rank, not a threshold: where you finished among every state on the map by growth in value.</strong> A threshold can be reached by accident - take one province in the first month, sit still for nine years, and "ahead of your start" is true. A rank cannot: it compares you to what everyone else did with the same years. <strong>That is also the answer to the passive-player question in 2.10.4.</strong></p>
+<p><strong>And the result is a rank, not a threshold: where you finished among every state on the map by growth in value.</strong> <em>First guess, not a decision: <strong>the top ten places are a victory.</strong></em> A threshold can be reached by accident - take one province in the first month, sit still for nine years, and "ahead of your start" is true. A rank cannot: it compares you to what everyone else did with the same years. <strong>That is also the answer to the passive-player question in 2.10.4.</strong></p>
 <p><em>Open: how many places count as a victory, whether rank is by value growth alone or by growth and consent together, and whether the AI needs to grow among itself for the rank to mean anything in a long campaign - today it only takes ground from the player.</em></p>
 <h4 id="s2-10-2">2.10.2 What losing is, beyond having no provinces</h4>
 <p>A country can be cut to a rump here and keep playing, and that is a real state that needs a real ending. Three ways to lose, and only the first exists today:</p>
 <ul>
 <li><strong>Conquest</strong> - no provinces. The campaign is over and the result screen says so.
 </li>
-<li><strong>Collapse</strong> - will reaches zero and stays there. Will starts at 100, falls 2 for every province lost and rises 1 for every province taken, so <strong>it is the one number that records how much of the country's consent the war has spent.</strong> At zero the government has lost the country and the campaign ends without the last province being taken. <em>Open: whether zero for a month is enough, or it must be held.</em>
+<li><strong>Collapse</strong> - will reaches zero and stays there. Will starts at 100, falls 2 for every province lost and rises 1 for every province taken, so <strong>it is the one number that records how much of the country's consent the war has spent.</strong> At zero the government has lost the country and the campaign ends without the last province being taken. <em>Open, first guess, not a decision: <strong>will at zero for six consecutive months</strong> - a month is 60 seconds of game time, so that is six minutes at 1x.</em>
 </li>
-<li><strong>Capitulation</strong> - the capital is lost and value stays below a share of the starting value for a sustained period. This is the "losing but not yet dead" state made real: the war is lost while provinces remain. <em>Open: the share and the period.</em>
+<li><strong>Capitulation</strong> - the capital is lost and value stays below a share of the starting value for a sustained period. This is the "losing but not yet dead" state made real: the war is lost while provinces remain. <em>Open, first guess, not a decision: <strong>the capital lost and value below half the starting value for twelve consecutive months.</strong></em>
 </li>
 </ul>
 <p><strong>A rump is not an ending by itself, and the loop already says why:</strong> every province lost costs will and nothing restores it except taking ground. A country reduced to five provinces is a country that must attack to live, which is the game.</p>
@@ -211,24 +225,20 @@ a { color: #e7d3a1; }
 <li><strong>And the result is a rank, not a threshold</strong>, so even a small early gain that is then defended for nine years does not read as a victory if everyone else grew more.
 </li>
 </ul>
-<p><strong>The acceptance test, in the same form as every other one in this file:</strong> run the passive regression to the end date and the result must be <strong>defeat or survival, never victory</strong>; run an active game that takes ground and it must be <strong>possible</strong> to reach victory. If a passive run can end in victory, the condition is wrong, not the numbers.</p>
+<p><strong>The acceptance tests, in the same form as every other one in this file:</strong></p>
+<ul>
+<li><strong>Test one, the passive player.</strong> Run the passive regression to the end date: the result must be <strong>defeat or survival, never victory</strong>. If a passive run can end in victory, the condition is wrong, not the numbers.
+</li>
+<li><strong>Test two, the active player.</strong> An active game that takes ground must be <strong>able</strong> to reach victory, or the condition is unreachable and the game has no win.
+</li>
+<li><strong>Test three, and it is the one that tests the rank rather than the other two legs.</strong> <strong>A passive player already loses ground and will, so test one can pass on those two legs alone and never exercise the rank at all - it can pass for the right answer and the wrong reason.</strong> So: <strong>two runs with identical player behaviour, one with the world moving and one with the AI frozen, and the rank must differ.</strong> Same player, same commands, same ground; the only variable is what everyone else did. <strong>If the rank comes out the same, the rank is not reading the world and must not ship.</strong> <em>This test needs a switch that does not exist yet: an AI-off debug flag, in the same shape as the existing <code>--scene</code> and <code>--fresh</code> switches.</em>
+</li>
+<li><strong>The end date is a parameter, not a constant.</strong> <em>First guess, not a decision: <strong>1 January 1946</strong>, ten years from the 1936 start.</em>
+</li>
+</ul>
 <h4 id="s2-10-5">2.10.5 The result screen</h4>
 <p><strong>One sentence naming which result happened and the date, with the numbers behind it</strong> - value and provinces against the start, will against the start, and the rank. A campaign that ends without saying why is the same as one that never ended.</p>
 <p><strong>Not in it:</strong> campaigns as goals (§8), historical objectives, and any reward for winning beyond the result screen. Those are designed elsewhere and stay unbuilt.</p>
-<h3 id="s2-9">2.9 Platform</h3>
-<ul>
-<li>Landscape, sensor (<code>display/window/handheld/orientation=4</code>; <strong>1 is PORTRAIT in Godot 4</strong>).
-</li>
-<li>Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.
-</li>
-<li>Base canvas 1920x1080, stretch <code>canvas_items</code>, aspect <code>expand</code>.
-</li>
-<li>Package <code>com.instinct.ironborders</code>, versionCode 349, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
-</li>
-<li>Data files are not resources: the export needs <code>include_filter="data/*"</code> and every build should be checked with <code>unzip -l</code>.
-</li>
-</ul>
-<hr>
 <h2 id="s3">3. Decisions he made, in his words</h2>
 <ul>
 <li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.
@@ -557,7 +567,7 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <h3 id="s13-3">13.3 The exclusive system — state-building</h3>
-<p>Six institutions, <strong>each starting at nothing</strong>, each with a cost to build and an upkeep once built. <strong>You cannot afford six early, so the first years of every campaign are choosing which three.</strong> What each one's absence costs you:</p>
+<p>Six institutions, <strong>each starting at nothing</strong> - <strong>except where the origin in 13.1a says otherwise, and the one exception is Rebellion, whose Army ministry starts half built.</strong> Read 13.1a as the only thing that can change a starting institution; with no exception, all six start at nothing. Each has a cost to build and an upkeep once built. <strong>You cannot afford six early, so the first years of every campaign are choosing which three.</strong> What each one's absence costs you:</p>
 <ul>
 <li><strong>Treasury</strong> - no taxation without it.
 </li>
@@ -603,6 +613,6 @@ a { color: #e7d3a1; }
 <li><strong>How Founding interacts with the campaign and historical modes</strong>, which start you as an existing country.
 </li>
 </ul>
-<p class="src">Generated from the game's own notes at commit <code>cd0ec88</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from the game's own notes at commit <code>89f074d</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
