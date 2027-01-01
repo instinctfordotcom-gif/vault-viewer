@@ -108,7 +108,15 @@ def render(md: str) -> str:
         if m:
             flush_all()
             level = len(m.group(1))
-            out.append("<h%d>%s</h%d>" % (level, inline(m.group(2)), level))
+            title = m.group(2)
+            # A heading carries an id so a section can be linked to directly. Numbered headings
+            # get s13 / s13-1; anything else falls back to a slug of its words.
+            num = re.match(r"^\s*(\d+(?:\.\d+)*)", title)
+            if num:
+                hid = "s" + num.group(1).replace(".", "-")
+            else:
+                hid = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "top"
+            out.append('<h%d id="%s">%s</h%d>' % (level, hid, inline(title), level))
             continue
 
         if line.startswith("---"):

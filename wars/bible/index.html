@@ -29,18 +29,18 @@ a { color: #e7d3a1; }
 </style>
 </head>
 <body><main>
-<h1>WARS — the game bible</h1>
+<h1 id="wars-the-game-bible">WARS — the game bible</h1>
 <p>The single source of truth for what this game is, what it does, and why.</p>
 <p><strong>Read this before changing anything. Update it in the same commit as the change. If a change contradicts an entry here, stop and bring it to Eyad rather than quietly overriding it.</strong></p>
 <p>Last updated: 1 January 2027, build <code>0.0.0.1</code> (versionCode 349, package <code>com.instinct.ironborders</code>).</p>
 <hr>
-<h2>1. What the game is</h2>
+<h2 id="s1">1. What the game is</h2>
 <p>WARS is a grand-strategy map game on Android, played on the real map of the world in 1936. You are one country. You take provinces from your neighbours, they take them back, and money and army come from the ground you hold.</p>
 <p>It is a rebuild from scratch in Godot 4.3 of an earlier game (Iron Borders II, shipped as <code>wars-1.13.255.apk</code>, a WebView app that was one 29 MB HTML file). <strong>Only the data was carried over. None of the old code.</strong> The old build is the only copy of the map data, so it must not be deleted.</p>
 <p>The whole point of the rebuild, in his words: <em>"rebuild the game WARS. COMPLETELY FROM SCRATCH SO IT ISNT CODE BUT ACTUALLY A GODOT GAME BUT REMOVE THE GODOT LOADING SCREEN CAUSE ITS JUST BAD."</em></p>
 <hr>
-<h2>2. Systems</h2>
-<h3>2.1 The map</h3>
+<h2 id="s2">2. Systems</h2>
+<h3 id="s2-1">2.1 The map</h3>
 <ul>
 <li>4,132 provinces across 175 countries, from <code>data/world.json</code>. Each province carries its country, value, capital flag, population and its neighbour list (<code>nb</code>).
 </li>
@@ -53,7 +53,7 @@ a { color: #e7d3a1; }
 <li><strong>Every name must stay inside the safe area on all four sides.</strong> The guard is read from the top bar's own height (<code>labels.top_guard = TopBar.size.y + 18</code>), never a constant. The label's box is measured from the <strong>cap line to the baseline</strong>, because the baseline is not the middle of a capital letter's box.
 </li>
 </ul>
-<h3>2.2 Countries</h3>
+<h3 id="s2-2">2.2 Countries</h3>
 <p>Two screens show a country and <strong>only one of them is live</strong>.</p>
 <ul>
 <li><strong>The picker</strong> (<code>scenes/StartScreen.tscn</code>) shows one country at a time: capital, region, province count, total value, borders, population, and the leader/party lines, all read from <code>data/world.json</code>. <strong>It is static on purpose</strong>: it chooses a 1936 start, before any state exists, so the file is the right source there. If the picker and the campaign card ever disagree while a campaign is running, the card is right and the picker is a snapshot. <code>_load_country()</code> in <code>scripts/start_screen.gd</code> says so in the code.
@@ -69,7 +69,7 @@ a { color: #e7d3a1; }
 <li>Never invent a value to fill a slot; an empty framed slot is honest.
 </li>
 </ul>
-<h3>2.3 The campaign loop — <strong>in progress: real time, not yet in a shipped build</strong></h3>
+<h3 id="s2-3">2.3 The campaign loop — <strong>in progress: real time, not yet in a shipped build</strong></h3>
 <p>The loop is a clock, not a turn button. This landed after he said <em>"The game shouldn't be a turn based game."</em> It runs, and it is measured, but no build with it has gone to him yet.</p>
 <ul>
 <li><strong>One month of game time = 60 seconds at 1x.</strong> Speeds: PAUSE, 1x, 2x, 5x. A year is 12 minutes at 1x, 2.4 minutes at 5x.
@@ -103,7 +103,7 @@ a { color: #e7d3a1; }
 <li>The state saves as it goes (<code>user://campaign.json</code>), so Load is the same screen reading the file, and closing the game costs nothing.
 </li>
 </ul>
-<h3>2.4 The AI rule</h3>
+<h3 id="s2-4">2.4 The AI rule</h3>
 <p>Two pressures, because they answer different failures. Both are announced before they land.</p>
 <ul>
 <li><strong>Ambient pressure.</strong> Every neighbour on your border arms at +1 army a month, and +2 every fourth month. It attacks when its army is at least <strong>yours + 2</strong>. Doing nothing is not free.
@@ -117,7 +117,7 @@ a { color: #e7d3a1; }
 <li><strong>Measured, real time, passive player, in a played run:</strong> the warning lands on <strong>6 May 1936</strong> and the first attack on <strong>6 Sep 1936</strong>, with Egypt going 27 provinces → 26 and a second neighbour following a month later. That is <strong>four months and eight months of game time</strong> from the 1 January start - 4:00 and 8:00 at 1x, 48 s and 96 s at 5x - and the dates read a few game days after the month turns because the notice stays up for four real seconds and the frame is taken inside that window. <strong>Both readings are the same measurement; quote the dates to a player and the months to a builder.</strong> The rule was tuned at "a passive player must be attackable within roughly eight to ten turns"; eight months is inside that. <strong>Re-measure, do not carry the number, after any change to growth, starting armies or the clock.</strong>
 </li>
 </ul>
-<h3>2.5 The screen</h3>
+<h3 id="s2-5">2.5 The screen</h3>
 <ul>
 <li>Top bar: flag chip, country name, and the player's own province count and value.
 </li>
@@ -134,7 +134,7 @@ a { color: #e7d3a1; }
 <li>Decorative overlays are <code>MOUSE_FILTER_IGNORE</code> (<code>mouse_filter = 2</code>) or they eat touches.
 </li>
 </ul>
-<h3>2.6 The menu</h3>
+<h3 id="s2-6">2.6 The menu</h3>
 <p><code>scenes/MainMenu.tscn</code>: the skull background (cover-fit, <code>menu_closed.jpg</code> with <code>menu_open.jpg</code> crossfaded for the jaw), the bone frame, the carved title, the divider, four plaques.</p>
 <ul>
 <li><strong>The bone frame is its own element</strong>: <code>assets/menu/frame.png</code> (the source frame with the middle cut transparent) drawn as a <code>NinePatchRect</code> pinned to all four edges, corners scaled from screen height. <strong>The background is cover-fit, so a wide screen crops its top and bottom strips away — that is why the frame cannot live inside the background image.</strong> His phone is 2392x1080 (2.21:1) and it crops about 20% of a 16:9 image's height.
@@ -150,11 +150,11 @@ a { color: #e7d3a1; }
 <li>Buttons in order: NEW CAMPAIGN, LOAD, OPTIONS, EXIT. Load is disabled and dimmed when there is no save. Back on the menu needs two presses to quit.
 </li>
 </ul>
-<h3>2.7 The opening</h3>
+<h3 id="s2-7">2.7 The opening</h3>
 <p>Eagle → PRESENTS → WARS → menu, on the first launch only (<code>user://wars.cfg [opening] seen</code>). <code>--skip-opening</code> bypasses it. The crow lands with the menu. The Godot boot splash is off (<code>boot_splash/show_image=false</code>): a raw-export default is the first thing he sees, and it is part of why the old build did not read as a game.</p>
-<h3>2.8 Audio</h3>
+<h3 id="s2-8">2.8 Audio</h3>
 <p>Menu theme: a quiet melody passed between instruments, cello and French horn, with a bowed bass pedal. The crow on the menu. Volume for music and crow in Options, in 10% steps, saved to <code>user://wars.cfg [audio]</code> and applied through the <code>Music</code> autoload.</p>
-<h3>2.9 Platform</h3>
+<h3 id="s2-9">2.9 Platform</h3>
 <ul>
 <li>Landscape, sensor (<code>display/window/handheld/orientation=4</code>; <strong>1 is PORTRAIT in Godot 4</strong>).
 </li>
@@ -168,7 +168,7 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <hr>
-<h2>3. Decisions he made, in his words</h2>
+<h2 id="s3">3. Decisions he made, in his words</h2>
 <ul>
 <li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.
 </li>
@@ -190,7 +190,7 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <hr>
-<h2>4. Things to keep in mind</h2>
+<h2 id="s4">4. Things to keep in mind</h2>
 <ul>
 <li><strong>Anchors, never fixed pixels.</strong> The picker was laid out for 1920 and broke at 2392; the label guard was a 72 px constant and a name crossed the top bar. Both were the same mistake. Read the thing you need from the thing that owns it.
 </li>
@@ -222,11 +222,11 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <hr>
-<h2>5. Multiplayer — designed, not built</h2>
+<h2 id="s5">5. Multiplayer — designed, not built</h2>
 <p>He asked for multiplayer at 05:01: <strong>"the systems ready for it now, and setup later."</strong> Two modes, designed by him at 05:25. <strong>No lobby, no transport, no host election, no split UI is built.</strong></p>
-<h3>5.1 Free-for-all</h3>
+<h3 id="s5-1">5.1 Free-for-all</h3>
 <p>Each player picks a country and controls it fully, exactly as in solo, against real people. <strong>Two players minimum; every other country is AI.</strong></p>
-<h3>5.2 Co-op on one country</h3>
+<h3 id="s5-2">5.2 Co-op on one country</h3>
 <p>Two players run <strong>one</strong> country together, and the mode is built on them having to talk to each other. <strong>The split is by authority, not by screen:</strong></p>
 <ul>
 <li><strong>Military player:</strong> divisions, generals, training new divisions, weapons research, military factories and production lines, secret service, fortifications, parties and the divisions affecting them, airports and planes and their research, navy. <strong>Plus a system that exists only in this mode, still to be designed.</strong>
@@ -236,7 +236,7 @@ a { color: #e7d3a1; }
 <li><strong>The AI plays against them with different purposes in this mode</strong>, and that is what is meant to make it harder than the rest.
 </li>
 </ul>
-<h3>5.2a The two exclusive systems — designed, to be tuned, nothing built</h3>
+<h3 id="s5-2">5.2a The two exclusive systems — designed, to be tuned, nothing built</h3>
 <p><strong>No numbers exist for either of these. Bills, build times, capacities and thresholds are all to be tuned; inventing them now would put guesses in a document whose whole purpose is that nothing in it is a guess.</strong></p>
 <p><strong>MILITARY — "Operations".</strong> Not a unit manager: a campaign author. An operation is a named campaign with a front, an objective, a deadline in months, a <strong>bill</strong> (shells per month, divisions, trucks, fuel, planes) and a <strong>reserve</strong>. He runs two or three at once. <strong>Every operation is fully visible to the economy player - bill, deadline, objective - but the economy player never sees the front: no map, no divisions, no battles, only what an operation asks for and whether it is being met.</strong> An operation runs whether funded or not; underfunded it stalls and bleeds, divisions lose strength, the deadline slips, and calling it off costs the ground taken and the men spent.</p>
 <p><strong>ECONOMY — "The Works".</strong> Not a build menu: a programme. A queue of works - factories, railways, supply hubs, ports, housing - each with a cost, a build time and an output once finished, with the order and the share of national effort set by him. <strong>He sees the whole economy and a live demand register of every operation's bill; he never sees the front.</strong></p>
@@ -257,7 +257,7 @@ a { color: #e7d3a1; }
 </ul>
 <p><strong>The interlock, and it is the actual mechanic: both plans draw on the same three finite things - industrial capacity, manpower and political will.</strong> A factory building tanks is not building railways. A man in the army is not in a factory. Political will is spent by both sides, mobilisation on one and taxes and conscription on the other. <strong>Neither plan can be fully funded. Every yes is a no to something the other player wanted.</strong></p>
 <p><strong>The AI in this mode does not read their plans, it reads the balance.</strong> Where supply is thin, where manpower is stretched, where political will is cracking - it attacks there or waits there. <strong>So if the two players do not talk, the seam opens by itself and the AI finds it. In solo it fights a country; in co-op it fights the relationship.</strong></p>
-<h3>5.3 What is built towards it</h3>
+<h3 id="s5-3">5.3 What is built towards it</h3>
 <ul>
 <li><strong>Every command carries its issuer</strong> - <code>{player, country, kind, args, at}</code> - and <code>apply_command</code> <strong>refuses a command the issuer has no authority for</strong>. A UI that hides a button is not a permission model: the same command can arrive from a replay, a network peer or a bug.
 </li>
@@ -270,14 +270,14 @@ a { color: #e7d3a1; }
 <li><strong>The three resources the co-op mode spends are in the state</strong>: <code>cap</code>, <code>men</code> and <code>will</code>, beside <code>gold</code> and <code>army</code>, derived from province value and population as described in §2.3, saved and restored with everything else, and readable by the AI through <code>balance()</code> and <code>weakest()</code>. <strong>The AI reads them for one thing so far</strong> - the lower bar against a government whose will is spent. The rest of what reads the balance is the co-op mode, which is not built.
 </li>
 </ul>
-<h3>5.4 Unresolved</h3>
+<h3 id="s5-4">5.4 Unresolved</h3>
 <ul>
 <li><strong>"He may attack the government that the players choose but can't change it"</strong> is not clear. It is written down as he said it and <strong>nothing is implemented on a guess</strong> - it needs his correction before it becomes a mechanic.
 </li>
 <li>The two mode-only systems (one for each player in co-op) are named but not designed.
 </li>
 </ul>
-<h2>6. Achievements — designed, not built</h2>
+<h2 id="s6">6. Achievements — designed, not built</h2>
 <p><strong>He asked for them at 05:33, at least some in each of the three modes. Ten per mode is the number he was given; he may change it. Nothing is implemented - no trigger, no UI, no list.</strong></p>
 <p><strong>The principle, and the reason the three sets are not one list relabelled: each mode's achievements reward what that mode is actually about. In solo an achievement is about what one player did; in co-op it is about what two managed between them; in free-for-all it is about beating a person.</strong></p>
 <ul>
@@ -296,7 +296,7 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <p><strong>In the state already:</strong> <code>unlocked</code> - achievement id to the game time it fired - saved, restored and snapshotted with everything else, and <strong>empty in every mode until the modes exist.</strong> Nothing writes to it.</p>
-<h2>7. Routes — designed, not built</h2>
+<h2 id="s7">7. Routes — designed, not built</h2>
 <p><strong>His words, 05:35: "maybe for solo it's about winning with a side route of a country or reviving a past empire etc."</strong></p>
 <p><strong>The game has routes.</strong> Each country has the path it historically took and the side routes it could have taken instead - <strong>the big one being the empire it used to belong to.</strong> Achievements then hang off the route rather than off a generic win: won as Egypt without restoring anything, won having restored the Ottoman lands, won as a minor that never formed anything at all.</p>
 <ul>
@@ -318,11 +318,11 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <p><strong>In the state already:</strong> <code>routes</code> - country id to route id - saved, restored and snapshotted with everything else, and <strong>empty: no route exists yet.</strong> No routes, no conditions, no UI.</p>
-<h2>8. Campaigns — designed, not built</h2>
+<h2 id="s8">8. Campaigns — designed, not built</h2>
 <p><strong>His words, 05:36: "There will be different campaigns too the current one, modern one, WW1, Napoleonic wars, and 5 other campaigns."</strong> Nine in total. The five others are proposals, not decisions: Cold War, Crusades, Antiquity, Age of Sail, Industrial Empires.</p>
 <p><strong>The rule: a campaign is data; the engine has no campaign in it.</strong> Map, borders, country data, unit set, technology, starting state and rules are all content the engine takes as input. Built that way now, the eighth campaign is a data job; built the other way, every campaign is a fork of the game and the second one is where that becomes unfixable.</p>
 <p><strong>What exists:</strong> <code>campaign_id</code> in the state, <code>"1936"</code>, saved and restored with everything else. <strong>Only 1936 exists. No picker, no second campaign, and no second campaign is to be started until he says.</strong> Naming what would need to move behind the campaign boundary is the next step when it is time: the world map, the province values, the populations, the borders.</p>
-<h2>9. Historical and non-historical — designed, not built</h2>
+<h2 id="s9">9. Historical and non-historical — designed, not built</h2>
 <p><strong>His words, 05:40: "the game will either be set to historical game mode where ai attacks based on history or non historical which is random."</strong></p>
 <p><strong>Historical mode is countries staying on the route they actually took</strong> - the ones that went fascist go fascist, the ones that stayed out stay out, the invasions land when they landed. <strong>Non-historical is them free to take the side routes</strong>, including things that never happened.</p>
 <ul>
@@ -334,7 +334,7 @@ a { color: #e7d3a1; }
 </li>
 </ul>
 <p><strong>In the state:</strong> <code>historical</code>, false by default, saved with everything else. <strong>Nothing reads it yet.</strong></p>
-<h2>10. The 1936 world is a modern map — and a country is a grouping</h2>
+<h2 id="s10">10. The 1936 world is a modern map — and a country is a grouping</h2>
 <p><strong>The finding, counted from <code>data/world.json</code>:</strong> 175 countries, <strong>4,132 provinces, 17,908 total value</strong> — and <strong>79 of the 175 entries did not exist as sovereign states in 1936</strong>, while <strong>three of the biggest 1936 actors do not exist at all</strong>: the USSR, Czechoslovakia and Yugoslavia. The errors run both ways. This is a fact about the campaign data, not a bug in the engine.</p>
 <p><strong>The rule, decided 05:40: a country is a grouping over provinces, defined by the campaign, not a fact about the map.</strong></p>
 <ul>
@@ -368,7 +368,7 @@ a { color: #e7d3a1; }
 <p><strong>What is actually there:</strong> 22 provinces map-wide at exactly (0, 0), every one of them value 1, including unnamed islands (Paracel Islands, Tokelau, Annobón). <strong>Harmless, and not a bucket.</strong></p>
 <p><strong>What is actually worth knowing for the regrouping: province granularity is wildly uneven.</strong> Slovenia has 190 provinces worth 192 in total; Croatia 21; Czechia 14; Egypt 27 worth 113. <strong>So a country's weight is its value, not its province count</strong> — grouping or balancing by province count would misjudge almost every country on the map.</p>
 <p><strong>Nothing is genuinely unassignable.</strong> Every ambiguous entry has a 1936 owner: Taiwan was Japanese, Greenland Danish, Puerto Rico and the Falklands British and American, New Caledonia French, Cyprus British, Spanish Sahara Spanish, Kosovo Yugoslav. <strong>The work is a mapping, not a judgement call per province.</strong></p>
-<h2>11. Routes data — researched, in <code>docs/ROUTES.md</code>, not implemented</h2>
+<h2 id="s11">11. Routes data — researched, in <code>docs/ROUTES.md</code>, not implemented</h2>
 <p><strong>The route content is a separate file, <code>docs/ROUTES.md</code> (239 KB), because it would make this bible unreadable. The bible references it; it is the source of truth for the 1936 country list as well as the routes.</strong></p>
 <ul>
 <li><strong>Coverage: 77 countries, 227 routes, 296 named people.</strong> Every sovereign actor of 1936 that could be sourced, from the great powers to the microstates. Colonies, dependencies and puppet states are listed at the end and get no country entry.
@@ -386,7 +386,7 @@ a { color: #e7d3a1; }
 <li><strong>Nothing is implemented.</strong> <code>routes</code> in the state stays empty; no conditions, no flags, no UI.
 </li>
 </ul>
-<h2>12. Open questions and work not done</h2>
+<h2 id="s12">12. Open questions and work not done</h2>
 <ul>
 <li><strong>Multiplayer readiness (asked 05:01, in progress).</strong> Three things, none of them netcode:
 <ol>
@@ -407,10 +407,10 @@ a { color: #e7d3a1; }
 <li><strong>A month at 1x is 60 seconds.</strong> If that reads as slow in the hand, the number to change is <code>MONTH_SECONDS</code>; the rule itself does not depend on it.
 </li>
 </ul>
-<h2>13. Founding — designed, not built</h2>
+<h2 id="s13">13. Founding — designed, not built</h2>
 <p><strong>He specced this on 1 January 2027, after the real-time build went out. Working name <code>Founding</code>. Recorded here as a mode; nothing is built from it, and there are no numbers in it because none have been decided.</strong></p>
 <p>The other modes start you as a country that exists. <strong>Founding starts you as a country that did not.</strong> You take ground from states that already hold it, and the whole mode is the price of that.</p>
-<h3>13.1 The claim clock</h3>
+<h3 id="s13-1">13.1 The claim clock</h3>
 <ul>
 <li>You take <strong>up to ten provinces</strong> from countries that already hold them.
 </li>
@@ -429,7 +429,7 @@ a { color: #e7d3a1; }
 <li><strong>The mode's centre is that the quick way to secure your borders is the way to lose your seat at the table.</strong> The claim clock is the pressure; recognition is the prize.
 </li>
 </ul>
-<h3>13.2 The recognition cascade</h3>
+<h3 id="s13-2">13.2 The recognition cascade</h3>
 <p>Three states, and you start in the worst.</p>
 <ul>
 <li><strong>Unrecognised</strong> — no treaties, no alliances, and trade only through middlemen, at a markup.
@@ -439,7 +439,7 @@ a { color: #e7d3a1; }
 <li><strong>Recognised as a terrorist organisation</strong> — what early aggression earns you. It <strong>cascades</strong>: once two or three countries say it, the rest follow. <strong>A terrorist "state" can be attacked by anyone with no penalty and can join nothing.</strong>
 </li>
 </ul>
-<h3>13.3 The exclusive system — state-building</h3>
+<h3 id="s13-3">13.3 The exclusive system — state-building</h3>
 <p>Six institutions, <strong>each starting at nothing</strong>, each with a cost to build and an upkeep once built. <strong>You cannot afford six early, so the first years of every campaign are choosing which three.</strong> What each one's absence costs you:</p>
 <ul>
 <li><strong>Treasury</strong> - no taxation without it.
@@ -455,7 +455,7 @@ a { color: #e7d3a1; }
 <li><strong>Judiciary</strong> - no legitimacy, and claims get re-litigated.
 </li>
 </ul>
-<h3>13.4 Focus trees, flag, leader</h3>
+<h3 id="s13-4">13.4 Focus trees, flag, leader</h3>
 <ul>
 <li><strong>Focus trees are ideology-based, not historical</strong>, because you have no history. Socialist is land and industry; nationalist is the nation and the border; liberal is the constitution and the vote. <strong>The tree is your country's character, not its events.</strong>
 </li>
@@ -464,9 +464,9 @@ a { color: #e7d3a1; }
 <li><strong>The leader is either fictional, or a real person alive at the campaign date who held no office</strong>, characterised by what they actually were.
 </li>
 </ul>
-<h3>13.5 Organisations are geography-gated</h3>
+<h3 id="s13-5">13.5 Organisations are geography-gated</h3>
 <p><strong>Where you put your ten provinces decides which doors exist.</strong> NATO needs Europe or North America; the African Union needs Africa; the Arab League needs Arab states; the UN needs recognition first.</p>
-<h3>13.6 Open questions</h3>
+<h3 id="s13-6">13.6 Open questions</h3>
 <ul>
 <li><strong>The claim threshold and the clock</strong>: how long "held over time" is, and what relations are measured against. Nothing decided.
 </li>
