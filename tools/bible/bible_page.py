@@ -181,17 +181,41 @@ hr { border: 0; border-top: 1px solid #2a2118; margin: 2.2rem 0; }
 ul, ol { padding-left: 1.3rem; }
 li { margin: .35rem 0; }
 a { color: #e7d3a1; }
+.src { font-size: .82rem; color: #8b8577; border-top: 1px solid #2a2118; margin-top: 3rem; padding-top: .8rem; }
 """
+
+
+def source_note() -> str:
+    """The commit the markdown came from, shown ON THE PAGE.
+
+    The bible lives in the game repo and this site regenerates from a copy, so the copy can lag
+    without anything looking wrong - it did, by eight sections, and the page read as complete the
+    whole time. A reader who can see the commit can see the drift.
+    """
+    side = SRC.parent / "SOURCE.txt"
+    if not side.exists():
+        sys.exit("FAIL: no SOURCE.txt beside the markdown - the page cannot say which commit it is from")
+    lines = [x.strip() for x in side.read_text(encoding="utf-8").splitlines() if x.strip()]
+    if not lines:
+        sys.exit("FAIL: SOURCE.txt is empty - the page cannot say which commit it is from")
+    commit = lines[0]
+    when = lines[1] if len(lines) > 1 else ""
+    note = '<p class="src">Generated from the game\'s own notes at commit <code>%s</code>' % html.escape(commit)
+    if when:
+        note += ", %s" % html.escape(when)
+    note += ". This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>"
+    return note
 
 
 def main() -> None:
     md = SRC.read_text(encoding="utf-8")
     body = render(md)
+    note = source_note()
     OUT.write_text(
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
         "<title>WARS — the game bible</title>\n<style>" + CSS + "</style>\n</head>\n"
-        "<body><main>\n" + body + "\n</main></body>\n</html>\n",
+        "<body><main>\n" + body + "\n" + note + "\n</main></body>\n</html>\n",
         encoding="utf-8",
     )
     print(f"wrote {OUT} from {SRC}")

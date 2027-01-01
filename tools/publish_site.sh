@@ -9,6 +9,11 @@
 # only place the markdown is ever edited; the copies here are overwritten on every publish. If you
 # edit the copy in this repo, the next publish silently reverts it - do not spend an afternoon on it.
 #
+# DESCRIPTIVE COPY DOES NOT CARRY A COUNT. Only a measurement does, and a measurement names what it
+# measured and when. A count in prose goes stale the moment the data changes and reads as a fact about
+# the game - "175 countries" was true of the world file and false of the 1936 game. The facts line is
+# the exception because it is measured at publish: bytes and hash of the file actually served.
+#
 # A FAILED RENDER IS A FAILED PUBLISH. A bible that quietly stops updating is worse than one that
 # is visibly broken, because the only reason to trust it is that it is always current.
 #
@@ -36,6 +41,31 @@ if ! python3 "$BIBLE_GEN" "$BIBLE_MD" "$TMP"; then
 	echo "FAIL: the bible generator exited non-zero - refusing to publish" >&2
 	exit 1
 fi
+# A TABLE RENDERS AS MUSH: the renderer has no table support, and paragraphs of pipes is worse
+# than no page. Refuse and say so, so the section gets rewritten as a list instead.
+if grep -qE '^[[:space:]]*\|.*\|[[:space:]]*$' "$BIBLE_MD"; then
+	echo "FAIL: the markdown contains a table - this renderer has none, and a table would reach the reader as paragraphs" >&2
+	grep -nE '^[[:space:]]*\|.*\|[[:space:]]*$' "$BIBLE_MD" | head -3 >&2
+	exit 1
+fi
+
+# SAY WHAT THE STRUCTURE IS, so a flattened list is visible in the log rather than only on the page.
+python3 - "$BIBLE_MD" <<'STRUCT'
+import re, sys
+md = open(sys.argv[1], encoding="utf-8").read().splitlines()
+sections = [l.lstrip("#").strip() for l in md if re.match(r"^##\s", l)]
+depth = {}
+for l in md:
+    m = re.match(r"^(\s*)[-*]\s+", l)
+    if m:
+        d = len(m.group(1)) // 2 + 1
+        depth[d] = depth.get(d, 0) + 1
+print("bible: %d sections, list items by depth %s" % (len(sections), dict(sorted(depth.items()))))
+maxd = max(depth) if depth else 1
+if maxd > 4:
+    print("bible: WARNING deepest list is %d levels - check the page, deep nesting may not read" % maxd)
+STRUCT
+
 BYTES=$(wc -c < "$TMP")
 grep -qi '<html' "$TMP" || { echo "FAIL: the render has no <html> - it is not a page" >&2; exit 1; }
 if [ "$BYTES" -lt "$MIN_BYTES" ]; then
@@ -65,10 +95,36 @@ mkdir -p "$(dirname "$OUT")"
 cp "$TMP" "$OUT"
 echo "bible: $OUT rendered from $BIBLE_MD ($BYTES bytes)"
 
+# --- the latest-change line ---------------------------------------------------------------
+# ONE line, overwritten on every publish, never appended: it says what he will notice when he
+# opens the build, in his terms, not a commit message. The 188 entries below it are the old 1.13
+# changelog and are not to be added to. The text lives in tools/wars-latest.txt so updating it is
+# a one-line edit, and a publish with no line refuses rather than shipping the previous build's.
+LATEST_FILE="${LATEST_FILE:-tools/wars-latest.txt}"
+[ -s "$LATEST_FILE" ] || { echo "FAIL: no latest-change line at $LATEST_FILE - refusing to publish" >&2; exit 1; }
+LATEST="$(head -1 "$LATEST_FILE")"
+[ -n "$LATEST" ] || { echo "FAIL: $LATEST_FILE is empty - refusing to publish" >&2; exit 1; }
+if ! python3 - wars/index.html "$LATEST" <<'LATESTLINE'
+import re, sys, html
+path, text = sys.argv[1], sys.argv[2]
+src = open(path, encoding="utf-8").read()
+new, n = re.subn(r'(<p class="latest" id="latest-change">).*?(</p>)',
+                 lambda m: m.group(1) + html.escape(text, quote=False) + m.group(2),
+                 src, count=1, flags=re.S)
+if n != 1:
+    sys.exit("FAIL: wars/index.html has no latest-change line to fill")
+open(path, "w", encoding="utf-8").write(new)
+print("latest change:", text)
+LATESTLINE
+then
+	echo "FAIL: could not write the latest-change line - refusing to publish" >&2
+	exit 1
+fi
+
 if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # wars/index.html is staged too: the bible is linked from the Wars page, and the two are published
 # by this one run so the link and the page it points at can never be out of step.
-git add -A tools/bible "$OUT" wars/index.html
+git add -A tools/bible "$OUT" wars/index.html index.html "$LATEST_FILE"
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
