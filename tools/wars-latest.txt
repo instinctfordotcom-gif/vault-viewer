@@ -1,3 +1,3 @@
-Poland and Latvia share a real border now, and so do Manchukuo and Mongolia - two slivers of ground moved to the country that held them in 1936, and a Manchukuo army can cross and take Dornod. 4,135 provinces.
-Poland-Latvia and Manchukuo-Mongolia now meet
+The two new borders follow the ground now instead of cutting across it in straight lines - Svencionys along the Latvian and Lithuanian edges it sits between, and the Khingan border through the province shapes beside it. Both are approximations of lines this map's source does not carry, and they say so.
+Both new borders follow the ground now
 countries=149 provinces=4135 value=17908 verified=3964 both=3714
