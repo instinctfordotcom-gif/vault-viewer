@@ -42,6 +42,7 @@ h2::after{content:"";display:block;width:64px;height:3px;background:#a8342a;marg
 @keyframes rule{from{width:0}to{width:64px}}
 .about p{max-width:740px;font-size:17px}
 .about p b{color:#000}
+.photos .grid.stack{grid-template-columns:1fr}
 .photos .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 @media (max-width:760px){.photos .grid{grid-template-columns:1fr}}
 .photos figure{margin:0;background:#fbf6ea;border:1px solid #cbbfa3;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px -18px #4a3c22}
@@ -92,6 +93,10 @@ h2::after{content:"";display:block;width:64px;height:3px;background:#a8342a;marg
 <p>The game in the archive is called Iron Borders II in its own files; Wars is the name it goes by here. It is one HTML file of about 29 MB inside a thin Android wrapper, which is why it installs as a 20 MB APK and runs with no network at all.</p>
 <p>It has a changelog of 188 builds below, from the first 1.13 to the last one, each saying what it added. Wars is being rebuilt from scratch in Godot 4.3. Build 0.0.0.1 is the first of the rebuild: the opening, the theme and the menu. The older 1.13.255 build above is the previous version; it still installs, but only after uninstalling the rebuild, because both builds share one app id.</p>
 
+  </section>
+  <section class="photos">
+    <h2>Pictures</h2>
+    <div class="grid stack"><figure><img loading="lazy" src="/vault-viewer/assets/shots/wars-1936-picker-egypt.png" alt="The picker on first open: the map framed on Egypt with the country card reading Egypt, leader Mohamed Tawfiq Naseem Pasha, capital Cairo, and three borders - Anglo-Egyptian Sudan, Italian Libya, Palestine. The top bar reads 12:00, 1 Jan 1936."><figcaption>The picker as it opens: the map framed on Egypt, and the card naming its leader on 1 January 1936, its capital, its three borders and its 27 provinces. Captured from the shipped build.</figcaption></figure><figure><img loading="lazy" src="/vault-viewer/assets/shots/wars-1936-picker-ussr.png" alt="The Soviet Union selected: 259 provinces, capital Moscow, leader Joseph Stalin, and a border list reading Afghanistan, China, Estonia, Finland, Iran, Korea (Chosen), Latvia, Lithuania, Manchukuo, Mongolian People's Republic, Norway, Poland, Romania, Turkey, Tuvan People's Republic."><figcaption>The Soviet Union at 259 provinces, and the border list that proves the map is 1936: Korea (Chosen), Manchukuo, Mongolian People's Republic, Tuvan People's Republic. No modern map produces that list. Captured from the shipped build.</figcaption></figure></div>
   </section>
   <section class="updates">
     <h2>Every update</h2>
