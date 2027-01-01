@@ -184,6 +184,12 @@ somewhere to be seen, not only a month in which to be made.**
   and the actions stack under them.
 - Decorative overlays are `MOUSE_FILTER_IGNORE` (`mouse_filter = 2`) or they eat touches.
 
+**One modal, not one per panel.** The chrome a modal wears - the curtain that dims the map, the
+frame, the title, the close button, the scrolling list, and the rect derived from the viewport - lives
+once, in `scripts/modal.gd`, and every panel extends it. **Two panels written separately is how the
+diplomacy curtain came to dim the map at 2392x1080 and not at 1280x720**; the fix was not to patch one
+panel's rect, it was to make there be one rect.
+
 ### 2.6 The menu
 `scenes/MainMenu.tscn`: the skull background (cover-fit, `menu_closed.jpg` with `menu_open.jpg`
 crossfaded for the jaw), the bone frame, the carved title, the divider, four plaques.
@@ -394,6 +400,21 @@ Transylvania, Libya's coastal provinces, and Bessarabia with Northern Bukovina -
 a whole-country annex erases Romania in June 1940.** Where the map's provinces straddle the
 historical line the rule is **to under-move: a country keeping ground it lost is a smaller lie than
 losing ground it kept.**
+
+### 2.12 The month log — built
+**The log is not a second system that reports on the game. It is the game's own sentences, kept.** Every
+line the player sees in the notice band is appended to a record tagged with the month it happened in, so
+the log cannot disagree with the game - it is the same sentence, stored, not a summary written about it.
+
+- The panel is titled **THE WAR SO FAR**, with the line "Every month, newest first. This is the record of
+  what the game told you." Newest month first; a month with nothing in it is recorded as **quiet**.
+- **Quiet is a claim the build checks.** A month that lost ground is never allowed to read as quiet; a
+  recognition must appear in the month it happened; no entry may belong to a month that has not happened
+  yet; every finished month must be in the record. Those four are the shipped checks, and they are the
+  reason the log can be trusted where a summary could not.
+- It survives a reload, and it is **bounded** - the record is capped, so a long campaign cannot grow it
+  without limit. The cap is a number in the code rather than a printed one, so it is not stated here;
+  the check that the log is bounded is in the build.
 
 ## 3. Decisions he made, in his words
 
