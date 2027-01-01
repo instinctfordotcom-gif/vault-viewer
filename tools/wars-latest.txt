@@ -1,3 +1,3 @@
-The map has a new look - navy sea, saturated country fills, no relief - with country borders drawn about four and a half times heavier than the province seams so a country reads as a country; Egypt is a client of Britain in 1936 with its own king and army.
-A new map look, and Egypt as a client
+The coast has depth now - land falls away into the water instead of being cut out of it - and the stray hairlines across the map are gone, with province mesh edges filtered at load. Borders are tinted from the ground under them, so a border between two countries is two-tone, and zoom stops at 8x.
+Coastline depth, and the hairlines gone
 countries=149 provinces=4136 value=17908 verified=3964 both=3714
