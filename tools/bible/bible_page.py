@@ -214,7 +214,22 @@ def source_note() -> str:
         sys.exit("FAIL: SOURCE.txt is empty - the page cannot say which commit it is from")
     commit = lines[0]
     when = lines[1] if len(lines) > 1 else ""
-    note = '<p class="src">Generated from the game\'s own notes at commit <code>%s</code>' % html.escape(commit)
+    # WHO OWNS THE COPY. The markdown normally lives in the game repo and this site renders a copy.
+    # When the site's own copy is the one being published (an edit made here that the game repo does
+    # not have yet), saying "the game's own notes at commit X" would be false, so the file can say so.
+    repo = ""
+    digest = ""
+    for extra in lines[2:]:
+        if extra.startswith("repo="):
+            repo = extra[5:].strip()
+        elif extra.startswith("sha256="):
+            digest = extra[7:].strip()
+    if repo == "site":
+        note = '<p class="src">Generated from this site\'s copy of the notes at commit <code>%s</code>' % html.escape(commit)
+    else:
+        note = '<p class="src">Generated from the game\'s own notes at commit <code>%s</code>' % html.escape(commit)
+    if digest:
+        note += " (markdown sha256 <code>%s</code>&hellip;)" % html.escape(digest)
     if when:
         note += ", %s" % html.escape(when)
     note += ". This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>"
