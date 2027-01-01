@@ -27,3 +27,18 @@ Things that cost a failed run once and will cost the next one too. Not page fact
   `.ctex`, so a stale import leaves the map rendering a province that no tap can reach while every
   file-level check passes. The proof that catches it is two-step: hash the tree's `.ctex` against the
   one inside the APK, then tap the province in the running game. A file comparison alone is not enough.
+
+## A byte size is not an identity
+
+Two builds of this game have shared a byte size and differed in every byte of their map.
+
+361 and 362 are both 38,740,010 bytes, and 362's `world-1936.json` is `0b1e6872` while
+361's is `4fbcf334`. 366 and 367 are both 38,761,591 bytes, and 367's world file is
+`0cd61cc7` against 366's `46e87ba4`. A matching size proves nothing - it is a coincidence
+two different builds can produce, and this game produced it twice in one night.
+
+The hash is the identity. The publish gate's release-API size check is a settle-check for
+an upload still in flight, not a substitute for comparing hashes: it cannot tell 366 from
+367, because they are the same size. So every publish downloads the button's URL and
+`cmp`s it, and greps the page for the previous hash expecting zero. When a build's size
+does not change, the hash is the only field that says a new build arrived.
