@@ -48,6 +48,7 @@ def render(md: str) -> str:
     item above it and a shallower one closes back out in the right order.
     """
     out: list[str] = []
+    seen_ids: set[str] = set()
     para: list[str] = []
     frames: list[dict] = []          # {"indent": int, "tag": "ul"|"ol", "text": str|None, "open": bool}
     in_code = False
@@ -111,11 +112,16 @@ def render(md: str) -> str:
             title = m.group(2)
             # A heading carries an id so a section can be linked to directly. Numbered headings
             # get s13 / s13-1; anything else falls back to a slug of its words.
-            num = re.match(r"^\s*(\d+(?:\.\d+)*)", title)
+            # 13.1a keeps its letter: without it 13.1a collides with 13.1 and the anchor lands on
+            # the wrong heading (it did, on 489ff45).
+            num = re.match(r"^\s*(\d+(?:\.\d+)*)([a-z]?)", title)
             if num:
-                hid = "s" + num.group(1).replace(".", "-")
+                hid = "s" + num.group(1).replace(".", "-") + num.group(2)
             else:
                 hid = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "top"
+            if hid in seen_ids:
+                sys.exit("FAIL: two headings share the id %r - a link to one would land on the other" % hid)
+            seen_ids.add(hid)
             out.append('<h%d id="%s">%s</h%d>' % (level, hid, inline(title), level))
             continue
 
