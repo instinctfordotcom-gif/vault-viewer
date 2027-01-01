@@ -23,7 +23,7 @@ header.top{text-align:center;margin:0 0 40px}
 .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7f8ca3}
 h1{font-size:clamp(28px,5vw,44px);margin:10px 0 8px;letter-spacing:-.02em}
 .lede{color:#9aa8bf;margin:0 auto;max-width:640px}
-.windows{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:38px 0 0}
+.windows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:38px 0 0}
 @media (max-width:860px){.windows{grid-template-columns:1fr}}
 .win{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
   border-radius:16px;overflow:hidden;border:1px solid #1b2334;background:#0d1119;
@@ -42,6 +42,9 @@ h1{font-size:clamp(28px,5vw,44px);margin:10px 0 8px;letter-spacing:-.02em}
 .title{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .tag{color:#93a2ba;font-size:14px;margin:0}
 .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.change{color:#8b99b0;font-size:13px;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.when{font-size:12px;color:#7f8ca3;margin-top:2px;letter-spacing:.01em}
 .chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb, var(--ac) 18%, transparent);
   color:var(--ac);border:1px solid color-mix(in srgb, var(--ac) 38%, transparent)}
 .open{font-size:14px;font-weight:700;color:var(--ac)}
@@ -55,7 +58,7 @@ footer a{color:#9fc4ff;text-decoration:none}
 <div class="wrap">
   <header class="top">
     <div class="kicker">Instinct &middot; builds</div>
-    <h1>Three games and a theme</h1>
+    <h1>Games, a music player, an icon pack</h1>
     <p class="lede">Each window opens that project's page: the app icon, the latest build with an install button, what it is, pictures of it running, and every update with what it added.</p>
   </header>
   <div class="windows">
@@ -66,6 +69,7 @@ footer a{color:#9fc4ff;text-decoration:none}
     <div class="title">Kin</div>
     <p class="tag">An open-world crime game. Newark at night, on foot and behind the wheel.</p>
     <div class="meta"><span class="chip">latest 0.1.45</span><span class="open">Open &rarr;</span></div>
+    <div class="when">Updated 31 Dec 2026, 15:58</div>
   </div>
 </a>
     <a class="win" href="/vault-viewer/wars/" style="--ac:#c8503f;--ac2:rgba(200,80,63,.28)">
@@ -74,7 +78,9 @@ footer a{color:#9fc4ff;text-decoration:none}
   <div class="body">
     <div class="title">Wars</div>
     <p class="tag">A grand-strategy war game. 4,132 provinces, one map running in real time.</p>
+    <p class="change">Country card and map names now follow the war instead of the 1936 file</p>
     <div class="meta"><span class="chip">latest 0.0.0.1</span><span class="open">Open &rarr;</span></div>
+    <div class="when">Updated 1 Jan 2027, 05:59</div>
   </div>
 </a>
     <a class="win" href="/vault-viewer/sleeve/" style="--ac:#8f7dff;--ac2:rgba(143,125,255,.30)">
@@ -83,7 +89,9 @@ footer a{color:#9fc4ff;text-decoration:none}
   <div class="body">
     <div class="title">Sleeve</div>
     <p class="tag">A music player that knows the song: cover, lyrics, and control of Spotify from one screen.</p>
+    <p class="change">The source menu no longer covers the transport</p>
     <div class="meta"><span class="chip">latest 0.63.13</span><span class="open">Open &rarr;</span></div>
+    <div class="when">Updated 28 Dec 2026</div>
   </div>
 </a>
     <a class="win" href="https://instinctfordotcom-gif.github.io/themes/icons/" style="--ac:#7fd4ff;--ac2:rgba(127,212,255,.30)">
