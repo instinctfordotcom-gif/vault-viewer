@@ -772,6 +772,12 @@ as well as the routes.**
 
 ## 12. Open questions and work not done
 
+- **Peace is a negotiation, and it currently costs the player nothing to abandon a war.** The enemy
+  decides on who is ahead, so a winner is refused and a loser is taken - that is the right shape, and
+  it means you cannot bank a conquest and walk away, and cannot be trapped in a war you are losing.
+  **The gap is on the other side: suing for peace spends nothing beyond the ground already lost and
+  is remembered by nobody, so starting a war is cheap.** Whether abandoning a war should carry a
+  standing cost is his call and is not decided here.
 - **The milestone is `0.0.1.0`: the main solo game playable.** His words, 05:57: *"start updating
   the game now till we reach our goal 0.0.1.0 where the main solo game starts to be playable"*.
   Five things, in this order, and nothing else until they are done:
