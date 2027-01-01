@@ -41,55 +41,87 @@ a { color: #e7d3a1; }
 <h2>2. Systems</h2>
 <h3>2.1 The map</h3>
 <ul>
-<li>4,132 provinces across 175 countries, from <code>data/world.json</code>. Each province carries its country, value, capital flag, population and its neighbour list (<code>nb</code>).</li>
-<li>The province art is baked into <code>data/map.bin</code> (20.7 MB) and <code>data/ids.png</code>: the province a touch lands on is read from the id texture, not from geometry, which is why hit-testing is exact at any zoom.</li>
-<li>Ownership recolour is a <strong>one-pixel write into <code>owner_map</code></strong>, sampled by the map shader. Taking a province changes one pixel and the map follows. There is no repaint, no reload.</li>
-<li>Country names and capital stars are drawn by <code>scripts/map_labels.gd</code>: wide capitals turned to each country's long axis, fixed size on screen, with a dark ring so a name holds over relief. A name is dropped rather than moved far, because a name in the wrong place is worse than no name.</li>
-<li><strong>Every name must stay inside the safe area on all four sides.</strong> The guard is read from the top bar's own height (<code>labels.top_guard = TopBar.size.y + 18</code>), never a constant. The label's box is measured from the <strong>cap line to the baseline</strong>, because the baseline is not the middle of a capital letter's box.</li>
+<li>4,132 provinces across 175 countries, from <code>data/world.json</code>. Each province carries its country, value, capital flag, population and its neighbour list (<code>nb</code>).
+</li>
+<li>The province art is baked into <code>data/map.bin</code> (20.7 MB) and <code>data/ids.png</code>: the province a touch lands on is read from the id texture, not from geometry, which is why hit-testing is exact at any zoom.
+</li>
+<li>Ownership recolour is a <strong>one-pixel write into <code>owner_map</code></strong>, sampled by the map shader. Taking a province changes one pixel and the map follows. There is no repaint, no reload.
+</li>
+<li>Country names and capital stars are drawn by <code>scripts/map_labels.gd</code>: wide capitals turned to each country's long axis, fixed size on screen, with a dark ring so a name holds over relief. A name is dropped rather than moved far, because a name in the wrong place is worse than no name.
+</li>
+<li><strong>Every name must stay inside the safe area on all four sides.</strong> The guard is read from the top bar's own height (<code>labels.top_guard = TopBar.size.y + 18</code>), never a constant. The label's box is measured from the <strong>cap line to the baseline</strong>, because the baseline is not the middle of a capital letter's box.
+</li>
 </ul>
 <h3>2.2 Countries</h3>
 <p>The picker (<code>scenes/StartScreen.tscn</code>) shows one country at a time: capital, region, province count, total value, borders, population, and the leader/party lines. <strong>Leader and party say "not in the data yet" on purpose.</strong> The data's leader is the modern officeholder (Egypt's is a 2020s prime minister) and a wrong-but-plausible name in a 1936 game is worse than an honest gap. Never invent a value to fill a slot; an empty framed slot is honest.</p>
 <h3>2.3 The campaign loop — <strong>in progress: real time, not yet in a shipped build</strong></h3>
 <p>The loop is a clock, not a turn button. This landed after he said <em>"The game shouldn't be a turn based game."</em> It runs, and it is measured, but no build with it has gone to him yet.</p>
 <ul>
-<li><strong>One month of game time = 60 seconds at 1x.</strong> Speeds: PAUSE, 1x, 2x, 5x. A year is 12 minutes at 1x, 2.4 minutes at 5x.</li>
-<li><strong>Orders can be given at any time, paused or running.</strong> Pause is how a player thinks.</li>
-<li><strong>Gold</strong> accrues continuously at <code>player value / 10</code> per month (Egypt's 113 value pays 11 a month), fractional and banked to whole gold.</li>
-<li><strong>Army</strong> grows continuously at +1 per month.</li>
-<li><strong>Recruit</strong> costs 10 gold for +1 army. <strong>Fortify</strong> costs 15 gold for +1 defence on the selected province. Both are instant, any time, paused or running.</li>
-<li><strong>Attack</strong> costs 1 army and resolves the moment it is pressed. Chance is <code>army / (army + garrison)</code>, drawn from the generator carried in the state, so the same seed and the same command list always land in the same place and a replay is reproducible.</li>
-<li><strong>A garrison</strong> is <code>1 + fortification</code> on that province.</li>
-<li>The date label shows the day, month and year, and it moves while the clock runs.</li>
-<li>The state saves as it goes (<code>user://campaign.json</code>), so Load is the same screen reading the file, and closing the game costs nothing.</li>
+<li><strong>One month of game time = 60 seconds at 1x.</strong> Speeds: PAUSE, 1x, 2x, 5x. A year is 12 minutes at 1x, 2.4 minutes at 5x.
+</li>
+<li><strong>Orders can be given at any time, paused or running.</strong> Pause is how a player thinks.
+</li>
+<li><strong>Gold</strong> accrues continuously at <code>player value / 10</code> per month (Egypt's 113 value pays 11 a month), fractional and banked to whole gold.
+</li>
+<li><strong>Army</strong> grows continuously at +1 per month.
+</li>
+<li><strong>Recruit</strong> costs 10 gold for +1 army. <strong>Fortify</strong> costs 15 gold for +1 defence on the selected province. Both are instant, any time, paused or running.
+</li>
+<li><strong>Attack</strong> costs 1 army and resolves the moment it is pressed. Chance is <code>army / (army + garrison)</code>, drawn from the generator carried in the state, so the same seed and the same command list always land in the same place and a replay is reproducible.
+</li>
+<li><strong>A garrison</strong> is <code>1 + fortification</code> on that province.
+</li>
+<li>The date label shows the day, month and year, and it moves while the clock runs.
+</li>
+<li>The state saves as it goes (<code>user://campaign.json</code>), so Load is the same screen reading the file, and closing the game costs nothing.
+</li>
 </ul>
 <h3>2.4 The AI rule</h3>
 <p>Two pressures, because they answer different failures. Both are announced before they land.</p>
 <ul>
-<li><strong>Ambient pressure.</strong> Every neighbour on your border arms at +1 army a month, and +2 every fourth month. It attacks when its army is at least <strong>yours + 2</strong>. Doing nothing is not free.</li>
-<li><strong>Retaliation.</strong> A neighbour that lost ground to you within the last <strong>3 months</strong> comes back at a lower bar: its army at least <strong>equal to yours</strong>. Expanding makes enemies.</li>
-<li><strong>Warning.</strong> The month a neighbour first becomes able to reach you, the notice band says <em>"[Country]'s army now outweighs yours."</em> A pressure the player cannot see is a bug.</li>
-<li>It takes your <strong>weakest</strong> bordering province, and spends 2 army doing it, so one neighbour cannot steamroll month after month.</li>
-<li><strong>Measured, real time, passive player:</strong> warned at <strong>4 months</strong> of game time, first attacked at <strong>8 months</strong> (4:00 and 8:00 at 1x; 48 s and 96 s at 5x). Egypt 27 provinces → 26. The rule was tuned at "a passive player must be attackable within roughly eight to ten turns"; eight months is inside that. <strong>Re-measure, do not carry the number, after any change to growth, starting armies or the clock.</strong></li>
+<li><strong>Ambient pressure.</strong> Every neighbour on your border arms at +1 army a month, and +2 every fourth month. It attacks when its army is at least <strong>yours + 2</strong>. Doing nothing is not free.
+</li>
+<li><strong>Retaliation.</strong> A neighbour that lost ground to you within the last <strong>3 months</strong> comes back at a lower bar: its army at least <strong>equal to yours</strong>. Expanding makes enemies.
+</li>
+<li><strong>Warning.</strong> The month a neighbour first becomes able to reach you, the notice band says <em>"[Country]'s army now outweighs yours."</em> A pressure the player cannot see is a bug.
+</li>
+<li>It takes your <strong>weakest</strong> bordering province, and spends 2 army doing it, so one neighbour cannot steamroll month after month.
+</li>
+<li><strong>Measured, real time, passive player:</strong> warned at <strong>4 months</strong> of game time, first attacked at <strong>8 months</strong> (4:00 and 8:00 at 1x; 48 s and 96 s at 5x). Egypt 27 provinces → 26. The rule was tuned at "a passive player must be attackable within roughly eight to ten turns"; eight months is inside that. <strong>Re-measure, do not carry the number, after any change to growth, starting armies or the clock.</strong>
+</li>
 </ul>
 <h3>2.5 The screen</h3>
 <ul>
-<li>Top bar: flag chip, country name, and the player's own province count and value.</li>
-<li>Right card: the selected province — owner, garrison, value, my army, their army, region, population, leader, party — with RECRUIT and FORTIFY on your own ground and ATTACK on a neighbour's.</li>
-<li>Bottom bar: date, gold, army, provinces, and the speed controls at the right.</li>
-<li>Notice band, above the bottom bar: one line at a time, four seconds, and it is where every consequence is announced.</li>
-<li><strong>The card follows the selection every refresh.</strong> Deselect and it shows the country card, which is recomputed, so it cannot show numbers from an older month.</li>
-<li><strong>The panel is sized by its content</strong>, never a fixed height: the rows take their text height and the actions stack under them.</li>
-<li>Decorative overlays are <code>MOUSE_FILTER_IGNORE</code> (<code>mouse_filter = 2</code>) or they eat touches.</li>
+<li>Top bar: flag chip, country name, and the player's own province count and value.
+</li>
+<li>Right card: the selected province — owner, garrison, value, my army, their army, region, population, leader, party — with RECRUIT and FORTIFY on your own ground and ATTACK on a neighbour's.
+</li>
+<li>Bottom bar: date, gold, army, provinces, and the speed controls at the right.
+</li>
+<li>Notice band, above the bottom bar: one line at a time, four seconds, and it is where every consequence is announced.
+</li>
+<li><strong>The card follows the selection every refresh.</strong> Deselect and it shows the country card, which is recomputed, so it cannot show numbers from an older month.
+</li>
+<li><strong>The panel is sized by its content</strong>, never a fixed height: the rows take their text height and the actions stack under them.
+</li>
+<li>Decorative overlays are <code>MOUSE_FILTER_IGNORE</code> (<code>mouse_filter = 2</code>) or they eat touches.
+</li>
 </ul>
 <h3>2.6 The menu</h3>
 <p><code>scenes/MainMenu.tscn</code>: the skull background (cover-fit, <code>menu_closed.jpg</code> with <code>menu_open.jpg</code> crossfaded for the jaw), the bone frame, the carved title, the divider, four plaques.</p>
 <ul>
-<li><strong>The bone frame is its own element</strong>: <code>assets/menu/frame.png</code> (the source frame with the middle cut transparent) drawn as a <code>NinePatchRect</code> pinned to all four edges, corners scaled from screen height. <strong>The background is cover-fit, so a wide screen crops its top and bottom strips away — that is why the frame cannot live inside the background image.</strong> His phone is 2392x1080 (2.21:1) and it crops about 20% of a 16:9 image's height.</li>
-<li><strong>Title</strong>: stone shader inside the glyphs (<code>assets/shaders/stone.gdshader</code>), a chiselled light edge behind it, dark drop shadow under it, Playfair Display at 122 px, embolden 0.55.</li>
-<li><strong>Divider</strong>: two hairlines, a bright diamond on the axis, a smaller one either side, a tick at each end. Drawn, not a texture.</li>
-<li><strong>Plaques</strong>: <code>scripts/menu_plaque.gd</code>, a <code>Button</code> subclass that empties the theme's box and paints its own face: stone gradient, bevelled top and bottom edge, thin gold frame, gold corner brackets, and a <strong>gold lit state</strong> on hover, press or selection.</li>
-<li><strong>Composition (signed off 3:21, "Perfect for now")</strong>: WARS. centred on the panel axis, the four buttons stacked under it, the gap as it is. The axis is computed from the background as drawn, not from a fixed x, and clamped so the block stays on screen at narrow aspects.</li>
-<li>Buttons in order: NEW CAMPAIGN, LOAD, OPTIONS, EXIT. Load is disabled and dimmed when there is no save. Back on the menu needs two presses to quit.</li>
+<li><strong>The bone frame is its own element</strong>: <code>assets/menu/frame.png</code> (the source frame with the middle cut transparent) drawn as a <code>NinePatchRect</code> pinned to all four edges, corners scaled from screen height. <strong>The background is cover-fit, so a wide screen crops its top and bottom strips away — that is why the frame cannot live inside the background image.</strong> His phone is 2392x1080 (2.21:1) and it crops about 20% of a 16:9 image's height.
+</li>
+<li><strong>Title</strong>: stone shader inside the glyphs (<code>assets/shaders/stone.gdshader</code>), a chiselled light edge behind it, dark drop shadow under it, Playfair Display at 122 px, embolden 0.55.
+</li>
+<li><strong>Divider</strong>: two hairlines, a bright diamond on the axis, a smaller one either side, a tick at each end. Drawn, not a texture.
+</li>
+<li><strong>Plaques</strong>: <code>scripts/menu_plaque.gd</code>, a <code>Button</code> subclass that empties the theme's box and paints its own face: stone gradient, bevelled top and bottom edge, thin gold frame, gold corner brackets, and a <strong>gold lit state</strong> on hover, press or selection.
+</li>
+<li><strong>Composition (signed off 3:21, "Perfect for now")</strong>: WARS. centred on the panel axis, the four buttons stacked under it, the gap as it is. The axis is computed from the background as drawn, not from a fixed x, and clamped so the block stays on screen at narrow aspects.
+</li>
+<li>Buttons in order: NEW CAMPAIGN, LOAD, OPTIONS, EXIT. Load is disabled and dimmed when there is no save. Back on the menu needs two presses to quit.
+</li>
 </ul>
 <h3>2.7 The opening</h3>
 <p>Eagle → PRESENTS → WARS → menu, on the first launch only (<code>user://wars.cfg [opening] seen</code>). <code>--skip-opening</code> bypasses it. The crow lands with the menu. The Godot boot splash is off (<code>boot_splash/show_image=false</code>): a raw-export default is the first thing he sees, and it is part of why the old build did not read as a game.</p>
@@ -97,52 +129,84 @@ a { color: #e7d3a1; }
 <p>Menu theme: a quiet melody passed between instruments, cello and French horn, with a bowed bass pedal. The crow on the menu. Volume for music and crow in Options, in 10% steps, saved to <code>user://wars.cfg [audio]</code> and applied through the <code>Music</code> autoload.</p>
 <h3>2.9 Platform</h3>
 <ul>
-<li>Landscape, sensor (<code>display/window/handheld/orientation=4</code>; <strong>1 is PORTRAIT in Godot 4</strong>).</li>
-<li>Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.</li>
-<li>Base canvas 1920x1080, stretch <code>canvas_items</code>, aspect <code>expand</code>.</li>
-<li>Package <code>com.instinct.ironborders</code>, versionCode 349, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.</li>
-<li>Data files are not resources: the export needs <code>include_filter="data/*"</code> and every build should be checked with <code>unzip -l</code>.</li>
+<li>Landscape, sensor (<code>display/window/handheld/orientation=4</code>; <strong>1 is PORTRAIT in Godot 4</strong>).
+</li>
+<li>Immersive fullscreen, keep screen on, back button returns to the menu instead of quitting.
+</li>
+<li>Base canvas 1920x1080, stretch <code>canvas_items</code>, aspect <code>expand</code>.
+</li>
+<li>Package <code>com.instinct.ironborders</code>, versionCode 349, arm64 release, signed with the keystore that is <strong>not in this repo</strong> and must be backed up outside the sandbox.
+</li>
+<li>Data files are not resources: the export needs <code>include_filter="data/*"</code> and every build should be checked with <code>unzip -l</code>.
+</li>
 </ul>
 <hr>
 <h2>3. Decisions he made, in his words</h2>
 <ul>
-<li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.</li>
-<li><strong>The version scheme</strong> (04:10): <code>0.0.0.1</code> is everything before playable; <strong><code>0.0.1.0</code> is "when the game have become playable but still in testing"</strong>, and <em>"Like when campaign and gameplay actually works."</em> Do not name a build <code>0.0.1.0</code> until it is actually playable.</li>
-<li><strong>Landscape</strong> — he found the build locked to portrait; it was fixed and it stays landscape.</li>
-<li><em>"The game shouldn't be a turn based game."</em> (04:51) — real time with pause. <strong>Overrides the turn-based loop</strong>, which is why §2.3 is written as the clock.</li>
-<li><em>"Title and buttons only please."</em> (03:24, after "Copy these looks") — the menu restyle is the title and the buttons. <strong>The background does not change.</strong></li>
-<li><em>"Perfect for now."</em> (03:21) — the menu composition: centred block, that gap, those four buttons in that order. The restyle does not move them.</li>
-<li><em>"Send images of what you add everything"</em> — every change comes with a frame, and a frame that would look the same if the change had not been made is not evidence.</li>
-<li><em>"Make a bible for the game where everything added is stored and things to keep in mind is too and before you do anything you go back and make sure nothing contradicts the other."</em> (05:02) — this file, and the rule at the top of it.</li>
-<li><strong>Multiplayer is coming</strong> (05:01): <em>"the systems ready for it now, and setup later."</em> No netcode, but nothing that would have to be torn out. See §5.</li>
+<li><em>"No same version"</em> (1 Jan) — fixes ship as the <strong>same version number with the asset replaced in place</strong>, so it reinstalls over what he has. Never a second release for a fix.
+</li>
+<li><strong>The version scheme</strong> (04:10): <code>0.0.0.1</code> is everything before playable; <strong><code>0.0.1.0</code> is "when the game have become playable but still in testing"</strong>, and <em>"Like when campaign and gameplay actually works."</em> Do not name a build <code>0.0.1.0</code> until it is actually playable.
+</li>
+<li><strong>Landscape</strong> — he found the build locked to portrait; it was fixed and it stays landscape.
+</li>
+<li><em>"The game shouldn't be a turn based game."</em> (04:51) — real time with pause. <strong>Overrides the turn-based loop</strong>, which is why §2.3 is written as the clock.
+</li>
+<li><em>"Title and buttons only please."</em> (03:24, after "Copy these looks") — the menu restyle is the title and the buttons. <strong>The background does not change.</strong>
+</li>
+<li><em>"Perfect for now."</em> (03:21) — the menu composition: centred block, that gap, those four buttons in that order. The restyle does not move them.
+</li>
+<li><em>"Send images of what you add everything"</em> — every change comes with a frame, and a frame that would look the same if the change had not been made is not evidence.
+</li>
+<li><em>"Make a bible for the game where everything added is stored and things to keep in mind is too and before you do anything you go back and make sure nothing contradicts the other."</em> (05:02) — this file, and the rule at the top of it.
+</li>
+<li><strong>Multiplayer is coming</strong> (05:01): <em>"the systems ready for it now, and setup later."</em> No netcode, but nothing that would have to be torn out. See §5.
+</li>
 </ul>
 <hr>
 <h2>4. Things to keep in mind</h2>
 <ul>
-<li><strong>Anchors, never fixed pixels.</strong> The picker was laid out for 1920 and broke at 2392; the label guard was a 72 px constant and a name crossed the top bar. Both were the same mistake. Read the thing you need from the thing that owns it.</li>
-<li><strong>Prove every layout at 2392x1080 and at 1280x720.</strong> His phone is 2392x1080. The last two layout faults were both aspect faults.</li>
-<li><strong>A number the UI caches will disagree with the source.</strong> The stale-card bug was exactly that, and in multiplayer it is fatal. The state is the only place a number lives; the card and the bars read it.</li>
-<li><strong>A check that reads a property back from the thing it just set reports success while the screen is wrong.</strong> The frame is the only proof. Screenshot, render or read the pixels.</li>
-<li><strong>Decorative overlays eat touches.</strong> <code>mouse_filter = 2</code> on anything laid over a control.</li>
-<li><strong>Reachability is not the same as working.</strong> The AI fired when forced and could never fire in a normal game; both facts had to be measured before it was real.</li>
-<li><strong>Never invent a value to fill the screen.</strong> "not in the data yet" is the honest answer.</li>
-<li><strong>The old APK is the only copy of the data.</strong> Do not delete <code>wars-1.13.255.apk</code>.</li>
-<li><strong>The keystore is not in the repo and never goes in it.</strong> Losing it means every future build is a different app that cannot install over his.</li>
-<li><strong>Frames go through the parent.</strong> Publishing is the engine lane's; the build crosses as parts with every hash checked.</li>
+<li><strong>Anchors, never fixed pixels.</strong> The picker was laid out for 1920 and broke at 2392; the label guard was a 72 px constant and a name crossed the top bar. Both were the same mistake. Read the thing you need from the thing that owns it.
+</li>
+<li><strong>Prove every layout at 2392x1080 and at 1280x720.</strong> His phone is 2392x1080. The last two layout faults were both aspect faults.
+</li>
+<li><strong>A number the UI caches will disagree with the source.</strong> The stale-card bug was exactly that, and in multiplayer it is fatal. The state is the only place a number lives; the card and the bars read it.
+</li>
+<li><strong>A check that reads a property back from the thing it just set reports success while the screen is wrong.</strong> The frame is the only proof. Screenshot, render or read the pixels.
+</li>
+<li><strong>Decorative overlays eat touches.</strong> <code>mouse_filter = 2</code> on anything laid over a control.
+</li>
+<li><strong>Reachability is not the same as working.</strong> The AI fired when forced and could never fire in a normal game; both facts had to be measured before it was real.
+</li>
+<li><strong>Never invent a value to fill the screen.</strong> "not in the data yet" is the honest answer.
+</li>
+<li><strong>The old APK is the only copy of the data.</strong> Do not delete <code>wars-1.13.255.apk</code>.
+</li>
+<li><strong>The keystore is not in the repo and never goes in it.</strong> Losing it means every future build is a different app that cannot install over his.
+</li>
+<li><strong>Frames go through the parent.</strong> Publishing is the engine lane's; the build crosses as parts with every hash checked.
+</li>
 </ul>
 <hr>
 <h2>5. Open questions and work not done</h2>
 <ul>
-<li><strong>Multiplayer readiness (asked 05:01, in progress).</strong> Three things, none of them netcode:</li>
+<li><strong>Multiplayer readiness (asked 05:01, in progress).</strong> Three things, none of them netcode:
 <ol>
-<li><strong>Every player action is a command, not a mutation</strong> — recruit, fortify, attack, speed each become a value consumed by one <code>apply_command(state, cmd)</code>. No button handler writes state.</li>
-<li><strong>A fixed tick with a seeded RNG in the state</strong>, so the same seed and the same command list produce the same result. 1x/2x/5x then means ticks per second, not a different simulation.</li>
-<li><strong>One serialisable snapshot</strong> — every province, army, country, the tick, the seed and the generator's position — which is the save file <em>and</em> the sync payload. Status: <strong>the clock, the fixed tick and the command layer are in.</strong> The simulation advances in fixed slices (<code>TICK = 0.25</code> game seconds) and speed chooses how many run per real second, never how much time each covers; the generator lives in the state (<code>rng</code>), seeded when a campaign starts and saved with its position; every action is a command consumed by <code>apply_command</code>. <strong>The single snapshot is not done</strong>: the save carries the whole simulation but the card and the bars still read the campaign's own fields rather than one canonical object. A month is 240 ticks, and 240 x (1/240) does not land on 1.0 in binary, so the income and army fractions are banked with a tolerance - without it the player's army arrives a month late and the AI's edge opens a month early, which moves the whole squeeze. (This was caught by re-measuring: the tick refactor moved the warning from 4 months to 1 and the attack from 8 to 4 until the tolerance was added.) — <code>apply_command(cmd)</code> in <code>scripts/campaign.gd</code> consumes <code>recruit</code>, <code>fortify</code>, <code>attack</code>, <code>ai_take</code> and <code>speed</code>, each carrying the game time it was issued at, and no button handler writes state any more. <strong>The fixed tick and the single snapshot are not done</strong>: the clock is a per-frame accumulator, the attack roll is seeded from the date rather than from a generator held in the state, and the card and bars still read the campaign's own fields.</li>
-<li><strong>Leader and party are empty</strong> until there is 1936 data for them.</li>
-<li><strong>The picker's National Spirit slots are empty</strong>, and there is no ideology or government data.</li>
-<li><strong>Nothing has been verified by the playtester since the three defects</strong> were fixed, and no build has the clock in it.</li>
-<li><strong>A month at 1x is 60 seconds.</strong> If that reads as slow in the hand, the number to change is <code>MONTH_SECONDS</code>; the rule itself does not depend on it.</li>
-</ul>
+<li><strong>Every player action is a command, not a mutation</strong> — recruit, fortify, attack, speed each become a value consumed by one <code>apply_command(state, cmd)</code>. No button handler writes state.
+</li>
+<li><strong>A fixed tick with a seeded RNG in the state</strong>, so the same seed and the same command list produce the same result. 1x/2x/5x then means ticks per second, not a different simulation.
+</li>
+<li><strong>One serialisable snapshot</strong> — every province, army, country, the tick, the seed and the generator's position — which is the save file <em>and</em> the sync payload. Status: <strong>the clock, the fixed tick and the command layer are in.</strong> The simulation advances in fixed slices (<code>TICK = 0.25</code> game seconds) and speed chooses how many run per real second, never how much time each covers; the generator lives in the state (<code>rng</code>), seeded when a campaign starts and saved with its position; every action is a command consumed by <code>apply_command</code>. <strong>The single snapshot is not done</strong>: the save carries the whole simulation but the card and the bars still read the campaign's own fields rather than one canonical object. A month is 240 ticks, and 240 x (1/240) does not land on 1.0 in binary, so the income and army fractions are banked with a tolerance - without it the player's army arrives a month late and the AI's edge opens a month early, which moves the whole squeeze. (This was caught by re-measuring: the tick refactor moved the warning from 4 months to 1 and the attack from 8 to 4 until the tolerance was added.) — <code>apply_command(cmd)</code> in <code>scripts/campaign.gd</code> consumes <code>recruit</code>, <code>fortify</code>, <code>attack</code>, <code>ai_take</code> and <code>speed</code>, each carrying the game time it was issued at, and no button handler writes state any more. <strong>The fixed tick and the single snapshot are not done</strong>: the clock is a per-frame accumulator, the attack roll is seeded from the date rather than from a generator held in the state, and the card and bars still read the campaign's own fields.
+</li>
 </ol>
+</li>
+<li><strong>Leader and party are empty</strong> until there is 1936 data for them.
+</li>
+<li><strong>The picker's National Spirit slots are empty</strong>, and there is no ideology or government data.
+</li>
+<li><strong>Nothing has been verified by the playtester since the three defects</strong> were fixed, and no build has the clock in it.
+</li>
+<li><strong>A month at 1x is 60 seconds.</strong> If that reads as slow in the hand, the number to change is <code>MONTH_SECONDS</code>; the rule itself does not depend on it.
+</li>
+</ul>
 </main></body>
 </html>
