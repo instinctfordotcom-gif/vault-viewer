@@ -1,3 +1,3 @@
-Name your state, and the organisations now judge you rather than the countries you took ground from.
-Name your state, and the doors judge you
+Found a communist state, a fascist one, a liberal one or a monarchy, and the 1936 organisations judge the state you are founding rather than the countries you took the ground from.
+Found a communist, fascist or liberal state
 countries=149 provinces=4135 value=17908 verified=3964 both=3714
