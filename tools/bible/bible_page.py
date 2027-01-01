@@ -19,9 +19,21 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "bible
 
 def inline(text: str) -> str:
     text = html.escape(text, quote=False)
+    # CODE SPANS ARE PROTECTED BEFORE THE EMPHASIS PASSES. A literal ** inside backticks is not a
+    # bold delimiter, and the bible is a document about a codebase: it will contain code containing
+    # asterisks. A bold match that pairs with one of those swallows the rest of the bullet, which is
+    # a paragraph silently lost rather than an error shown. Stash the code spans, format the text,
+    # put them back.
+    spans: list[str] = []
+
+    def stash(m: "re.Match[str]") -> str:
+        spans.append(m.group(1))
+        return "\x00%d\x00" % (len(spans) - 1)
+
+    text = re.sub(r"`([^`]+?)`", stash, text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", text)
-    text = re.sub(r"`([^`]+?)`", r"<code>\1</code>", text)
+    text = re.sub(r"\x00(\d+)\x00", lambda m: "<code>" + spans[int(m.group(1))] + "</code>", text)
     return text
 
 

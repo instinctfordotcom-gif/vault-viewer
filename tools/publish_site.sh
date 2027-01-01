@@ -42,6 +42,25 @@ if [ "$BYTES" -lt "$MIN_BYTES" ]; then
 	echo "FAIL: the render is $BYTES bytes, under the $MIN_BYTES floor - a fragment is not a page" >&2
 	exit 1
 fi
+# A LITERAL ** IN THE OUTPUT IS A LOST PARAGRAPH. The byte floor cleared two bad renders tonight;
+# this check would have caught both. Asterisks inside a code span are legitimate (the bible is a
+# document about a codebase), so they are stripped before the test rather than the test being softened.
+if ! python3 - "$TMP" <<'STARS'
+import re, sys
+page = open(sys.argv[1], encoding="utf-8").read()
+text = re.sub(r"<pre>.*?</pre>", "", page, flags=re.S)
+text = re.sub(r"<code>.*?</code>", "", text, flags=re.S)
+bad = [i for i in range(len(text)) if text.startswith("**", i)]
+if bad:
+    print("FAIL: %d literal ** outside a code span - emphasis that did not render" % len(bad))
+    print("      first at: ...%s..." % re.sub(r"\s+", " ", text[max(0, bad[0] - 90):bad[0] + 90]))
+    sys.exit(1)
+STARS
+then
+	echo "FAIL: the render has literal ** outside a code span - refusing to publish" >&2
+	exit 1
+fi
+
 mkdir -p "$(dirname "$OUT")"
 cp "$TMP" "$OUT"
 echo "bible: $OUT rendered from $BIBLE_MD ($BYTES bytes)"
