@@ -166,6 +166,55 @@ a { color: #e7d3a1; }
 <p>Eagle → PRESENTS → WARS → menu, on the first launch only (<code>user://wars.cfg [opening] seen</code>). <code>--skip-opening</code> bypasses it. The crow lands with the menu. The Godot boot splash is off (<code>boot_splash/show_image=false</code>): a raw-export default is the first thing he sees, and it is part of why the old build did not read as a game.</p>
 <h3 id="s2-8">2.8 Audio</h3>
 <p>Menu theme: a quiet melody passed between instruments, cello and French horn, with a bowed bass pedal. The crow on the menu. Volume for music and crow in Options, in 10% steps, saved to <code>user://wars.cfg [audio]</code> and applied through the <code>Music</code> autoload.</p>
+<h3 id="s2-10">2.10 How a campaign ends — <strong>designed, not built, awaiting his word</strong></h3>
+<p><strong>The game has no result.</strong> It runs until the player stops, so nothing is at stake except the ground itself. <strong>Every number below is open. None of them is decided and none should be guessed into code.</strong></p>
+<h4 id="s2-10-1">2.10.1 What winning is, and whether it is the same for Egypt as for Germany</h4>
+<p><strong>The test is the same for every country; the target is not a number, it is your own start.</strong> That is the only way one rule can be honest for Egypt (27 provinces, value 113, two real neighbours with armies) and for Germany (a great power with a dozen borders). A fixed "hold 40 provinces" is either trivial for Germany or impossible for Egypt, and it is the shallow condition that makes a strategy game feel like a checklist.</p>
+<p><strong>So a campaign is scored on two of the three things the state already tracks, against where the campaign began:</strong></p>
+<ul>
+<li><strong>Ground</strong> - value held now against value held on day one.
+</li>
+<li><strong>Consent</strong> - will now against will on day one.
+</li>
+<li><strong>Time</strong> is the third, and it is the end date, not a score.
+</li>
+</ul>
+<p><strong>And the result is a rank, not a threshold: where you finished among every state on the map by growth in value.</strong> A threshold can be reached by accident - take one province in the first month, sit still for nine years, and "ahead of your start" is true. A rank cannot: it compares you to what everyone else did with the same years. <strong>That is also the answer to the passive-player question in 2.10.4.</strong></p>
+<p><em>Open: how many places count as a victory, whether rank is by value growth alone or by growth and consent together, and whether the AI needs to grow among itself for the rank to mean anything in a long campaign - today it only takes ground from the player.</em></p>
+<h4 id="s2-10-2">2.10.2 What losing is, beyond having no provinces</h4>
+<p>A country can be cut to a rump here and keep playing, and that is a real state that needs a real ending. Three ways to lose, and only the first exists today:</p>
+<ul>
+<li><strong>Conquest</strong> - no provinces. The campaign is over and the result screen says so.
+</li>
+<li><strong>Collapse</strong> - will reaches zero and stays there. Will starts at 100, falls 2 for every province lost and rises 1 for every province taken, so <strong>it is the one number that records how much of the country's consent the war has spent.</strong> At zero the government has lost the country and the campaign ends without the last province being taken. <em>Open: whether zero for a month is enough, or it must be held.</em>
+</li>
+<li><strong>Capitulation</strong> - the capital is lost and value stays below a share of the starting value for a sustained period. This is the "losing but not yet dead" state made real: the war is lost while provinces remain. <em>Open: the share and the period.</em>
+</li>
+</ul>
+<p><strong>A rump is not an ending by itself, and the loop already says why:</strong> every province lost costs will and nothing restores it except taking ground. A country reduced to five provinces is a country that must attack to live, which is the game.</p>
+<h4 id="s2-10-3">2.10.3 Whether losing is done to him or by him</h4>
+<p><strong>Both, and the design is incomplete without the second.</strong></p>
+<ul>
+<li><strong>Done to him:</strong> conquest and capitulation. These are the neighbours' work.
+</li>
+<li><strong>Done by him:</strong> <strong>will is spent by his own aggression.</strong> Today attacking costs gold and army and <em>earns</em> will; the open proposal is that launching a war costs will as well as earning it when it succeeds, so a player who overreaches can lose the country's consent while winning the map. That is what makes losing something a player does rather than something that only happens to him. <em>Open: whether aggression costs will at all, and what it costs.</em>
+</li>
+</ul>
+<p><strong>Without that, the only way to lose is to be beaten, and a player who is never beaten is playing a sandbox with a clock.</strong></p>
+<h4 id="s2-10-4">2.10.4 What stops a passive player winning</h4>
+<p><strong>This is the condition the design has to pass, and it is testable in the existing regression run.</strong> A passive player must never end in victory. Three things stop it:</p>
+<ul>
+<li><strong>Ground is not passive.</strong> Value is the ground, and the AI takes ground from a passive player - measured: warned at 4 months, first attacked at 8, 27 provinces to 19 in two years. A player who does nothing ends <em>below</em> his start, so the ground half of 2.10.1 is already out of reach.
+</li>
+<li><strong>Consent is not passive either.</strong> Every province lost costs will, and the passive run ends at 84 from 100.
+</li>
+<li><strong>And the result is a rank, not a threshold</strong>, so even a small early gain that is then defended for nine years does not read as a victory if everyone else grew more.
+</li>
+</ul>
+<p><strong>The acceptance test, in the same form as every other one in this file:</strong> run the passive regression to the end date and the result must be <strong>defeat or survival, never victory</strong>; run an active game that takes ground and it must be <strong>possible</strong> to reach victory. If a passive run can end in victory, the condition is wrong, not the numbers.</p>
+<h4 id="s2-10-5">2.10.5 The result screen</h4>
+<p><strong>One sentence naming which result happened and the date, with the numbers behind it</strong> - value and provinces against the start, will against the start, and the rank. A campaign that ends without saying why is the same as one that never ended.</p>
+<p><strong>Not in it:</strong> campaigns as goals (§8), historical objectives, and any reward for winning beyond the result screen. Those are designed elsewhere and stay unbuilt.</p>
 <h3 id="s2-9">2.9 Platform</h3>
 <ul>
 <li>Landscape, sensor (<code>display/window/handheld/orientation=4</code>; <strong>1 is PORTRAIT in Godot 4</strong>).
@@ -347,6 +396,8 @@ a { color: #e7d3a1; }
 </ul>
 <p><strong>In the state:</strong> <code>historical</code>, false by default, saved with everything else. <strong>Nothing reads it yet.</strong></p>
 <h2 id="s10">10. The 1936 world is a modern map — and a country is a grouping</h2>
+<p><strong>His decision, 05:55: "Don't use a modern map on a ww2 campaign."</strong> So the modern political map is <strong>not acceptable</strong> for the 1936 campaign. The fix is the one below and only that one: <strong>the 4,132 provinces and their internal borders stay exactly as they are</strong> (they are real, and <code>map.bin</code> is not touched), <strong>the countries are regrouped</strong> into whoever held that ground in 1936. A separate lane is researching the country table - every modern country to its 1936 owner, plus the dozen places where a 1936 border cuts through a modern one (Alsace, the Sudetenland, eastern Poland, East Prussia, Memel, the Saar).</p>
+<p><strong>The open decision, and it is his to make: colonies.</strong> Once the colonies sit inside their metropole (British India inside Britain, French Indochina inside France), <strong>the playable country count falls from 175 to roughly 60.</strong> Whether that is what he wants - a 1936 world of about sixty playable states - or whether the colonies stand alone as their own entries, has not been answered. It changes the feel of the map more than any other single decision in this section, and nothing should be built on the grouping until it is answered.</p>
 <p><strong>The finding, counted from <code>data/world.json</code>:</strong> 175 countries, <strong>4,132 provinces, 17,908 total value</strong> — and <strong>79 of the 175 entries did not exist as sovereign states in 1936</strong>, while <strong>three of the biggest 1936 actors do not exist at all</strong>: the USSR, Czechoslovakia and Yugoslavia. The errors run both ways. This is a fact about the campaign data, not a bug in the engine.</p>
 <p><strong>The rule, decided 05:40: a country is a grouping over provinces, defined by the campaign, not a fact about the map.</strong></p>
 <ul>
@@ -400,6 +451,20 @@ a { color: #e7d3a1; }
 </ul>
 <h2 id="s12">12. Open questions and work not done</h2>
 <ul>
+<li><strong>The milestone is <code>0.0.1.0</code>: the main solo game playable.</strong> His words, 05:57: <em>"start updating the game now till we reach our goal 0.0.1.0 where the main solo game starts to be playable"</em>. Five things, in this order, and nothing else until they are done:
+<ol>
+<li><strong>The 1936 map</strong> - the country regrouping in §10, applied against the province ids once the research lane's table lands. Nothing else on this list is worth much on a modern map.
+</li>
+<li><strong>A campaign that ends</strong> - win and lose conditions, so a game has a result instead of running until the player stops. <strong>Designed in §2.10 and waiting on his word:</strong> three ways to lose (conquest, collapse on will, capitulation after losing the capital), three results at the end (victory, survival, defeat) and a result screen that says which and why. The numbers in it are open on purpose. This is the biggest thing missing.
+</li>
+<li><strong>The screen holding</strong> - cards, labels and bars all reading the state. Mostly done; the country card and the map names are in the build.
+</li>
+<li><strong>Save and load through the menu, checked properly</strong> - with a check that can fail, proven by making it fail. The <code>snapshot()</code> bug meant no save check in this build could have caught a bad restore until it was found.
+</li>
+<li><strong>The AI</strong> - it attacks, it takes ground, and it reacts to what the player does rather than only to what it was given at the start. <strong>Not in <code>0.0.1.0</code>:</strong> multiplayer, Founding, achievements, any campaign other than 1936, and the routes. Those stay designed. They are not to be built because they are more interesting than win conditions.
+</li>
+</ol>
+</li>
 <li><strong>Multiplayer readiness (asked 05:01, in progress).</strong> Three things, none of them netcode:
 <ol>
 <li><strong>Every player action is a command, not a mutation</strong> — recruit, fortify, attack, speed each become a value consumed by one <code>apply_command(state, cmd)</code>. No button handler writes state.
@@ -538,6 +603,6 @@ a { color: #e7d3a1; }
 <li><strong>How Founding interacts with the campaign and historical modes</strong>, which start you as an existing country.
 </li>
 </ul>
-<p class="src">Generated from the game's own notes at commit <code>489ff45</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
+<p class="src">Generated from the game's own notes at commit <code>cd0ec88</code>, 2027-01-01. This page is rebuilt from that file on every publish; if the game has moved on, this is behind it.</p>
 </main></body>
 </html>
