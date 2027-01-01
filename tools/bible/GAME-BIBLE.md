@@ -363,6 +363,12 @@ the result screen. Those are designed elsewhere and stay unbuilt.
 
 ### 2.11 Events, and where an annexation row sits
 
+**The table holds 658 events from 1936 onward** - leaders changing on their real dates, countries annexed,
+wars starting when they started. **That count is the events lane's, not a measurement: the shipped APK
+carries the events as Godot translation resources with the messages hashed, so the build cannot be
+re-counted from the artifact.** It is here because a reader of the bible wants to know how much is in
+there. **It is not on the install page, where a number nobody can check does not belong.**
+
 **An annex effect moves the provinces of the row's own country, so a row on the annexer runs the map
 backwards - and nothing errors.** Twenty-one of the thirty-nine annex rows in the event table sat on
 the annexer: **Germany's Anschluss would have moved German ground to Austria.** The row belongs to
@@ -636,6 +642,10 @@ until he says.** Naming what would need to move behind the campaign boundary is 
 when it is time: the world map, the province values, the populations, the borders.
 
 ## 9. Historical and non-historical — designed, not built
+
+**Status on 1 January 2027: the historical side ships.** Events, leaders on their real dates and
+annexations through the same operation as a conquest are in the build; **the AI is not, so the world
+follows the calendar and does not yet act on its own.** Everything below describes the design.
 
 **His words, 05:40: "the game will either be set to historical game mode where ai attacks based
 on history or non historical which is random."**
