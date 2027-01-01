@@ -1,3 +1,3 @@
-The picker takes a name and lets you found a communist, fascist, liberal or monarchist state, and the 1936 organisations judge the state you found rather than the countries you took the ground from. A founded country starts unrecognised and has to survive until the world accepts it.
-Name it, found it, survive to be accepted
+A founded country's card now shows how much of the world recognises it - "Recognised 3 of 8" - counting states that have actually recognised you, and it disappears once the claims lift.
+The card shows who recognises you
 countries=149 provinces=4135 value=17908 verified=3964 both=3714
