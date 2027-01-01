@@ -444,6 +444,11 @@ p.write_text("\n".join(lines + [line3]) + "\n", encoding="utf-8")
 write_page(" %d countries and %s provinces as they stood on 1 January 1936."
            % (countries, format(provinces, ",")))
 print("map count: " + line3 + " (measured from assets/data/world-1936.json inside the shipped APK)")
+# THE CHANGELOG'S OWN HEADLINE IS A COUNT OF ITS OWN ENTRIES. "All 188 builds" was typed beside a list
+# that could hold any number; counting the entries makes the sentence true by construction.
+entries = pathlib.Path(page).read_text(encoding="utf-8").count("<details")
+fill_id(page, "update-count", str(entries))
+print("update count: %d entries in the changelog list" % entries)
 MAPCOUNT
 then :; else echo "FAIL: the map count could not be settled - refusing to publish" >&2; exit 1; fi
 

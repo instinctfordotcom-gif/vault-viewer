@@ -1,3 +1,3 @@
-The picker and the campaign now name the same neighbours: Poland reads its full seven on both, including Latvia and the Free City of Danzig. The two cards had been building the border list in two different places and only one of them knew about the map's historical borders, so the map drew a border, the campaign card named it and the picker card did not - on the same screen. One list now, computed once. Poland's population reads its 1936 figure, 33,800,000, and the ATTACK button no longer appears on a province where it cannot be used.
-One border list now, on both cards
-countries=149 provinces=4133 value=17908 verified=3960 both=3714
+Poland and Latvia share a real border now, and so do Manchukuo and Mongolia - two slivers of ground moved to the country that held them in 1936, and a Manchukuo army can cross and take Dornod. 4,135 provinces.
+Poland-Latvia and Manchukuo-Mongolia now meet
+countries=149 provinces=4135 value=17908 verified=3964 both=3714
