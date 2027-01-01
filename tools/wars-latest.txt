@@ -1,3 +1,3 @@
-Ten more provinces read as places now instead of compass points, and no card can print the word None where a name should be.
-Ten more provinces read as places
+You can found a country now. Take ten provinces from whoever you like, watch what it costs you in claimants, and see which of the 1936 organisations will have you. Then run it.
+Found a country from ten provinces
 countries=149 provinces=4135 value=17908 verified=3964 both=3714
