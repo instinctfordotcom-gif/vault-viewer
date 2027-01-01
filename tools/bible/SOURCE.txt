@@ -1,4 +1,4 @@
-c65608a
+d9524ea
 2027-01-01
-sha256=ec5608d0a066
+sha256=ff8c1d822c22
 repo=site
