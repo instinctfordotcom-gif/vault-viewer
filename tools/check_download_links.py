@@ -80,7 +80,7 @@ def main():
     args = sys.argv[1:]
     base = "https://instinctfordotcom-gif.github.io/vault-viewer"
     pages = []
-    await_pair = None
+    await_pairs = []
     i = 0
     while i < len(args):
         if args[i] == "--base":
@@ -90,11 +90,11 @@ def main():
         elif args[i] == "--await":
             # local_path=page_path: the served page must match the file about to be published
             local, _, rel = args[i + 1].partition("=")
-            await_pair = (local, rel); i += 2
+            await_pairs.append((local, rel)); i += 2
         else:
             sys.exit("usage: check_download_links.py [--base URL] [--page path]... [--await local=path]")
 
-    if await_pair:
+    for await_pair in await_pairs:
         local, rel = await_pair
         want = hashlib.sha256(pathlib.Path(local).read_bytes()).hexdigest()
         deadline, got = time.time() + 120, None
@@ -118,6 +118,13 @@ def main():
 
     for page in pages:
         url = "%s/%s?cb=%d" % (base, page, int(time.time() * 1000))
+        code = status(url)
+        if code != "200":
+            # A MISSING PAGE IS NOT A PAGE WITH NOTHING TO CHECK. A 404 body has no links in it, and reading
+            # that as "nothing checked" would let a page that does not exist pass the gate.
+            bad.append("%s: the page answered HTTP %s, so it is not being served and its download links "
+                       "are unknown" % (page, code))
+            continue
         html = curl_text(url)
         if html is None:
             bad.append("%s: the page could not be fetched, so its download links are unknown" % page)

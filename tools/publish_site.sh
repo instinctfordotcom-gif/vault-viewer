@@ -505,7 +505,8 @@ GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostK
 # SERVED page, not the copy in the repo, and it waits for the served copy to match what was just pushed rather
 # than checking the previous version. A page with no download link is reported as nothing checked, never green.
 if ! python3 tools/check_download_links.py --await wars/index.html=wars/index.html \
-	--page wars/index.html --page kin.html --page sleeve/index.html --page index.html
+	--await ironrun/index.html=ironrun/index.html \
+	--page wars/index.html --page ironrun/index.html --page kin.html --page sleeve/index.html --page index.html
 then
 	echo "FAIL: the publish is NOT finished - a served page carries a download link that does not download." >&2
 	exit 1
