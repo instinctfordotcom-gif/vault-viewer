@@ -528,12 +528,22 @@ print("version: page states build %s (versionCode %s), read out of the APK's own
 VERSIONBIND
 then :; else echo "FAIL: the version number could not be bound to the APK - refusing to publish" >&2; exit 1; fi
 
+# THE IRON RUN PAGE IS BOUND THE SAME WAY, by tools/bind_ironrun.py: versionCode, versionName, byte size
+# and both hash places come out of the APK and the page is read back afterwards. Set IRONRUN_APK to the
+# file being served; unset means no Iron Run publish is in this run, which is normal for a Wars-only publish.
+if [ -n "${IRONRUN_APK:-}" ]; then
+	if ! python3 tools/bind_ironrun.py ironrun/index.html "$IRONRUN_APK"; then
+		echo "FAIL: the Iron Run page could not be bound to $IRONRUN_APK - refusing to publish" >&2
+		exit 1
+	fi
+fi
+
 if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # wars/index.html is staged too: the bible is linked from the Wars page, and the two are published
 # by this one run so the link and the page it points at can never be out of step.
 # The pipeline versions itself: a gate that only exists in one working copy is a gate the next
 # clone does not have.
-git add -A tools/bible tools/publish_site.sh tools/check_download_links.py tools/extract_icons.sh tools/BUILD-NOTES.md ironrun "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
+git add -A tools/bible tools/publish_site.sh tools/bind_ironrun.py tools/check_download_links.py tools/extract_icons.sh tools/BUILD-NOTES.md ironrun "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
