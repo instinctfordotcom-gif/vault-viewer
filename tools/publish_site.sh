@@ -489,6 +489,45 @@ else:
 MAPCOUNT
 then :; else echo "FAIL: the map count could not be settled - refusing to publish" >&2; exit 1; fi
 
+# THE VERSION ON THE PAGE IS THE VERSION IN THE FILE, and it is read out of the binary manifest rather than
+# typed. The byte size and both hash halves were bound at publish years ago; the version number was still two
+# typed digits in two places, which is the same class of fault as the mistyped hash suffix - a page can state a
+# version the button does not serve and nothing notices. So: fill both places from the APK, then read the page
+# back and refuse if it still disagrees with the file. A pattern that is missing is a failure, not a shrug,
+# because a page whose version cannot be found cannot be checked at all.
+if python3 - wars/index.html "$WARS_APK" <<'VERSIONBIND'
+import pathlib, re, sys
+sys.path.insert(0, "tools/bible")
+from derive import axml_versions
+
+page, apk = sys.argv[1], sys.argv[2]
+code, name = axml_versions(apk)
+src = pathlib.Path(page).read_text(encoding="utf-8")
+
+def fill(pattern, build, label):
+    global src
+    new, n = re.subn(pattern, build, src)
+    if n != 1:
+        sys.exit("FAIL: the page has no single %s to fill - it cannot be checked against the APK" % label)
+    src = new
+
+fill(r"(Install Wars build )\d+", lambda m: m.group(1) + str(code), "button label")
+fill(r"(version code <b>)\d+(</b>)", lambda m: m.group(1) + str(code) + m.group(2), "version code in the facts line")
+pathlib.Path(page).write_text(src, encoding="utf-8")
+
+back = pathlib.Path(page).read_text(encoding="utf-8")
+label = re.search(r"Install Wars build (\d+)", back)
+facts = re.search(r"version code <b>(\d+)</b>", back)
+if not label or not facts:
+    sys.exit("FAIL: the page lost its version number between filling and reading it back")
+if label.group(1) != str(code) or facts.group(1) != str(code):
+    sys.exit("FAIL: the page says build %s and version code %s but the APK is versionCode %s - refusing to "
+             "publish a page that names a build the button does not serve"
+             % (label.group(1), facts.group(1), code))
+print("version: page states build %s (versionCode %s), read out of the APK's own manifest" % (code, code))
+VERSIONBIND
+then :; else echo "FAIL: the version number could not be bound to the APK - refusing to publish" >&2; exit 1; fi
+
 if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # wars/index.html is staged too: the bible is linked from the Wars page, and the two are published
 # by this one run so the link and the page it points at can never be out of step.
