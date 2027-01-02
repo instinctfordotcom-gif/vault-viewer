@@ -66,17 +66,17 @@ a{color:#d8e86a}
     <h1>KILL THOSE NAZIS</h1>
     <p class="how"><b>A side-scrolling run-and-gun in the shape of Contra:</b> your left thumb moves, your right thumb jumps and fires, and the buttons sit where your thumbs already are. Two stages are in the build. Stage 1 now runs end to end, from the landing to the gate gun.</p>
     <div class="installbox">
-      <a class="btn" href="https://github.com/instinctfordotcom-gif/vault-viewer/releases/download/ironrun-0.1.18/IronRun-0.1.18.apk" download>Install Kill Those Nazis build 19</a>
+      <a class="btn" href="https://github.com/instinctfordotcom-gif/vault-viewer/releases/download/ironrun-0.1.19/IronRun-0.1.19.apk" download>Install Kill Those Nazis build 20</a>
       <span class="stamp">first playable</span>
     </div>
     <div class="facts">
-      <span><b>34,336,076 bytes</b></span><span>Android 6.0+</span><span>arm64</span><span>landscape</span>
-      <span>build <b>0.1.18</b> &middot; version code <b>19</b> &middot; Godot 4</span>
-      <span>sha256 <b>75914ee2&hellip;247eb192</b></span>
+      <span><b>34,352,512 bytes</b></span><span>Android 6.0+</span><span>arm64</span><span>landscape</span>
+      <span>build <b>0.1.19</b> &middot; version code <b>20</b> &middot; Godot 4</span>
+      <span>sha256 <b>7098d785&hellip;d2c77cb5</b></span>
     </div>
-    <p class="latest" id="latest-change">The markings switch works again.</p>
+    <p class="latest" id="latest-change">Water kills on contact.</p>
 
-    <div class="note">The build passed its engine checks. The pictures below are from build 0.1.8, the last build they were taken from; this page describes 0.1.18. If it stops unexpectedly, a log is worth more than a description.</div>
+    <div class="note">The build passed its engine checks. The pictures below are from build 0.1.8, the last build they were taken from, except the drowning frame, which is from this build; this page describes 0.1.19. If it stops unexpectedly, a log is worth more than a description.</div>
   </header>
 
   <section class="about">
@@ -97,6 +97,10 @@ a{color:#d8e86a}
   <section class="photos">
     <h2>Pictures</h2>
     <div class="grid">
+      <figure>
+        <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-019-drown.png" alt="The player under the surface of a jungle pool in build 0.1.19: the water plane is drawn over him, the score runs across the top, the weapon sits top right, and there is no health bar and no pips while he drowns.">
+        <figcaption>Water is a hazard now, not a swim. This is the game's own drowning frame from build 0.1.19: the water draws in front of him once he is in the pool, the health bar and the pips are gone for the death beat and the tint carries it. Frame from build 0.1.19.</figcaption>
+      </figure>
       <figure>
         <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-phone.png" alt="The opening of the stage on a wide phone-shaped screen, 2340 by 1080: the player in a red headband on a platform above the jungle floor, a soldier and a health crate below, a turret and a gun emplacement to the right, the sun low over the hills, and the controls on screen - a movement stick bottom left, JUMP and FIRE buttons bottom right, three lives top left, the score 000000 top centre and RIFLE top right.">
         <figcaption>The stage at 2340 by 1080, the shape of his phone: the map reaches both edges with no letterbox and no band down the side, three lives top left, the score across the top, the weapon top right, and the controls where his thumbs are. Frame from build 0.1.8.</figcaption>
@@ -125,7 +129,9 @@ a{color:#d8e86a}
   <section class="updates">
     <h2>Updates</h2>
     <ul class="log">
-      <li><b>0.1.18</b><span class="when">2 January 2027</span><span class="new">live</span><br>
+      <li><b>0.1.19</b><span class="when">2 January 2027</span><span class="new">live</span><br>
+        Water kills on contact. A body of water is a hazard like the kill floor now, and the breath bar and the whole swim and dive path are gone with it. The descent is code rather than a fight with the water: 240 px/s for 750 ms, collision off while he is drowning so a shallow pool lets him go under, and the respawn waits for the clip to finish. The water plane draws in front of him only while he is actually in the pool, decided once a frame from the same span, and the six-frame drowning sheet plays at 8 fps over those 750 ms. During the death beat there is no health bar and no pips - the tint carries it. One death, one life, and the bug behind it is fixed: the HUD only came back from a death through a path that never ran with the animated title on, so the bar would have stayed hidden for the rest of the run. Stage 1's opening ground is continuous again, with row 18 filled at columns 10, 17 and 24.</li>
+      <li><b>0.1.18</b><span class="when">2 January 2027</span><br>
         The markings switch works again. Plain is what the game draws; turn it on and the officer and the boss wear the insignia, which is now an iron cross rather than the other symbol. The officer and the boss are properly plain now: before this they were the marked sheets with the symbol rubbed out back to white, so with markings off the officer still wore a white armband patch and the boss still carried a white banner - both are gone, and the sleeve and the hull are drawn in their place. The game now checks the officer and boss sheets by counting pixels rather than by asking whether a file exists, which is what let the white patch through for a day. The switch was the only change to how the sheets load; the ten grunt and rusher sheets are untouched. Everything in 0.1.17 is still here.</li>
       <li><b>0.1.17</b><span class="when">2 January 2027</span><br>
         The red chest patch is gone from the enemies: all ten sheets are plain, and the officer and the boss draw plain too. The officer was still wearing it after the switch until a screenshot showed it. The sky no longer breaks into a band at the right edge of the stage, measured at 6 px at the left, the middle and the right. Feet stand on the ground instead of floating above it or sinking into it, and the gate now measures that instead of assuming it. The ground is solid under the grass. A fall out of the level ends the run instead of dropping forever. The map and all twenty enemy sheets are asserted in the gate, so a build cannot ship with a file that differs from the one that was tested.</li>
@@ -154,7 +160,7 @@ a{color:#d8e86a}
   </section>
 
   <footer>
-    <p>KILL THOSE NAZIS is built in Godot 4 for Android. The button downloads the exact file this page describes: sha256 <code>75914ee20b3bdfc2d461843569399efeb87b052987a35b210972b837247eb192</code>.</p>
+    <p>KILL THOSE NAZIS is built in Godot 4 for Android. The button downloads the exact file this page describes: sha256 <code>7098d785bad98d4ff928dc898ec76106860c39c085cb0bdacf58ee1cd2c77cb5</code>.</p>
   </footer>
 </main>
 </body>
