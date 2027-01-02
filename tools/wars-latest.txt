@@ -1,3 +1,3 @@
-Country names now sit on the country: FRANCE is over France instead of the Sahara, BRITISH INDIA is on India instead of the Bay of Bengal, and JAPAN and ECUADOR hold where they were.
-Names sit on the right countries
+Egypt's status now reads Client of Britain, and the population behind every country is corrected: the manpower pool that could never be drawn on is gone, and each country starts from a seeded baseline rather than a guessed one.
+Egypt now reads Client of Britain
 countries=149 provinces=4136 value=17908 verified=3964 both=3714
