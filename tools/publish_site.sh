@@ -543,7 +543,11 @@ if [ "$PUSH" = "0" ]; then echo "== rendered only (--no-push)"; exit 0; fi
 # by this one run so the link and the page it points at can never be out of step.
 # The pipeline versions itself: a gate that only exists in one working copy is a gate the next
 # clone does not have.
-git add -A tools/bible tools/publish_site.sh tools/bind_ironrun.py tools/check_download_links.py tools/extract_icons.sh tools/BUILD-NOTES.md ironrun "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
+git add -A tools/bible tools/publish_site.sh tools/bind_ironrun.py tools/check_download_links.py tools/extract_icons.sh tools/size_guard.sh tools/BUILD-NOTES.md ironrun "$OUT" wars/index.html index.html "$LATEST_FILE" assets/icons assets/shots
+# NOTHING OVER 2 MB GOES IN UNLESS IT IS A PICTURE THE SITE DRAWS. The repo reached 4.2 GB of history
+# because build output was committed here a commit at a time and nothing looked. This refuses instead of
+# warning, and it runs on the index that is about to be committed, not on a later read of the tree.
+bash tools/size_guard.sh || { echo "FAIL: the publish would commit a file the site repo must not carry - refusing" >&2; exit 1; }
 git -c user.email=agent@instinct.local -c user.name="kin engine lane" commit -q -m "site: design bible at /wars/bible/ rendered from $BIBLE_MD ($BYTES bytes)" || true
 GIT_SSH_COMMAND="ssh -i /tmp/keys/vv_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 	git push git@github.com:instinctfordotcom-gif/vault-viewer.git HEAD:main 2>&1 | tail -2
