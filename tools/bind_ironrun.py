@@ -26,6 +26,8 @@ BTN_HREF = re.compile(r'(releases/download/ironrun-)[^/]+(/IronRun-)[^"]+(\.apk"
 BTN_LABEL = re.compile(r'(<a class="btn"[^>]*>Install )[^<]+(</a>)')
 SHA_SHORT = re.compile(r"(sha256 <b>)[0-9a-f]{6,12}&hellip;[0-9a-f]{6,12}(</b>)")
 SHA_FULL = re.compile(r"(sha256 <code>)[0-9a-f]{64}(</code>)")
+LATEST = re.compile(r'(<p class="latest" id="latest-change">)[^<]*(</p>)')
+ENTRY = r'<li><b>%s</b>.*?<br>\s*(.*?)</li>'
 
 
 def axml_versions(apk):
@@ -52,6 +54,24 @@ def axml_versions(apk):
     if not isinstance(name, str) or not name:
         sys.exit("FAIL: no versionName could be read from the APK")
     return code, name
+
+
+def latest_sentence(src, name):
+    """The lede under the facts line, taken from the newest changelog entry.
+
+    WHY. The button, the byte count and both hashes were derived from the APK while the one line a
+    reader sees first stayed typed by a person, so it went on describing the previous build: 0.1.17
+    shipped with the lede still saying the bullets draw again, which was 0.1.13. The lede now comes
+    out of the entry for the build being bound, and there is no way to publish it describing another.
+    """
+    m = re.search(ENTRY % re.escape(name), src, re.S)
+    if not m:
+        sys.exit("FAIL: no changelog entry for %s - the lede would describe a build this page is not "
+                 "serving. Write the entry first." % name)
+    text = re.sub(r"<[^>]+>", "", m.group(1))
+    text = re.sub(r"\s+", " ", text).strip()
+    stop = re.search(r"\.\s+[A-Z]", text)
+    return text[:stop.start() + 1] if stop else text
 
 
 def main():
@@ -86,6 +106,8 @@ def main():
     fill(SHA_SHORT, lambda m: m.group(1) + digest[:8] + "&hellip;" + digest[-8:] + m.group(2),
          "the short sha256")
     fill(SHA_FULL, lambda m: m.group(1) + digest + m.group(2), "the full sha256")
+    lede = latest_sentence(src, name)
+    fill(LATEST, lambda m: m.group(1) + lede + m.group(2), "the latest-change line")
     pathlib.Path(page).write_text(src, encoding="utf-8")
 
     back = pathlib.Path(page).read_text(encoding="utf-8")
@@ -97,6 +119,7 @@ def main():
         ("the version code", ("version code <b>%d</b>" % code) in back),
         ("the short sha256", (digest[:8] + "&hellip;" + digest[-8:]) in back),
         ("the full sha256", digest in back),
+        ("the latest-change line", ('id="latest-change">' + lede + "</p>") in back),
     ]
     bad = [label for label, ok in checks if not ok]
     if bad:
