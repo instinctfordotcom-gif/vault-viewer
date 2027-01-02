@@ -38,6 +38,8 @@ p{color:#c3d0bd;max-width:720px}
 ul{color:#c3d0bd;max-width:720px;padding-left:20px}
 li{margin:4px 0}
 .grid{display:grid;gap:18px}
+.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:560px){.grid.four{grid-template-columns:1fr}}
 figure{margin:0}
 figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #223024;background:#0d140f}
 figcaption{margin-top:8px;color:#8fa98a;font-size:13.5px}
@@ -109,6 +111,8 @@ a{color:#d8e86a}
         <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-boss.png" alt="The boss: a large grey gate gun with an orange glowing core and a health bar labelled GATE GUN across the bottom of the screen, soldiers on platforms to the left, and the player firing from the right.">
         <figcaption>The gate gun at the end of the stage, with its health bar across the bottom. Frame of this build.</figcaption>
       </figure>
+    </div>
+    <div class="grid four">
       <figure><img loading="lazy" src="/vault-viewer/assets/shots/ironrun-hero-idle.png" alt="The hero standing still, cropped from a live stage of this build."></figure>
       <figure><img loading="lazy" src="/vault-viewer/assets/shots/ironrun-hero-jump.png" alt="The hero in mid-jump, cropped from a live stage of this build."></figure>
       <figure><img loading="lazy" src="/vault-viewer/assets/shots/ironrun-hero-crouch.png" alt="The hero crouched, cropped from a live stage of this build."></figure>
