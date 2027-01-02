@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Run</title>
+<meta name="theme-color" content="#0a0f0c">
+<link rel="icon" href="/vault-viewer/assets/icons/ironrun.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0a0f0c;color:#e6ecdf;font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(90,150,80,.16), transparent 55%),
+    radial-gradient(circle at 82% 30%, rgba(200,120,60,.10), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 4px)}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 22px 90px}
+.back{display:inline-block;margin:22px 0 0;color:#8fa98a;text-decoration:none;font-size:14px}
+.back:hover{color:#d8e86a}
+.hero{padding:34px 0 24px;border-bottom:2px solid #1e2b20}
+.appicon{width:120px;height:120px;border-radius:24px;box-shadow:0 18px 40px -22px #000,0 0 0 1px rgba(216,232,106,.18);image-rendering:pixelated}
+h1{font-size:clamp(40px,8vw,72px);margin:16px 0 4px;letter-spacing:-.02em;line-height:.95;color:#f3f7ea}
+.sub{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7f9a7c;margin:22px 0 10px}
+.tagline{font-size:19px;color:#b9c9b3;margin:0 0 22px;max-width:680px}
+.installbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#d8e86a;color:#16210f;text-decoration:none;font-weight:800;
+  padding:15px 26px;border-radius:6px;box-shadow:0 14px 26px -16px rgba(216,232,106,.7);border:1px solid #a9b840;transition:transform .16s}
+.btn:hover{transform:translateY(-2px)}
+.stamp{display:inline-block;transform:rotate(-3deg);border:2px solid #d8e86a;color:#d8e86a;font-weight:800;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:4px;opacity:.9}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;color:#8fa98a;font-size:13px}
+.facts b{color:#e6ecdf}
+.latest{margin:12px 0 0;font-size:15px;color:#cdd9c6;border-left:3px solid #d8e86a;padding:2px 0 2px 12px;max-width:680px}
+.note{margin:18px 0 0;padding:12px 14px;border-radius:10px;background:#1b1408;color:#e5c07b;font-size:13.5px;max-width:700px}
+h2{font-size:clamp(24px,3.6vw,34px);margin:54px 0 12px;letter-spacing:-.01em;color:#f3f7ea}
+p{color:#c3d0bd;max-width:720px}
+ul{color:#c3d0bd;max-width:720px;padding-left:20px}
+li{margin:4px 0}
+.grid{display:grid;gap:18px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #223024;background:#0d140f}
+figcaption{margin-top:8px;color:#8fa98a;font-size:13.5px}
+code{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all;color:#cdd9c6}
+footer{margin-top:60px;border-top:1px solid #1e2b20;padding-top:18px;color:#6f8a6c;font-size:13px}
+a{color:#d8e86a}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main>
+  <a class="back" href="/vault-viewer/">&larr; all builds</a>
+
+  <header class="hero">
+    <img class="appicon" src="/vault-viewer/assets/icons/ironrun.png" alt="Iron Run app icon: a pixel-art soldier in a red headband with a rifle" width="120" height="120">
+    <p class="sub">Contra-style run-and-gun &middot; in development</p>
+    <h1>Iron Run</h1>
+    <p class="tagline">Grab a gun and shoot your way through the jungle: run, jump and fire, with the controls under your thumbs.</p>
+    <div class="installbox">
+      <a class="btn" href="https://github.com/instinctfordotcom-gif/vault-viewer/releases/download/ironrun-0.1.1/IronRun-0.1.1.apk" download>Install Iron Run 0.1.1</a>
+      <span class="stamp">first playable</span>
+    </div>
+    <div class="facts">
+      <span><b>27,341,460 bytes</b></span><span>Android 6.0+</span><span>arm64</span><span>landscape</span>
+      <span>build <b>0.1.1</b> &middot; Godot 4</span>
+      <span>sha256 <b>ed33c0aa&hellip;0ab978ab</b></span>
+    </div>
+    <p class="latest" id="latest-change">The first playable build: the stage loads and runs from the landing to the boss, four weapons, and touch controls on screen.</p>
+
+    <div class="note"><strong>This build has never been on a phone.</strong> It was played through headless and the checks passed, and the pictures below are frames of it, but nobody has installed it on an Android device yet. If it crashes on launch, that is the first thing worth knowing, and a log is worth more than a description.</div>
+  </header>
+
+  <section class="about">
+    <h2>What it is</h2>
+    <p><strong>A side-scrolling run-and-gun in the shape of Contra.</strong> You move with your left thumb, aim and fire with your right, and the jump and fire buttons sit where your thumbs already are. The camera runs left to right through one jungle stage, from the landing to a gate gun at the end.</p>
+
+    <h2>What this build has, and what it does not</h2>
+    <ul>
+      <li><b>One stage, end to end</b> - it starts, it plays, and it finishes at the boss. The build also carries a second level file; this page makes no claim about it until it has been played.</li>
+      <li><b>Four weapons</b>, picked up from crates in the stage.</li>
+      <li><b>Soldiers, rushers and turrets</b> to shoot, with a health bar over the boss.</li>
+      <li><b>Three lives</b>, and checkpoints so a death does not send you back to the start.</li>
+      <li><b>Music</b> and sound.</li>
+    </ul>
+    <p>What it does not have yet: more than one stage, a menu beyond the title screen, saved progress, or a settings screen. It is a first playable, and the page will say so until that changes.</p>
+  </section>
+
+  <section class="photos">
+    <h2>Pictures</h2>
+    <div class="grid">
+      <figure>
+        <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-phone.png" alt="The opening of the stage on a wide phone-shaped screen, 2340 by 1080: the player in a red headband on a platform above the jungle floor, a soldier and a health crate below, a turret and a gun emplacement to the right, the sun low over the hills, and the controls on screen - a movement stick bottom left, JUMP and FIRE buttons bottom right, three lives top left, the score 000000 top centre and RIFLE top right.">
+        <figcaption>The stage at 2340 by 1080, the shape of his phone: the map reaches both edges with no letterbox and no band down the side, three lives top left, the score across the top, the weapon top right, and the controls where his thumbs are. Frame of this build.</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-title.png" alt="The title screen: IRON RUN in yellow block letters over a jungle at dusk, TAP TO START below it, the line 'drag left to move and aim - jump and fire on the right', a jungle floor with palms, soldiers on the ground and on a platform, and three on-screen controls: a grey movement stick bottom left, a green jump button and a red fire button bottom right.">
+        <figcaption>The title screen, with the control layout spelled out before you start: move and aim on the left, jump and fire on the right. Frame of this build.</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-running.png" alt="Play: the player in a red headband stands on a platform above the jungle floor, a rifle in hand, with three lives and the score 000000 top left, RIFLE under them, a soldier and a turret below on the ground, a health pickup crate, and the three touch controls on screen.">
+        <figcaption>Running the stage: three lives and the score top left, the weapon in hand under them, a soldier and a turret below, and a health crate on the ground. Frame of this build.</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="/vault-viewer/assets/shots/ironrun-boss.png" alt="The boss: a large grey gate gun with an orange glowing core and a health bar labelled GATE GUN across the bottom of the screen, soldiers on platforms to the left, and the player firing from the right.">
+        <figcaption>The gate gun at the end of the stage, with its health bar across the bottom. Frame of this build.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>
+    <p>Iron Run is built in Godot 4 for Android. The button downloads the exact file this page describes: sha256 <code>ed33c0aa767fa454a7d956ece76f8e9da3f968cf8f462ba796628d920ab978ab</code>.</p>
+  </footer>
+</main>
+</body>
+</html>
